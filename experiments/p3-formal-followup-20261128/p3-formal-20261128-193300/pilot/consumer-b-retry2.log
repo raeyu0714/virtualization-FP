@@ -1,0 +1,4 @@
+cc1: fatal error: main.c: No such file or directory
+compilation terminated.
+sha256sum: main.o: No such file or directory
+sha256sum: p3: No such file or directory

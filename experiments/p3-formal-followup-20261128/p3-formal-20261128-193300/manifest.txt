@@ -1,0 +1,25 @@
+started_utc=2026-11-27T19:33:00Z
+image=rust:1.88-bookworm
+cache_path=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/cache
+uid_a=65534
+uid_b=65532
+directories
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/p3-formal-20261128-193300/work-a
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/p3-formal-20261128-193300/work-b
+CCACHE_DIR=/cache
+CCACHE_READONLY=true
+run=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/p3-formal-20261128-193300
+pilot_result=PASS
+workload=existing small C program: main.c + p3.h; compile, link, execute p3-ok
+runner_exit=0
+runner_duration_seconds=3
+formal_rows=15
+private_cold=5
+private_warm=5
+shared_hit=5
+all_correctness=PASS
+all_exit_code=0
+all_elapsed_le_60s=YES
+large_workload=not_used; bounded small C scope
+cache_tree_before_pilot_vs_after_pilot=IDENTICAL
+cache_tree_after_pilot_vs_final=IDENTICAL

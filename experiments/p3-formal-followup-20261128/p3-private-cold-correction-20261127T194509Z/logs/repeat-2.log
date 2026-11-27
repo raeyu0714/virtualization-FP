@@ -1,0 +1,3 @@
+CPU_BEFORE usage_usec=23879 user_usec=14924 system_usec=8954 
+cc1: fatal error: main.c: No such file or directory
+compilation terminated.

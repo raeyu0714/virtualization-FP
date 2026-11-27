@@ -1,0 +1,5 @@
+/bin/sh: 1: /ccache: Permission denied
+sha256sum: main.o: No such file or directory
+sha256sum: p3: No such file or directory
+CCACHE_LOG_BEGIN
+CCACHE_LOG_END

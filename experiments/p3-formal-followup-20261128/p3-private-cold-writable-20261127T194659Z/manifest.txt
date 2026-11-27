@@ -1,0 +1,2 @@
+prior_invalid_attempt=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/p3-private-cold-correction-pathfix-20261127T194619Z
+ccache_source=/workspace/projects/agent-resource-sandbox/ccache-build-formal/ccache

@@ -1,0 +1,78 @@
+ccache: error: Permission denied
+PREPARATION_CCACHE_LOG_BEGIN
+[2026-11-27T19:40:15.532833 7    ] === CCACHE unknown STARTED =========================================
+[2026-11-27T19:40:15.532833 7    ] Configuration file: /cache/ccache.conf
+[2026-11-27T19:40:15.532833 7    ] Directory configuration file: 
+[2026-11-27T19:40:15.532833 7    ] System configuration file: /usr/local/etc/ccache.conf
+[2026-11-27T19:40:15.532833 7    ] Config: (default) absolute_paths_in_stderr = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) base_dir = 
+[2026-11-27T19:40:15.532833 7    ] Config: (environment) cache_dir = /cache
+[2026-11-27T19:40:15.532833 7    ] Config: (default) ceiling_dirs = /nonexistent
+[2026-11-27T19:40:15.532833 7    ] Config: (default) ceiling_markers = .git
+[2026-11-27T19:40:15.532833 7    ] Config: (default) compiler = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) compiler_check = mtime
+[2026-11-27T19:40:15.532833 7    ] Config: (default) compiler_type = auto
+[2026-11-27T19:40:15.532833 7    ] Config: (default) compression = true
+[2026-11-27T19:40:15.532833 7    ] Config: (default) compression_level = 0
+[2026-11-27T19:40:15.532833 7    ] Config: (default) debug = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) debug_dir = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) debug_level = 2
+[2026-11-27T19:40:15.532833 7    ] Config: (default) depend_mode = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) direct_mode = true
+[2026-11-27T19:40:15.532833 7    ] Config: (default) disable = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) extra_files_to_hash = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) file_clone = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) hard_link = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) hash_dir = true
+[2026-11-27T19:40:15.532833 7    ] Config: (default) ignore_headers_in_manifest = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) ignore_options = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) inode_cache = true
+[2026-11-27T19:40:15.532833 7    ] Config: (default) keep_comments_cpp = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) libexec_dirs = /usr/local/libexec
+[2026-11-27T19:40:15.532833 7    ] Config: (environment) log_file = /tmp/ccache.log
+[2026-11-27T19:40:15.532833 7    ] Config: (default) max_files = 0
+[2026-11-27T19:40:15.532833 7    ] Config: (default) max_size = 5.0 GiB
+[2026-11-27T19:40:15.532833 7    ] Config: (default) msvc_dep_prefix = Note: including file:
+[2026-11-27T19:40:15.532833 7    ] Config: (default) msvc_utf8 = true
+[2026-11-27T19:40:15.532833 7    ] Config: (default) namespace = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) path = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) pch_external_checksum = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) prefix_command = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) prefix_command_cpp = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) read_only = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) read_only_direct = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) recache = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) remote_only = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) remote_storage = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) reshare = false
+[2026-11-27T19:40:15.532833 7    ] Config: (default) response_file_format = auto
+[2026-11-27T19:40:15.532833 7    ] Config: (default) safe_dirs = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) sloppiness = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) stats = true
+[2026-11-27T19:40:15.532833 7    ] Config: (default) stats_log = 
+[2026-11-27T19:40:15.532833 7    ] Config: (default) temporary_dir = /cache/tmp
+[2026-11-27T19:40:15.532833 7    ] Config: (default) umask = 
+[2026-11-27T19:40:15.532833 7    ] Command line: /ccache gcc -I/include -c main.c -o main.o
+[2026-11-27T19:40:15.532833 7    ] Hostname: 942db06e6b7a
+[2026-11-27T19:40:15.532833 7    ] Working directory: /work
+[2026-11-27T19:40:15.532973 7    ] Compiler: /usr/bin/gcc
+[2026-11-27T19:40:15.532978 7    ] Compiler type: gcc
+[2026-11-27T19:40:15.532999 7    ] Detected input file: main.c
+[2026-11-27T19:40:15.533009 7    ] Source file: main.c
+[2026-11-27T19:40:15.533012 7    ] Object file: main.o
+[2026-11-27T19:40:15.533037 7    ] Trying direct lookup
+[2026-11-27T19:40:15.533050 7    ] Failed to open inode cache /cache/tmp/inode-cache-64.v4: No such file or directory
+[2026-11-27T19:40:15.533064 7    ] Failed to created inode cache file: Permission denied
+[2026-11-27T19:40:15.533068 7    ] Failed to open inode cache /cache/tmp/inode-cache-64.v4: No such file or directory
+[2026-11-27T19:40:15.533078 7    ] Manifest key: 459d4c3ceb38b78c3b2aac46de88c29426427e52
+[2026-11-27T19:40:15.533090 7    ] No 459d4c3ceb38b78c3b2aac46de88c29426427e52 in local storage
+[2026-11-27T19:40:15.533099 7    ] Running preprocessor
+[2026-11-27T19:40:15.533156 7    ] Result: direct_cache_miss
+[2026-11-27T19:40:15.533159 7    ] Result: local_storage_read_miss
+[2026-11-27T19:40:15.533164 7    ] Acquiring /cache/0/7/stats.lock
+[2026-11-27T19:40:15.533193 7    ] Could not acquire /cache/0/7/stats.lock: No such file or directory
+[2026-11-27T19:40:15.533197 7    ] Failed to acquire lock /cache/0/7/stats.lock
+[2026-11-27T19:40:15.533199 7    ] Failed to acquire lock for /cache/0/7/stats
+[2026-11-27T19:40:15.533204 7    ] Cleaning up /cache/tmp
+[2026-11-27T19:40:15.533220 7    ] Error while finalizing stats: Failed to create directory /cache/tmp: Permission denied
+PREPARATION_CCACHE_LOG_END

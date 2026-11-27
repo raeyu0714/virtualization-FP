@@ -1,0 +1,1 @@
+pilot PASS; two distinct workspace paths; distinct UIDs; shared cache hash identical before/after

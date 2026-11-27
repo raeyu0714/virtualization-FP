@@ -1,0 +1,4 @@
+all formal valid rows 5/5 each; cache manifests identical throughout
+private-warm 5/5 pass; invalid_exit_or_timeout=0
+shared-hit 5/5 pass; invalid_exit_or_timeout=0
+private-cold 5/5 pass; invalid_exit_or_timeout=0

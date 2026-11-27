@@ -1,0 +1,7 @@
+PROGRAM_OUTPUT=p3-ok
+3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66  main.o
+183e705ca2f10f375636914f404c3c8680f482e25a5a39ab73ad05444e0cd28b  p3
+[2026-11-27T19:36:47.501794 8    ] Result: direct_cache_hit
+[2026-11-27T19:36:47.501797 8    ] Result: local_storage_hit
+[2026-11-27T19:36:47.501800 8    ] Result: local_storage_read_hit
+[2026-11-27T19:36:47.501803 8    ] Result: local_storage_read_hit

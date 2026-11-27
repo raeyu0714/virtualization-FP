@@ -1,0 +1,89 @@
+PROGRAM_OUTPUT=p3-ok
+3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66  main.o
+183e705ca2f10f375636914f404c3c8680f482e25a5a39ab73ad05444e0cd28b  p3
+CCACHE_LOG_BEGIN
+[2026-11-27T19:41:45.029899 8    ] === CCACHE unknown STARTED =========================================
+[2026-11-27T19:41:45.029899 8    ] Configuration file: /cache/ccache.conf
+[2026-11-27T19:41:45.029899 8    ] Directory configuration file: 
+[2026-11-27T19:41:45.029899 8    ] System configuration file: /usr/local/etc/ccache.conf
+[2026-11-27T19:41:45.029899 8    ] Config: (default) absolute_paths_in_stderr = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) base_dir = 
+[2026-11-27T19:41:45.029899 8    ] Config: (environment) cache_dir = /cache
+[2026-11-27T19:41:45.029899 8    ] Config: (default) ceiling_dirs = /nonexistent
+[2026-11-27T19:41:45.029899 8    ] Config: (default) ceiling_markers = .git
+[2026-11-27T19:41:45.029899 8    ] Config: (default) compiler = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) compiler_check = mtime
+[2026-11-27T19:41:45.029899 8    ] Config: (default) compiler_type = auto
+[2026-11-27T19:41:45.029899 8    ] Config: (default) compression = true
+[2026-11-27T19:41:45.029899 8    ] Config: (default) compression_level = 0
+[2026-11-27T19:41:45.029899 8    ] Config: (default) debug = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) debug_dir = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) debug_level = 2
+[2026-11-27T19:41:45.029899 8    ] Config: (default) depend_mode = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) direct_mode = true
+[2026-11-27T19:41:45.029899 8    ] Config: (default) disable = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) extra_files_to_hash = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) file_clone = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) hard_link = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) hash_dir = true
+[2026-11-27T19:41:45.029899 8    ] Config: (default) ignore_headers_in_manifest = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) ignore_options = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) inode_cache = true
+[2026-11-27T19:41:45.029899 8    ] Config: (default) keep_comments_cpp = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) libexec_dirs = /usr/local/libexec
+[2026-11-27T19:41:45.029899 8    ] Config: (environment) log_file = /tmp/ccache.log
+[2026-11-27T19:41:45.029899 8    ] Config: (default) max_files = 0
+[2026-11-27T19:41:45.029899 8    ] Config: (default) max_size = 5.0 GiB
+[2026-11-27T19:41:45.029899 8    ] Config: (default) msvc_dep_prefix = Note: including file:
+[2026-11-27T19:41:45.029899 8    ] Config: (default) msvc_utf8 = true
+[2026-11-27T19:41:45.029899 8    ] Config: (default) namespace = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) path = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) pch_external_checksum = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) prefix_command = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) prefix_command_cpp = 
+[2026-11-27T19:41:45.029899 8    ] Config: (environment) read_only = true
+[2026-11-27T19:41:45.029899 8    ] Config: (default) read_only_direct = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) recache = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) remote_only = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) remote_storage = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) reshare = false
+[2026-11-27T19:41:45.029899 8    ] Config: (default) response_file_format = auto
+[2026-11-27T19:41:45.029899 8    ] Config: (default) safe_dirs = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) sloppiness = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) stats = true
+[2026-11-27T19:41:45.029899 8    ] Config: (default) stats_log = 
+[2026-11-27T19:41:45.029899 8    ] Config: (default) temporary_dir = /cache/tmp
+[2026-11-27T19:41:45.029899 8    ] Config: (default) umask = 
+[2026-11-27T19:41:45.029899 8    ] Command line: /ccache gcc -I/include -c main.c -o main.o
+[2026-11-27T19:41:45.029899 8    ] Hostname: 1bf43541e8f2
+[2026-11-27T19:41:45.029899 8    ] Working directory: /work
+[2026-11-27T19:41:45.030015 8    ] Compiler: /usr/bin/gcc
+[2026-11-27T19:41:45.030020 8    ] Compiler type: gcc
+[2026-11-27T19:41:45.030047 8    ] Detected input file: main.c
+[2026-11-27T19:41:45.030058 8    ] Source file: main.c
+[2026-11-27T19:41:45.030061 8    ] Object file: main.o
+[2026-11-27T19:41:45.030090 8    ] Trying direct lookup
+[2026-11-27T19:41:45.030121 8    ] Too new ctime or mtime of main.c, not considering for inode cache
+[2026-11-27T19:41:45.030133 8    ] Too new ctime or mtime of main.c, not considering for inode cache
+[2026-11-27T19:41:45.030137 8    ] Manifest key: 459d4c3ceb38b78c3b2aac46de88c29426427e52
+[2026-11-27T19:41:45.030151 8    ] Retrieved 459d4c3ceb38b78c3b2aac46de88c29426427e52 from local storage (/cache/4/5/9d4c3ceb38b78c3b2aac46de88c29426427e52)
+[2026-11-27T19:41:45.030205 8    ] Considering result entry 0 (cb57eef6b2874e7245fb6613b5c648b8ab60974c)
+[2026-11-27T19:41:45.030573 8    ] Result entry 0 matched in manifest
+[2026-11-27T19:41:45.030577 8    ] Got result key from manifest
+[2026-11-27T19:41:45.030580 8    ] Result key: cb57eef6b2874e7245fb6613b5c648b8ab60974c
+[2026-11-27T19:41:45.030594 8    ] Retrieved cb57eef6b2874e7245fb6613b5c648b8ab60974c from local storage (/cache/c/b/57eef6b2874e7245fb6613b5c648b8ab60974c)
+[2026-11-27T19:41:45.030614 8    ] Reading embedded entry #0 .o (1496 bytes)
+[2026-11-27T19:41:45.030618 8    ] Writing to main.o
+[2026-11-27T19:41:45.030644 8    ] Succeeded getting cached result
+[2026-11-27T19:41:45.030652 8    ] Result: direct_cache_hit
+[2026-11-27T19:41:45.030655 8    ] Result: local_storage_hit
+[2026-11-27T19:41:45.030657 8    ] Result: local_storage_read_hit
+[2026-11-27T19:41:45.030660 8    ] Result: local_storage_read_hit
+[2026-11-27T19:41:45.030665 8    ] Acquiring /cache/0/8/stats.lock
+[2026-11-27T19:41:45.030732 8    ] Acquired /cache/0/8/stats.lock
+[2026-11-27T19:41:45.030736 8    ] Creating /cache/0/8/stats.alive
+[2026-11-27T19:41:45.030790 8    ] Releasing /cache/0/8/stats.lock
+[2026-11-27T19:41:45.030809 8    ] Released /cache/0/8/stats.lock
+[2026-11-27T19:41:45.030818 8    ] Accumulated stats for inode cache: hits=0, misses=0, errors=0
+[2026-11-27T19:41:45.030850 8    ] === CCACHE DONE ===
+CCACHE_LOG_END

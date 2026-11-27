@@ -1,0 +1,2 @@
+CPU_BEFORE usage_usec=21750 user_usec=15536 system_usec=6214 
+/bin/sh: 1: /ccache: Permission denied

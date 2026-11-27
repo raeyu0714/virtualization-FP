@@ -1,0 +1,7 @@
+old_run=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/p3-formal-20261128-193300
+new_run=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/p3-private-cold-correction-20261127T194509Z
+prior_cold_invalid_reason=CCACHE_READONLY=true prevented writable cold cache population
+prior_warm_treatment=read-only ccache mode; successful hit rows retained but not normal writable private-warm
+active_runner_check=none at start
+outer_timeout_seconds=600
+per_operation_timeout_seconds=60

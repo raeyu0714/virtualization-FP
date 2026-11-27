@@ -1,0 +1,5 @@
+Assembler messages:
+Fatal error: can't create main.o: Permission denied
+sha256sum: main.o: No such file or directory
+sha256sum: p3: No such file or directory
+[2026-11-27T19:34:49.936990 8    ] Result: local_storage_hit

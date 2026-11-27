@@ -1,0 +1,2 @@
+prior_attempt=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/p3-private-cold-correction-20261127T194509Z
+source_fixed_to=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/formal-fivefold/work/main.c
