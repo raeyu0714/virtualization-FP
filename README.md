@@ -42,98 +42,15 @@ AI Coding Agent 不只呼叫語言模型，也需要在作業系統中執行 Git
 
 ### 2.1 原始 Docker vs. 本研究
 
-```mermaid
-flowchart TB
-    subgraph BASE["原始 Docker · Baseline"]
-        direction TB
-        BQ["相同工作負載"]
-        BR["直接提交<br/>Linux default scheduling"]
-        BQ --> BR
-        BR --> BA["Sandbox A<br/>Private workspace + cache"]
-        BR --> BB["Sandbox B<br/>Private workspace + cache"]
-        BA --> BC["Docker / runc<br/>共同 cgroup 資源預算"]
-        BB --> BC
-    end
-    subgraph OUR["本研究 · Resource-aware Sandbox"]
-        direction TB
-        OQ["相同工作負載"]
-        OM["Resource Management<br/>Profiling · Admission · Feedback"]
-        OQ --> OM
-        OM --> OA["Sandbox A<br/>Private workspace"]
-        OM --> OB["Sandbox B<br/>Private workspace"]
-        OA --> OC["Docker / runc<br/>共同 cgroup 資源預算"]
-        OB --> OC
-        OS["Trusted Shared Resources<br/>Dependencies · Build cache"] -.-> OA
-        OS -.-> OB
-    end
-    BC --> H["相同 Host CPU / RAM / Storage"]
-    OC --> H
-    classDef neutral fill:#E2E8F0,stroke:#64748B,color:#0F172A,stroke-width:1.2px;
-    classDef control fill:#DBEAFE,stroke:#2563EB,color:#172554,stroke-width:1.8px;
-    classDef share fill:#CCFBF1,stroke:#0D9488,color:#134E4A,stroke-width:1.6px;
-    classDef host fill:#334155,stroke:#475569,color:#FFFFFF;
-    class BQ,BR,BA,BB,BC,OQ,OA,OB,OC neutral;
-    class OM control;
-    class OS share;
-    class H host;
-```
+![01 / Original Docker vs. our sandbox](docs/figures/01-baseline-comparison.svg)
 
 兩側保留相同 Docker 原生映像層共享及隔離設定。左側可以有合理的私有快取及固定資源限制；不刻意削弱 Baseline。右側增加的管理與共享機制是我們要驗證的部分。
 
 ### 2.2 完整系統架構
 
-```mermaid
-flowchart TB
-    W["WORKLOADS<br/>Coding agents · CLI · deterministic replay"]
-    subgraph CP["01 · Trusted control plane"]
-        direction TB
-        Q["Execution interface / task queue"]
-        S["Resource scheduler<br/>Profile · Admission · Feedback"]
-        R["Runtime & isolation policy"]
-        M["Telemetry monitor<br/>CPU · Memory · I/O · PSI"]
-        Q --> S --> R
-        M -->|"Current resource state"| S
-    end
-    subgraph EP["02 · Isolated execution plane"]
-        direction TB
-        C["Common parent cgroup v2<br/>CPU · Memory · Swap · PID budget"]
-        C --> A["Sandbox A<br/>Private UID / workspace"]
-        C --> B["Sandbox B<br/>Private UID / workspace"]
-        C --> N["Sandbox N<br/>Private UID / workspace"]
-    end
-    subgraph SP["03 · Controlled resource plane"]
-        direction LR
-        D["Read-only<br/>Dependencies"]
-        K["Trusted read-only<br/>Compiler cache"]
-        X["Artifact broker<br/>Validated exchange"]
-        MB["Restricted<br/>Model broker"]
-    end
-    W --> Q
-    R --> C
-    C -.->|"Telemetry"| M
-    D -.-> A & B & N
-    K -.-> A & B & N
-    A --> X
-    X --> B
-    X --> N
-    B -.-> MB
-    A --> L["Docker / runc · Linux namespaces · seccomp"]
-    B --> L
-    N --> L
-    L --> H["HOST<br/>CPU / RAM / Storage"]
-    classDef input fill:#334155,stroke:#64748B,color:#FFFFFF;
-    classDef control fill:#DBEAFE,stroke:#2563EB,color:#172554,stroke-width:1.5px;
-    classDef runtime fill:#E2E8F0,stroke:#64748B,color:#0F172A;
-    classDef sharing fill:#CCFBF1,stroke:#0D9488,color:#134E4A;
-    classDef pending fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-dasharray:5 3;
-    class W,H input;
-    class Q,S,R,M control;
-    class C,A,B,N,L runtime;
-    class D,X,MB sharing;
-    class K pending;
-```
+![02 / System architecture](docs/figures/02-system-architecture.svg)
 
-**圖例：** 藍色是管理機制；青綠色是受控共享與服務；灰色是執行隔離層；黃色虛線是目前尚待完成有效重用驗證的共享編譯快取。Feedback 已有實作，但其控制效益仍需驗證。圖示為目標架構而非全部功能已完成的證明。
+**圖例：** 藍色是管理機制；青綠色是受控共享與服務；白／灰色是執行隔離層；黃色虛線是目前尚待完成有效重用驗證的共享編譯快取。Feedback 已有實作，但其控制效益仍需驗證。圖示為目標架構而非全部功能已完成的證明。
 
 | 元件 | 職責 | 現有狀態 |
 | --- | --- | --- |
@@ -158,31 +75,7 @@ flowchart TB
 | [CAID (2026)](https://arxiv.org/abs/2603.21489) | 集中委派、非同步執行、隔離工作區 | 相同協作模式下的獨立 Sandbox 與受控交接 | P5；P4 固定 workload |
 | [ccache](https://ccache.dev/) / wheelhouse | 編譯結果及依賴重用（工具，不是額外論文） | 可信發布、唯讀共享、跨 UID/workspace 重用 | P3、P4 |
 
-```mermaid
-flowchart LR
-    A["AgentCgroup<br/>Resource profiling"]
-    H["Heracles<br/>Feedback control"]
-    T["TideSand<br/>Performance interference"]
-    C["CAID<br/>Isolated delegation"]
-    K["ccache / wheelhouse<br/>Reuse primitives"]
-    A --> R["Resource<br/>management"]
-    H --> R
-    T --> R
-    C --> I["Isolated collaboration"]
-    K --> S["Selective<br/>sharing"]
-    R --> F["Integrated<br/>Multi-Agent Sandbox"]
-    I --> F
-    S --> F
-    F --> V["Matched evaluation<br/>vs. original Docker"]
-    classDef paper fill:#E0E7FF,stroke:#6366F1,color:#312E81;
-    classDef method fill:#DBEAFE,stroke:#2563EB,color:#172554;
-    classDef sharing fill:#CCFBF1,stroke:#0D9488,color:#134E4A;
-    classDef main fill:#1E3A5F,stroke:#2563EB,color:#FFFFFF,stroke-width:2px;
-    class A,H,T,C,K paper;
-    class R,I method;
-    class S sharing;
-    class F,V main;
-```
+![03 / Research method integration](docs/figures/03-paper-integration.svg)
 
 **與原始論文的差異：**
 
@@ -198,27 +91,7 @@ flowchart LR
 
 Linux scheduler 仍負責真正的 CPU 排程。上層管理器決定 **何時讓新的 Sandbox 工作進入共同預算**，不是重寫 kernel scheduler。
 
-```mermaid
-flowchart TD
-    A["Task arrival"] --> Q["Pending queue"]
-    Q --> D{"Resource budget<br/>and pressure check"}
-    M["Parent cgroup telemetry<br/>memory.current / PSI / events"] --> D
-    P["Workload profile<br/>and outstanding reservations"] --> D
-    D -->|"Admit"| R["Execute isolated task"]
-    D -->|"Insufficient budget"| W["Keep pending"]
-    W -->|"New telemetry or release"| D
-    R --> F["Result / resource release"]
-    F --> Q
-    R -.-> M
-    classDef input fill:#E2E8F0,stroke:#64748B,color:#0F172A;
-    classDef check fill:#DBEAFE,stroke:#2563EB,color:#172554;
-    classDef good fill:#CCFBF1,stroke:#0D9488,color:#134E4A;
-    classDef wait fill:#FEF3C7,stroke:#D97706,color:#78350F;
-    class A,Q,M,P input;
-    class D check;
-    class R,F good;
-    class W wait;
-```
+![04 / Resource-aware admission](docs/figures/04-resource-admission.svg)
 
 | 策略 | 執行規則 |
 | --- | --- |
@@ -234,26 +107,7 @@ Feedback 暫停的是新工作准入，而非聲稱能安全凍結任意正在�
 
 不共用 Agent 的私有 workspace，而是重用經信任邊界批准的資源。Docker 原生 image layer sharing 在所有組別保留。
 
-```mermaid
-flowchart TB
-    T["Trusted builder<br/>Pinned source + toolchain"]
-    T -->|"Populate and verify"| K["Published cache snapshot<br/>Read-only"]
-    W["Trusted wheelhouse<br/>Read-only dependencies"]
-    K -->|"RO reuse"| A["Sandbox A<br/>UID A · Private workspace"]
-    K -->|"RO reuse"| B["Sandbox B<br/>UID B · Private workspace"]
-    W --> A & B
-    A -->|"Approved export"| H["Artifact broker<br/>Path / type / size / integrity checks"]
-    H -->|"Approved import"| B
-    A -.->|"Direct private access denied by policy"| B
-    classDef trusted fill:#DBEAFE,stroke:#2563EB,color:#172554;
-    classDef shared fill:#CCFBF1,stroke:#0D9488,color:#134E4A;
-    classDef private fill:#E2E8F0,stroke:#64748B,color:#0F172A;
-    classDef pending fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-dasharray:5 3;
-    class T trusted;
-    class W,H shared;
-    class A,B private;
-    class K pending;
-```
+![05 / Selective resource sharing](docs/figures/05-selective-sharing.svg)
 
 - Python：可信 wheelhouse 提供離線依賴；保留每個工作區的私有安裝狀態。
 - C/C++：可信寫入者準備 ccache snapshot，跨 UID 與工作區讀取；需核對 compiler、flags、路徑與 cache key，驗證真正的 hit/miss，而非以 read count 代替命中。
@@ -275,29 +129,7 @@ flowchart TB
 
 ### 5.2 研究流程 P0–P5
 
-```mermaid
-flowchart TD
-    P0["P0 · Workload characterization<br/>現有 trace / profile，直接重用"]
-    P1["P1 · Sandbox baseline<br/>補 Bubblewrap / Docker 失敗組"]
-    P2["P2 · Resource management<br/>公平策略比較與干擾量測"]
-    P3["P3 · Resource sharing<br/>跨 Sandbox cache 重用"]
-    P4["P4 · Integrated evaluation<br/>2 × 2 matched ablation"]
-    P5["P5 · Final validation<br/>Isolation / real-agent compatibility"]
-    P0 --> P1
-    P1 --> P2
-    P1 --> P3
-    P2 --> P4
-    P3 --> P4
-    P4 --> P5
-    classDef done fill:#CCFBF1,stroke:#0D9488,color:#134E4A;
-    classDef partial fill:#DBEAFE,stroke:#2563EB,color:#172554;
-    classDef gap fill:#FEF3C7,stroke:#D97706,color:#78350F;
-    classDef final fill:#334155,stroke:#475569,color:#FFFFFF;
-    class P0 done;
-    class P1,P2,P5 partial;
-    class P3 gap;
-    class P4 final;
-```
+![06 / Experimental roadmap](docs/figures/06-experiment-roadmap.svg)
 
 P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄名稱，不重新命名或因此重跑。P2、P3 可以獨立推進；實際優先順序為 P1 → P3 → P2 → P4 → P5。
 
@@ -352,26 +184,7 @@ P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄
 
 ### 5.6 P4：最終核心對照與 2 × 2 消融
 
-```mermaid
-flowchart TD
-    W["Same workload · Same total budget<br/>Same Docker / runc · Same isolation"]
-    W --> G0["G0 · Original Docker<br/>Management OFF / Sharing OFF"]
-    W --> G1["G1 · Management only<br/>Management ON / Sharing OFF"]
-    W --> G2["G2 · Sharing only<br/>Management OFF / Sharing ON"]
-    W --> G3["G3 · Integrated sandbox<br/>Management ON / Sharing ON"]
-    G0 --> E["Evaluation<br/>Makespan · Throughput · CPU · OOM<br/>Latency · Cache reuse · Correctness"]
-    G1 --> E
-    G2 --> E
-    G3 --> E
-    classDef base fill:#E2E8F0,stroke:#64748B,color:#0F172A;
-    classDef mgmt fill:#DBEAFE,stroke:#2563EB,color:#172554;
-    classDef share fill:#CCFBF1,stroke:#0D9488,color:#134E4A;
-    classDef integrated fill:#1E3A5F,stroke:#2563EB,color:#FFFFFF,stroke-width:2px;
-    class W,G0,E base;
-    class G1 mgmt;
-    class G2 share;
-    class G3 integrated;
-```
+![07 / Integrated ablation study](docs/figures/07-integrated-ablation.svg)
 
 | Group | Resource management | Additional sharing |
 | --- | --- | --- |
@@ -388,22 +201,7 @@ G1 vs G0：管理效益；G2 vs G0：共享效益；G3 vs G1 / G2：各方法的
 
 ### 5.7 P5：最終相容性與隔離
 
-```mermaid
-flowchart TD
-    P["Planner · Task decomposition"]
-    P --> A["Implementer<br/>Sandbox A"]
-    P --> B["Test Writer<br/>Sandbox B"]
-    A --> X["Controlled artifact handoff"]
-    B --> X
-    X --> I["Integrator<br/>Independent sandbox"]
-    I --> V["Final tests + artifact verification"]
-    classDef role fill:#DBEAFE,stroke:#2563EB,color:#172554;
-    classDef share fill:#CCFBF1,stroke:#0D9488,color:#134E4A;
-    classDef test fill:#334155,stroke:#475569,color:#FFFFFF;
-    class P,A,B,I role;
-    class X share;
-    class V test;
-```
+![08 / Real-agent compatibility](docs/figures/08-agent-validation.svg)
 
 既有四角色 run 已經成功，不重新開發 Agent workflow。僅在最終版本需要驗收變動的管理、共享及隔離機制時，執行最小必要案例。主要效能實驗使用固定 replay，真實模型因推理延遲與輸出隨機性不同，用於相容性證明而非主要 speedup benchmark。
 
