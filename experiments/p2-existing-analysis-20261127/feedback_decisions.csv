@@ -1,0 +1,5 @@
+experiment,decision_count,admit_below_low,admit_hysteresis,pause_metrics_unavailable,pause_high_observed,max_sampled_child_memory_bytes,median_decision_latency_s,available_active_samples,samples_under_recorded_parent,max_recorded_memory_pressure_total
+core-mixed-real-20261127-feedback,14,7,0,7,0,6045696,0.325283237,7,,0
+formal-parent-pressure-feedback-4-r1,19,5,10,4,0,26972160,0.113390371,30,30,0
+formal-parent-pressure-high-feedback-4-r1,19,5,10,4,0,24133632,0.119929326,30,30,0
+formal-parent-pressure-recovery-feedback-2-r1,9,5,0,4,0,6483968,0.117573763,5,5,0

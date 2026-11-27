@@ -14,7 +14,7 @@
 
 </div>
 
-> **目前狀態（2026-11-28）**：Sandbox 核心、共同資源限制、資源監控、多種准入策略、唯讀依賴及真實 Agent 協作已有實作或實測證據。P1 Baseline 已以描述性 microbenchmark 結案（非完整公平比較驗收）；P3 已完成跨 UID / workspace 的共享快取命中與小型 C 程式的冷／熱對照，按有限範圍結案（共享 CPU 與準備成本缺失）。下一階段為 P2 Resource Management；完整融合效益及最終驗收仍待完成。本文件包含研究規格與既有成果，不代表所有目標均已驗收。
+> **目前狀態（2026-11-28）**：Sandbox 核心、共同資源限制、資源監控、多種准入策略、唯讀依賴及真實 Agent 協作已有實作或實測證據。P1 Baseline 已以描述性 microbenchmark 結案（非完整公平比較驗收）；P3 已完成跨 UID / workspace 的共享快取命中與小型 C 程式的冷／熱對照，按有限範圍結案（共享 CPU 與準備成本缺失）。P2 已完成既有 19 組／270 筆任務的資源管理分析，按有限範圍結案（完整匹配 R0–R4、batch 指標及 live feedback 尚未驗證）。下一階段為 P4 Integrated Evaluation；完整融合效益及最終驗收仍待完成。本文件包含研究規格與既有成果，不代表所有目標均已驗收。
 
 ## 1. 研究背景與目標
 
@@ -131,13 +131,13 @@ Feedback 暫停的是新工作准入，而非聲稱能安全凍結任意正在�
 
 ![06 / Experimental roadmap](docs/figures/06-experiment-roadmap.svg)
 
-P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄名稱，不重新命名或因此重跑。P1、P3 已按有限範圍結案；剩餘優先順序為 P2 → P4 → P5。
+P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄名稱，不重新命名或因此重跑。P1、P2、P3 已按有限範圍結案；剩餘優先順序為 P4 → P5。P2 未完成的公平端到端指標於 P4 核對與量測。
 
 | 階段 | 已有證據 | 最小必要補充 | 預期／待驗證結論 |
 | --- | --- | --- | --- |
 | **P0** 工作負載特性 | 兩套公開資料分析；TraceLab 四操作五輪 | 整理分布與資源指標，重用現有 profile | 操作需求存在差異；不能只靠事件時間推論 CPU 或跨 Agent 競爭 |
 | **P1** Sandbox Baseline | v11 三環境各 35 筆 exit 0；v12 Git Search/Add 各 15 筆通過 runner 檢查 | 已結案（有限範圍）；pytest、工具鏈及 I/O 限制保留，不再補測 | 描述 launcher 與短指令成本，非純隔離因果比較 |
-| **P2** 資源管理 | 五種策略、多批 pressure、1–16 worker replay | 匹配共同預算、負載與快取；補 live transition、slowdown | 低壓可能沒有收益；高壓可能減少 OOM 或改善成功吞吐 |
+| **P2** 資源管理 | 19 組／270 筆任務；六組匹配父層設定；61 個唯一決策 | 既有分析結案；P4 核對完整公平條件、batch/slowdown；R4 不選為融合主策略 | R3 接近 R2，R4 未觀察到延遲收益；未證明 OOM 改善 |
 | **P3** 資源共享 | Private Cold/Warm 各 5/5；Shared Hit 5/5；跨 UID、完整 compile/link/run | 有限範圍結案；共享 CPU、準備成本 N/A | 小型 C 可重用；大規模及完整成本效益未證明 |
 | **P4** 融合 | 已有候選個別組別及部分 ablation | 同條件完整四組；優先重用有效既有組別 | 評估兩種方法的主效應、交互作用及完整系統收益 |
 | **P5** 最終驗收 | 真實四角色、10 passed、8 hash 一致 | 最終版本變動及新信任邊界的回歸驗收 | 維持隔離及開發相容性，無重大回歸 |
@@ -189,7 +189,7 @@ P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄
 | Group | Resource management | Additional sharing |
 | --- | --- | --- |
 | G0 | Linux Default | OFF：合理私有資源 |
-| G1 | P2 選出的策略 | OFF：同 G0 |
+| G1 | R3 Admission（待 P4 匹配驗證） | OFF：同 G0 |
 | G2 | Linux Default | ON：P3 驗證的共享 |
 | G3 | 同 G1 | 同 G2 |
 
@@ -260,41 +260,46 @@ TraceLab 固定公開 checkout、每操作五輪（20/20 exit 0）：
 
 [Baseline 完整報告](FORMAL_SANDBOX_BASELINE_20261127.md) · [v12 修正報告](experiments/formal-v12-comparison-20261128-0142/REPORT.md) · [正式統計 CSV](experiments/formal-v12-comparison-20261128-0142/summary.csv)
 
-### 6.3 資源管理與擴展性（P2）
+### 6.3 資源管理與擴展性（P2：既有分析結案）
 
-[既有 P2 分析證據](experiments/p2-existing-analysis-20261127/README.md)：已發布 190 筆去重任務摘錄、11 組任務統計與 19 組 scaling 摘要；仍須以 Desktop 原始資料核對控制條件。
+從 2026-11-27 normalized archive 重新提取 19 組、270 筆任務（每組五輪），全部 recorded exit / cleanup / inspect 為 0。包括 80 筆先前未整理的低壓策略任務及原 190 筆任務。原始 Desktop JSONL 尚未完整公開，以下是有來源 hash 的分析摘錄，不等同完整公平驗收。
 
-低壓混合工作負載既有報告（五輪，Makespan 中位數；匹配條件待核對）：
+低壓（兩 task／run）：
 
-| Policy | Makespan (s) |
-| --- | ---: |
-| Sequential | 4.844 |
-| Fixed Concurrency | 3.266 |
-| Memory Admission | 3.243 |
-| Feedback | 4.258 |
-
-Memory Admission 與 Fixed Concurrency 差距約 0.7%，目前沒有證據證明顯著加速；Feedback 在此觀察較慢。
-
-壓力實驗：單任務執行時間中位數，並非整批 Makespan。
-
-| Policy | Pressure (s) | High pressure (s) |
+| 策略 | Task median (s) | 成功 |
 | --- | ---: | ---: |
-| Fixed Concurrency | 2.888 | 2.920 |
-| Memory Admission | 2.895 | 2.983 |
-| Feedback | 3.000 | 2.995 |
+| R0 Linux Default（個別 cap/swap 缺失） | 0.930 | 10/10 |
+| R1 Static Quota r2 | 1.633 | 10/10 |
+| R2 Fixed | 1.656 | 10/10 |
+| R3 Admission | 1.649 | 10/10 |
+| R4 Feedback | 1.861 | 10/10 |
 
-每組 20 筆成功任務，記錄共同預算 512 MiB、個別上限 128 MiB；尚需確認其他條件一致，故不支持正式因果排序。Feedback 的即時父層壓力觸發及恢復尚未完整驗證。
+R0 不可作公平加速分母；其他 recorded cap/swap 為 128 MB，budget 為 256 MB。四 worker pressure / high pressure 六組各 20/20 exit 0，父層紀錄一致（2 CPU、512 MiB、144 PID）。
 
-Mixed workload scaling（現有 replay）：
+| Policy | Pressure median (s) | High pressure median (s) | Pressure P95 (s) | High pressure P95 (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed | 2.888 | 2.920 | 3.044 | 3.253 |
+| Admission | 2.895 | 2.983 | 3.126 | 3.315 |
+| Feedback | 3.000 | 2.995 | 3.317 | 3.317 |
 
-| Workers | Successful tasks | Median task time |
-| ---: | ---: | ---: |
+![10 / P2 pressure comparison](docs/figures/10-p2-pressure-results.svg)
+
+相對 Fixed，Admission 的任務中位數 +0.25%／+2.14%，Feedback +3.87%／+2.58%。五輪 task 統計，不是 batch makespan 或獨立 20 次 run；未觀察到降低延遲的證據。Core mixed 的 60 筆任務中，Serial / Fixed / Admission / Feedback 中位數為 1.614 / 1.622 / 1.627 / 1.860 s；不將 task time 當 makespan。
+
+Feedback 選定紀錄共有 61 個唯一決策，19 次因 metrics unavailable 暫停，沒有已記錄的高壓觸發暫停；三個有父層記錄的 cohort 中 available child samples 65/65 路徑位於其 parent。採樣 child memory 不是 parent current；這些資料不證明高壓後恢復。
+
+| Mixed workers | Successful tasks | Median task time |
+| --- | ---: | ---: |
 | 2 | 10/10 | 1.636 s |
 | 4 | 20/20 | 1.712 s |
 | 8 | 40/40 | 1.874 s |
 | 16 | 80/80 | 2.280 s |
 
-另有 1/2/4/8/16 worker × 16/48/96 MiB 的 15 個 feedback 實驗條件、465 筆成功任務。人工 worker working-set 大小不是父層實際 watermark；不同規模資源預算不完全一致。可作描述性擴展結果，不能宣稱優於原始 Docker。
+另有 15 個 feedback scaling 條件、465 筆成功任務摘要；working-set input 不等於 parent watermark，不同規模預算不可直接推論 slowdown。
+
+**P2 結論：** R3 Admission 作為 P4 的 paper-inspired 候選，R2 Fixed 保留強對照；R4 暫不選入主要融合，因未證明額外收益。P2 歷史分析結案不代表完整 matched R0–R4 驗收；原始設定匹配、isolated control、真正 makespan/throughput、OOM、完整 CPU/PSI 與共享成本留給 P4 同條件驗證。不為增加樣本重跑既有 P2。
+
+[P2 結案](docs/P2_CLOSEOUT.md) · [分析報告](experiments/p2-existing-analysis-20261127/REPORT.md) · [270 筆任務](experiments/p2-existing-analysis-20261127/policy_tasks.csv) · [19 組統計](experiments/p2-existing-analysis-20261127/policy_summary.csv) · [Feedback 決策](experiments/p2-existing-analysis-20261127/feedback_decisions.csv)
 
 ### 6.4 共享與編譯快取（P3：有限範圍結案）
 
@@ -364,11 +369,11 @@ Mixed workload scaling（現有 replay）：
 | ---: | --- | --- | --- |
 | 已結案 | P1 Baseline | 保留有限範圍描述性基準及已知限制；不宣稱完整公平比較驗收 | 所有 Baseline 補測 |
 | 已結案 | P3 Shared ccache | 小型 C 跨 UID/workspace 命中及 cold/warm 對照；完整成本限制留存 | 已有效的 P3 組別 |
-| 1 | P2 管理策略 | 匹配策略對照、slowdown；若保留 Feedback，驗證即時高壓與恢復 | 五種策略的重寫、全部 scaling |
-| 2 | P4 2×2 融合 | 四組同條件、有完整成本及正確性數據 | 可匹配的既有對照組 |
-| 3 | P5 最終驗收 | 新增信任邊界及最終版本相容、清理、重現、最終統計 | 已驗收且未受變動影響的功能 |
+| 已結案 | P2 管理策略 | 既有 19 組分析、候選策略與負結果；完整公平驗收限制保留 | 全部有效 P2 歷史組別 |
+| 1 | P4 2×2 融合 | 四組同條件、完整 batch/slowdown/成本及正確性；R2 強對照視必要加入 | 可匹配的既有對照組 |
+| 2 | P5 最終驗收 | 新增信任邊界及最終版本相容、清理、重現、最終統計 | 已驗收且未受變動影響的功能 |
 
-P2 最小補測及停止條件：[P2 剩餘工作](docs/P2_REMAINING.md)。
+[P2 結案與 P4 策略選擇](docs/P2_CLOSEOUT.md)。既有 P2 補測方案保留作歷史規格：[P2 剩餘工作](docs/P2_REMAINING.md)。
 
 ### 安全驗收範圍
 
@@ -386,7 +391,7 @@ P2 最小補測及停止條件：[P2 剩餘工作](docs/P2_REMAINING.md)。
 
 ## 9. 實驗證據與重現性
 
-目前 GitHub 已同步 P1、P3 的選定原始紀錄、報告與部分 runner；P0、P2、P5 的本機原始碼與分析檔仍未全部同步。已上傳證據入口：[實驗索引](experiments/README.md)。以下為舊本機分析證據檔名，**不是已上傳的連結**：
+目前 GitHub 已同步 P1、P3 的選定原始紀錄、P2 的 270 筆 normalized 任務及 19 組統計、報告與部分 runner；P0、P2、P5 的完整本機原始碼與 raw JSONL 仍未全部同步。已上傳證據入口：[實驗索引](experiments/README.md)。以下為舊本機分析證據檔名，**不是已上傳的連結**：
 
 | 證據來源 | 內容 |
 | --- | --- |
