@@ -1,0 +1,9 @@
+run=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/p3-private-final-closeout-20261127T195754Z
+image=rust:1.88-bookworm
+ccache=/workspace/projects/agent-resource-sandbox/ccache-build-formal/ccache
+source=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/formal-fivefold/work/main.c
+include=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/formal-fivefold/include
+pilot_initial_cold=PASS
+private_rounds=5
+shared_hit=preserved_not_rerun
+shared_preparation_cost=unavailable
