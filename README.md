@@ -14,7 +14,7 @@
 
 </div>
 
-> **目前狀態（2026-11-28）**：Sandbox 核心、共同資源限制、資源監控、多種准入策略、唯讀依賴及真實 Agent 協作已有實作或實測證據。P1 Baseline 已以描述性 microbenchmark 結案（非完整公平比較驗收）；跨 Sandbox 編譯快取、資源管理的公平比較及完整融合效益仍待完成。下一階段為 P3 Shared Cache。本文件包含研究規格與既有成果，不代表所有目標均已驗收。
+> **目前狀態（2026-11-28）**：Sandbox 核心、共同資源限制、資源監控、多種准入策略、唯讀依賴及真實 Agent 協作已有實作或實測證據。P1 Baseline 已以描述性 microbenchmark 結案（非完整公平比較驗收）；P3 已完成跨 UID / workspace 的共享快取命中與小型 C 程式的冷／熱對照，按有限範圍結案（共享 CPU 與準備成本缺失）。下一階段為 P2 Resource Management；完整融合效益及最終驗收仍待完成。本文件包含研究規格與既有成果，不代表所有目標均已驗收。
 
 ## 1. 研究背景與目標
 
@@ -50,7 +50,7 @@ AI Coding Agent 不只呼叫語言模型，也需要在作業系統中執行 Git
 
 ![02 / System architecture](docs/figures/02-system-architecture.svg)
 
-**圖例：** 藍色是管理機制；青綠色是受控共享與服務；白／灰色是執行隔離層；黃色虛線是目前尚待完成有效重用驗證的共享編譯快取。Feedback 已有實作，但其控制效益仍需驗證。圖示為目標架構而非全部功能已完成的證明。
+**圖例：** 藍色是管理機制；青綠色是受控共享與服務；白／灰色是執行隔離層；黃色虛線是受信任發布的共享編譯快取，其小型 C 工作負載命中已驗證，較大工作負載與完整成本仍待評估。Feedback 已有實作，但其控制效益仍需驗證。圖示為目標架構而非全部功能已完成的證明。
 
 | 元件 | 職責 | 現有狀態 |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ AI Coding Agent 不只呼叫語言模型，也需要在作業系統中執行 Git
 | Isolation Policy | UID、workspace、namespace、唯讀 root、capability、網路限制 | 基礎機制已有，最終安全驗收待完成 |
 | Resource Monitor | 父層和子層 cgroup 採樣及事件紀錄 | 已有實作 |
 | Scheduler | 固定配額、固定並行、Memory Admission、Feedback | 已有策略，效益待驗證 |
-| Sharing Manager | 唯讀依賴、可信快取及權限 | wheelhouse 已有；共享 ccache 待修復 |
+| Sharing Manager | 唯讀依賴、可信快取及權限 | wheelhouse 已有；共享 ccache 已驗證小型 C 命中 |
 | Artifact Broker | 經授權的成果發布、驗證與匯入 | 成功案例已有；競態等邊界待測 |
 | Model Broker | 受限模型請求，不向容器交付主機憑證 | 已有真實模型案例 |
 | Experiment Runner | 固定 workload、重複量測、原始紀錄與比較 | 已累積大量實驗 |
@@ -131,14 +131,14 @@ Feedback 暫停的是新工作准入，而非聲稱能安全凍結任意正在�
 
 ![06 / Experimental roadmap](docs/figures/06-experiment-roadmap.svg)
 
-P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄名稱，不重新命名或因此重跑。P1 已以有限範圍描述性結果結案；P2、P3 可以獨立推進，剩餘優先順序為 P3 → P2 → P4 → P5。
+P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄名稱，不重新命名或因此重跑。P1、P3 已按有限範圍結案；剩餘優先順序為 P2 → P4 → P5。
 
 | 階段 | 已有證據 | 最小必要補充 | 預期／待驗證結論 |
 | --- | --- | --- | --- |
 | **P0** 工作負載特性 | 兩套公開資料分析；TraceLab 四操作五輪 | 整理分布與資源指標，重用現有 profile | 操作需求存在差異；不能只靠事件時間推論 CPU 或跨 Agent 競爭 |
 | **P1** Sandbox Baseline | v11 三環境各 35 筆 exit 0；v12 Git Search/Add 各 15 筆通過 runner 檢查 | 已結案（有限範圍）；pytest、工具鏈及 I/O 限制保留，不再補測 | 描述 launcher 與短指令成本，非純隔離因果比較 |
 | **P2** 資源管理 | 五種策略、多批 pressure、1–16 worker replay | 匹配共同預算、負載與快取；補 live transition、slowdown | 低壓可能沒有收益；高壓可能減少 OOM 或改善成功吞吐 |
-| **P3** 資源共享 | wheelhouse、private cache、共享讀取與既有對照 | 修正跨 UID cache hit、正確性及成本，補必要重複 | 減少重複編譯；可能有 I/O 或準備開銷 |
+| **P3** 資源共享 | Private Cold/Warm 各 5/5；Shared Hit 5/5；跨 UID、完整 compile/link/run | 有限範圍結案；共享 CPU、準備成本 N/A | 小型 C 可重用；大規模及完整成本效益未證明 |
 | **P4** 融合 | 已有候選個別組別及部分 ablation | 同條件完整四組；優先重用有效既有組別 | 評估兩種方法的主效應、交互作用及完整系統收益 |
 | **P5** 最終驗收 | 真實四角色、10 passed、8 hash 一致 | 最終版本變動及新信任邊界的回歸驗收 | 維持隔離及開發相容性，無重大回歸 |
 
@@ -180,7 +180,7 @@ P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄
 
 先用最小可重現工作驗證：可信 builder 建立 cache → 不同 UID / workspace 的容器實際命中 → 同源建置與測試正確 → 不允許修改共享資料。機制通過後才正式重複量測。固定來源、編譯選項、編譯器、準備條件；區分初次準備與後續重用。
 
-共享快取的研究價值不是 ccache 本身，而是**原本互相隔離的 Sandbox 能安全重用相同建置結果**。私有熱快取是強對照；不能只對無快取宣稱加速。
+共享快取的研究價值不是 ccache 本身，而是**原本互相隔離的 Sandbox 能受控重用相同建置結果**。私有熱快取是強對照；不能只對無快取宣稱加速。P3 已按小型 C 工作負載結案：S1 冷／熱及 S2 預填共享各五輪；S0 只有歷史不同工作負載觀察，不混入此對照。較大工作負載與準備成本納入 P4 評估，不再重跑已有效 P3 組別。
 
 ### 5.6 P4：最終核心對照與 2 × 2 消融
 
@@ -294,17 +294,25 @@ Mixed workload scaling（現有 replay）：
 
 另有 1/2/4/8/16 worker × 16/48/96 MiB 的 15 個 feedback 實驗條件、465 筆成功任務。人工 worker working-set 大小不是父層實際 watermark；不同規模資源預算不完全一致。可作描述性擴展結果，不能宣稱優於原始 Docker。
 
-### 6.4 共享與編譯快取（P3）
+### 6.4 共享與編譯快取（P3：有限範圍結案）
 
-最新 envfix pilot，每模式一輪，clean build/rebuild：
+目前成功的共享快取由相同 compiler / ccache 環境建立，兩個不同 UID 的 Docker consumer 產生一致的 object hash；後續五輪 Shared Hit 使用不同 host workspace、交替 UID，完成 compile、link、run。唯讀寫入探測被拒；後續報告記錄快取內容完整性檢查。原本 Private Cold/Warm 皆設為 read-only 的測試已被修正批次取代。
 
-| Mode | Cold build (s) | Clean warm rebuild (s) | Interpretation |
-| --- | ---: | ---: | --- |
-| Uncached | 134.28 | 134.04 | 無快取對照 |
-| Private cache | 143.70 | 9.97 | 私有快取顯示潛在收益 |
-| Shared read-only | 143.54 | 143.57 | 尚未證明有效跨 Sandbox 重用 |
+| Mode | 有效輪數 | Cache result | Wall median (ms) | Container CPU median (ms) |
+| --- | ---: | --- | ---: | ---: |
+| Private Cold | 5/5 | Miss + 2 storage writes | 177.113 | 33.271 |
+| Private Warm | 5/5 | Direct hit | 156.221 | 15.966 |
+| Shared Hit | 5/5 | Direct hit | 150.503 | N/A |
 
-私有快取相對無快取的 warm rebuild 約 13.44× 是單輪觀察，**不是我們共享技術的加速比**。共享模式觀察到 reads/zero writes，但 reads 不等於 hits。輸出 hash 差異、準備成本及跨工作區 key/content 正確性仍需釐清。其他 shared/private 比較已有紀錄，但準備成本不完全對稱，暫不支持共享效益結論。
+同一小型 C 工作負載；15 筆均記錄 exit 0、p3-ok，且 object/executable hash 一致。Private Cold/Warm 為五輪配對，刪除輸出後重新編譯；Shared Hit 為先前保留批次，未重跑。上述 wall time 包含 Docker 啟動；Private Warm CPU 中位數比 Cold 少約 52.0%。Shared wall time 接近 Private Warm，與 Cold 的差異約 15.0%，但這是跨批次描述性差異，未計入 seed 準備成本，且 Shared CPU 不可用，不能宣稱完整匹配因果加速或共享 CPU 降低 52%。
+
+![09 / P3 measured cache results](docs/figures/09-p3-cache-results.svg)
+
+私有快取每輪 cold 後約 5,900,959 bytes；共享快取保留批次記錄同樣大小且前後一致。此為該測試的目錄大小，不是已量測的多 Agent 整體磁碟節省。舊大型 ccache checkout 的共享讀取未命中、R5 Ninja no-op 與早期錯誤的 read/write 統計均不納入有效熱建置結果。小型 C 不代表大型專案效能；Shared CPU、準備成本及空白 preflight log 為已知限制。
+
+**結論：跨 Sandbox 編譯結果受控重用可行，完整運算與儲存節省仍由 P4 的共同預算與匹配工作負載驗證。**
+
+[P3 機制與初步測試](experiments/p3-shared-cache-20261128-r1/REPORT.md) · [Shared Hit 五輪原始紀錄](experiments/p3-formal-followup-20261128/p3-formal-20261128-193300/results.csv) · [最終 Private Cold/Warm 報告](experiments/p3-private-final-closeout-20261127T195754Z/REPORT.md) · [原始 CSV](experiments/p3-private-final-closeout-20261127T195754Z/results.csv) · [P3 結案總表](docs/P3_CLOSEOUT.md)
 
 ### 6.5 真實 Agent 與功能性隔離（P5）
 
@@ -317,7 +325,7 @@ Mixed workload scaling（現有 replay）：
 
 ### 6.6 現階段結論
 
-目前已證明基本執行、隔離控制與真實 Agent 相容性的可行性。**尚未證明完整系統比原始 Docker 更快、共享 ccache 有穩定加速，或 Feedback 能改善高壓效能。** 這正是剩餘實驗的重點，而非重新實作基本 Sandbox。
+目前已有基本執行、隔離控制、真實 Agent 相容性及小型 C 跨 Sandbox 快取命中的可行性證據。**尚未證明完整系統比原始 Docker 更快、共享 ccache 在大型工作負載具穩定淨收益，或 Feedback 能改善高壓效能。** 這正是剩餘實驗的重點，而非重新實作基本 Sandbox。
 
 ## 7. 評估規範及預期成果
 
@@ -353,10 +361,12 @@ Mixed workload scaling（現有 replay）：
 | 優先 | 工作 | 完成條件 | 不重做 |
 | ---: | --- | --- | --- |
 | 已結案 | P1 Baseline | 保留有限範圍描述性基準及已知限制；不宣稱完整公平比較驗收 | 所有 Baseline 補測 |
-| 1 | P3 Shared ccache | 跨 UID/workspace 真正命中、正確建置／測試、唯讀邊界、匹配成本比較 | wheelhouse、私有快取基本機制 |
-| 2 | P2 管理策略 | 補匹配策略與 slowdown；如保留 Feedback，取得同 run 的即時高壓／恢復證據，並評估實際收益 | 五種策略的重寫、全部 scaling |
-| 3 | P4 2×2 融合 | 四組同條件、有完整成本及正確性數據 | 可匹配的既有對照組 |
-| 4 | P5 最終驗收 | 新增信任邊界及最終版本相容、清理、重現、最終統計 | 已驗收且未受變動影響的功能 |
+| 已結案 | P3 Shared ccache | 小型 C 跨 UID/workspace 命中及 cold/warm 對照；完整成本限制留存 | 已有效的 P3 組別 |
+| 1 | P2 管理策略 | 匹配策略對照、slowdown；若保留 Feedback，驗證即時高壓與恢復 | 五種策略的重寫、全部 scaling |
+| 2 | P4 2×2 融合 | 四組同條件、有完整成本及正確性數據 | 可匹配的既有對照組 |
+| 3 | P5 最終驗收 | 新增信任邊界及最終版本相容、清理、重現、最終統計 | 已驗收且未受變動影響的功能 |
+
+P2 最小補測及停止條件：[P2 剩餘工作](docs/P2_REMAINING.md)。
 
 ### 安全驗收範圍
 
@@ -374,7 +384,7 @@ Mixed workload scaling（現有 replay）：
 
 ## 9. 實驗證據與重現性
 
-目前此 GitHub README 是研究綜覽；本機原始碼、分析檔及實驗紀錄尚未全部同步。以下為目前使用的證據檔案名稱，**不是已上傳的連結**：
+目前 GitHub 已同步 P1、P3 的選定原始紀錄、報告與部分 runner；P0、P2、P5 的本機原始碼與分析檔仍未全部同步。已上傳證據入口：[實驗索引](experiments/README.md)。以下為舊本機分析證據檔名，**不是已上傳的連結**：
 
 | 證據來源 | 內容 |
 | --- | --- |
