@@ -1,5 +1,9 @@
 # P4 Integrated Evaluation (2026-11-28)
 
+## Acceptance status: P4 incomplete — exploratory pilots only
+
+These four pilot groups do not satisfy the requested P4 2×2 evaluation. They use wheelhouse sharing rather than compiler-cache reuse, lack verified ccache hits, and have mismatched parent CPU and task limits. They are not qualifying formal P4 repetitions. `median_elapsed_s` is the median of individual task elapsed times, not four-worker makespan. No factorial interaction or G3-vs-G0 causal conclusion is supported.
+
 ## Scope and execution
 
 Four bounded five-repeat groups were run with the existing `scripts/docker_resource_policy.py` runner, pinned local Rust image, TraceLab checkout, offline wheelhouse, 40 MiB pressure touch, and project-owned parent slices. No P2/P3 mechanism or runner code was modified. Each group had a 120-second outer timeout and the runner's 45-second per-container timeout.
@@ -44,7 +48,7 @@ The existing mixed runner's sharing mechanism is a read-only wheelhouse/shared d
 
 All four groups completed the same four-worker mixed workload and five repeats, with common 512 MiB parent memory, 128 MiB per-container cap, 0.5 CPU, 32 PIDs, network disabled, read-only source/dependency mounts, and pinned image. G0/G2 use the existing runner's serial `docker_limits` dispatch; G1/G3 use memory admission at concurrency two and show maximum overlap two. This permits descriptive management × sharing observations, but not a clean four-cell factorial estimate for unconstrained four-way concurrency because management changes dispatch concurrency.
 
-No OOM occurred, and no ccache hit rate or compiler-cache preparation cost is available. Parent cgroup properties and cleanup records are preserved in every raw directory. No global cache flush/prune, downloads, host credential mounts, or push was performed.
+No OOM was reported in the captured task records; this is not an independently verified cgroup OOM-event count. No ccache hit rate or compiler-cache preparation cost is available. Parent cgroup properties and cleanup records are preserved in every raw directory. No global cache flush/prune, downloads, host credential mounts, or push was performed.
 
 ## Reproduction
 

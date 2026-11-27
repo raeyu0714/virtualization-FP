@@ -1,8 +1,12 @@
 # P4 independent acceptance audit
 
+## Status: incomplete; exploratory pilots, not qualifying P4 cells
+
+`median_elapsed_s` is per-task elapsed median, not four-worker makespan.
+
 ## Verified raw coverage
 
-The four published raw JSONL directories contain 20 rows each (four task identities × five repeats), 80 rows total. Every row has exit code 0, Docker inspect success, cleanup success, and the task stdout contains the recorded 38-test pass result and GCC compile/latency execution. The raw task metrics include CPU microseconds, memory current/peak and pids peak; parent envelope files record the actual parent slice properties. No OOM event is reported.
+The four published raw JSONL directories contain 20 rows each (four task identities × five repeats), 80 rows total. Every row has exit code 0, Docker inspect success, cleanup success, and the task stdout contains the recorded 38-test pass result and GCC compile/latency execution. The raw task metrics include CPU microseconds, memory current/peak and pids peak; parent envelope files record the actual parent slice properties. No OOM event is reported in the records; the published data does not establish a complete cgroup OOM-event count.
 
 ## Treatment boundary
 

@@ -446,4 +446,4 @@ virtualization-FP/
 
 </div>
 
-- P4 evidence and acceptance limits: see [P4 report](P4_INTEGRATED_EVALUATION_20261128.md) and [independent audit](P4_INDEPENDENT_AUDIT.md). Shared mode is a wheelhouse mount rather than ccache, and management cells have asymmetric dispatch and CPU quotas.
+- P4 is incomplete; pilot evidence and acceptance limits: see [P4 report](P4_INTEGRATED_EVALUATION_20261128.md) and [independent audit](P4_INDEPENDENT_AUDIT.md). Shared mode is a wheelhouse mount rather than ccache, and management cells have asymmetric dispatch and CPU quotas.
