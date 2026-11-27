@@ -1,0 +1,7 @@
+arm,operation,valid_n,runtime_median_s,startup_median_s,limits_verified_n,cleanup_verified_n
+native,git_search,5,0.002154714,0.022536959033459425,5,5
+bwrap,git_search,5,0.006235428,0.021361172024626285,5,5
+docker,git_search,5,0.002231103,0.10700231697410345,5,5
+native,git_add,6,0.0019167575,0.020163899491308257,6,6
+bwrap,git_add,6,0.0058308809999999996,0.02050781701109372,6,6
+docker,git_add,6,0.001961268,0.10806757552199997,6,6

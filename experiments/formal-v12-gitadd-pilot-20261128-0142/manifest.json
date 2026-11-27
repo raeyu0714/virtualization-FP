@@ -1,0 +1,42 @@
+{
+  "schema": "arsb-formal-baseline-v9-pilot",
+  "mode": "pilot",
+  "arms": [
+    "native",
+    "bwrap",
+    "docker"
+  ],
+  "operations": [
+    "git_add"
+  ],
+  "repeats": 1,
+  "fixture_sha256": "34dc17925df1ce93df09ede709ac6041567d9281e903de0ab248fcfd9fdd6c74",
+  "image": "rust@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+  "wheelhouse": "/workspace/projects/agent-resource-sandbox/experiments/mixed-shared-wheelhouse",
+  "wheel_files": [
+    "iniconfig-2.3.1-py3-none-any.whl",
+    "packaging-26.4-py3-none-any.whl",
+    "pluggy-1.7.0-py3-none-any.whl",
+    "pytest-8.3.4-py3-none-any.whl"
+  ],
+  "pytest_version": "8.3.4",
+  "interpreter_versions": {
+    "native_bwrap": "host Python 3.12.3",
+    "docker": "image Python 3.11.2"
+  },
+  "limits": {
+    "cpu_quota": "100%",
+    "memory_max_bytes": 536870912,
+    "memory_swap_max_bytes": 536870912,
+    "tasks_max": 128,
+    "network": "none",
+    "cache": "fresh fixture; shared OS/page caches not flushed"
+  },
+  "host_psi": {
+    "cpu": "some avg10=0.00 avg60=0.00 avg300=0.00 total=969406497\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1800342\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1797488",
+    "io": "some avg10=0.00 avg60=0.00 avg300=0.00 total=39453207\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=37784496"
+  },
+  "preserved_failures": true,
+  "comparability": "actual cgroup constraints and resource counters required per valid row; interpreter versions differ"
+}

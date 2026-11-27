@@ -1,0 +1,2 @@
+search.txt:1:arsb-formal
+src/main.c:2:int main(void){ puts("arsb-formal-ok"); return 0; }

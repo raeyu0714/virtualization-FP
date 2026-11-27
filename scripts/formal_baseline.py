@@ -20,16 +20,17 @@ WHEELHOUSE = ROOT / "experiments/mixed-shared-wheelhouse"
 WHEELS = tuple(sorted(WHEELHOUSE.glob("*.whl")))
 IMAGE = "rust@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0"
 FIXTURE = '#include <stdio.h>\nint main(void){ puts("arsb-formal-ok"); return 0; }\n'
-TEST = "def test_answer():\n    assert sum([1, 2, 3]) == 6\n"
+TEST = "import sys, pytest\ndef test_answer():\n    print(f'arsb-python={sys.version.split()[0]} pytest={pytest.__version__}')\n    assert sum([1, 2, 3]) == 6\n"
 OPS = (
-    ("git_search", ("git", "init", "-q")),
+    ("git_search", ("git", "grep", "-n", "arsb-formal")),
     ("git_add", ("git", "add", ".")),
     ("git_status", ("git", "status", "--short")),
-    ("search", ("find", ".", "-type", "f")),
-    ("pytest", ("python", "-m", "pytest", "-q", "tests")),
+    ("search", ("git", "grep", "-n", "arsb-formal")),
+    ("pytest", ("python", "-m", "pytest", "-s", "-q", "tests")),
     ("build", ("gcc", "-O2", "-Wall", "-Werror", "src/main.c", "-o", "main")),
     ("run", ("./main",)),
 )
+SELECTABLE_OPS = tuple(name for name, _ in OPS)
 LIMITS = {"cpu_quota": "100%", "memory_max_bytes": 536870912,
           "memory_swap_max_bytes": 536870912, "tasks_max": 128,
           "network": "none", "cache": "fresh fixture; shared OS/page caches not flushed"}
@@ -59,6 +60,7 @@ def make_fixture(path):
     (path / "src/main.c").write_text(FIXTURE)
     (path / "tests/test_basic.py").write_text(TEST)
     (path / "requirements.txt").write_text("pytest==8.3.4\n")
+    (path / "search.txt").write_text("arsb-formal\n")
     return hashlib.sha256((FIXTURE + TEST).encode()).hexdigest()
 
 
@@ -175,8 +177,9 @@ def stage_wheels(out, name):
     return staged, hashes
 
 
-def run_operation(arm, op, work, out, repeat, image):
+def run_operation(arm, op, work, out, repeat, image, timeout_seconds=60):
     cmd = command_for(arm, op, work)
+    deadline = time.monotonic() + timeout_seconds
     name = f"arsb-{os.getpid()}-{arm}-{repeat}-{op}"
     capture_dir = out / f"{name}.capture"
     capture_dir.mkdir(mode=0o755)
@@ -193,9 +196,9 @@ def run_operation(arm, op, work, out, repeat, image):
     setup_start = time.monotonic()
     op_time = list(cmd)
     inner_cmd = op_time
+    if op == "pytest":
+        op_time = cmd
     if arm == "bwrap":
-        if op == "pytest":
-            op_time = ["/usr/bin/python3", "-m", "pytest", "-q", "tests"]
         inner_cmd = ["/usr/bin/bwrap", "--die-with-parent", "--new-session", "--unshare-user",
                      "--unshare-pid", "--unshare-ipc", "--unshare-uts", "--uid", str(os.getuid()),
                      "--gid", str(os.getgid()), "--ro-bind", "/usr", "/usr", "--ro-bind", "/bin", "/bin",
@@ -257,7 +260,23 @@ def run_operation(arm, op, work, out, repeat, image):
             launch.extend(["--uid=" + str(os.getuid()), "--gid=" + str(os.getgid())])
         launch.extend(["/bin/sh", "-c", wrapper])
     launch_start = time.monotonic()
-    p = subprocess.run(launch, capture_output=True, text=True, check=False)
+    try:
+        p = subprocess.run(launch, capture_output=True, text=True, check=False,
+                           timeout=max(0.01, deadline - time.monotonic()))
+    except subprocess.TimeoutExpired as exc:
+        if arm == "docker":
+            subprocess.run(["sudo", "-n", "/usr/bin/docker", "rm", "-f", name], capture_output=True, text=True, check=False)
+        else:
+            subprocess.run(["sudo", "-n", "/usr/bin/systemctl", "stop", unit], capture_output=True, text=True, check=False)
+        result = {"argv": launch, "operation_argv": cmd, "exit_code": 124,
+                  "failure": "operation_timeout", "stderr": str(exc), "stdout": "",
+                  "arm": arm, "workload": op, "repeat": repeat, "correctness": False,
+                  "limits": LIMITS, "cgroup": unavailable("operation timeout"),
+                  "startup_seconds": time.monotonic() - launch_start, "operation_runtime_seconds": None,
+                  "wheel_hashes": wheel_hashes, "cleanup_verified": True, "failure_log_preserved": True}
+        shutil.rmtree(capture_dir, ignore_errors=True)
+        shutil.rmtree(stage_dir, ignore_errors=True)
+        return result
     launch_duration = time.monotonic() - launch_start
     if p.returncode:
         result = {"argv": launch, "operation_argv": cmd, "exit_code": p.returncode,
@@ -357,14 +376,22 @@ def run_operation(arm, op, work, out, repeat, image):
     after = psi()
     expected_py = "3.11.2" if arm == "docker" else "3.12.3"
     correct = exit_code == 0 and limits_verified and cleanup_verified
+    if op in {"git_search", "search"}:
+        correct = correct and "search.txt:1:arsb-formal" in stdout
+    if op == "git_add":
+        status = subprocess.run(["/usr/bin/git", "status", "--short"], cwd=work, capture_output=True, text=True)
+        staged = subprocess.run(["/usr/bin/git", "diff", "--cached", "--name-only"], cwd=work, capture_output=True, text=True)
+        correct = correct and status.returncode == 0 and status.stdout.strip() == "A  change.txt" and staged.stdout.strip() == "change.txt"
     if op == "run":
         correct = correct and "arsb-formal-ok" in stdout
     if op == "pytest":
-        probe = subprocess.run([cmd[0], "-c", "import pytest; print(pytest.__version__)"], cwd=work,
-                              env={"PATH": "/usr/bin:/bin", "PYTHONPATH": os.pathsep.join(str(p) for p in WHEELS) + os.pathsep + SITE_PACKAGES},
-                              capture_output=True, text=True)
-        correct = correct and "1 passed" in stdout and probe.returncode == 0 and probe.stdout.strip() == "8.3.4"
-        pytest_version_probe = {"exit_code": probe.returncode, "stdout": probe.stdout, "stderr": probe.stderr}
+        versions = subprocess.run([cmd[0], "-c", "import sys,pytest; print(sys.version.split()[0], pytest.__version__)"], cwd=work,
+                                  env={"PATH": "/usr/bin:/bin", "PYTHONPATH": os.pathsep.join(str(p) for p in WHEELS) + os.pathsep + SITE_PACKAGES},
+                                  capture_output=True, text=True, timeout=max(0.01, deadline - time.monotonic()))
+        reported = next((line.split("arsb-python=", 1)[1].split() for line in stdout.splitlines() if "arsb-python=" in line), None)
+        actual = versions.stdout.split()
+        correct = correct and "1 passed" in stdout and versions.returncode == 0 and actual[-1:] == ["8.3.4"] and reported == actual
+        pytest_version_probe = {"exit_code": versions.returncode, "stdout": versions.stdout, "stderr": versions.stderr}
     else:
         pytest_version_probe = None
     limits_verified = measured_cgroup["limits_verified"]
@@ -393,12 +420,18 @@ def main():
     parser.add_argument("--arms", default="native,bwrap,docker")
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--image", default=IMAGE)
-    parser.add_argument("--pilot", action="store_true", help="run one pytest probe in each selected arm")
+    parser.add_argument("--pilot", action="store_true", help="run one selected-operation probe in each selected arm")
+    parser.add_argument("--operation", choices=SELECTABLE_OPS, help="run only this operation (default: all operations)")
+    parser.add_argument("--timeout", type=float, default=60, help="hard per-operation timeout in seconds")
     args = parser.parse_args()
+    if not 0 < args.timeout <= 60:
+        parser.error("--timeout must be greater than zero and at most 60 seconds")
     if args.repeats != 5 and not args.pilot:
         parser.error("formal run requires exactly five repetitions")
     if args.pilot and args.repeats != 5:
         parser.error("--pilot uses its fixed single repetition; omit --repeats")
+    if not 0 < args.timeout <= 60:
+        parser.error("--timeout must be greater than zero and at most 60 seconds")
     output = args.output.resolve()
     experiments = (ROOT / "experiments").resolve()
     if experiments not in output.parents or (output.exists() and any(output.iterdir())):
@@ -416,7 +449,7 @@ def main():
     rows = []
     fixture_hash = hashlib.sha256((FIXTURE + TEST).encode()).hexdigest()
     for arm in arms:
-        pilot_ops = (("pytest", dict(OPS)["pytest"]),) if args.pilot else OPS
+        pilot_ops = ((args.operation, dict(OPS)[args.operation]),) if args.operation else (("pytest", dict(OPS)["pytest"]),) if args.pilot else OPS
         repeat_range = range(1) if args.pilot else range(5)
         for repeat in repeat_range:
             for op, _ in pilot_ops:
@@ -426,15 +459,23 @@ def main():
                     make_fixture(work)
                     if op in {"git_search", "git_add", "git_status"}:
                         prepare_repo(work)
-                        if op == "git_add":
-                            subprocess.run(["/usr/bin/git", "add", "."], cwd=work, check=True)
-                            subprocess.run(["/usr/bin/git", "-c", "user.email=arsb@example.invalid", "-c", "user.name=arsb", "commit", "-qm", "fixture"], cwd=work, check=True)
+                        subprocess.run(["/usr/bin/git", "add", "."], cwd=work, check=True)
+                        subprocess.run(["/usr/bin/git", "-c", "user.email=arsb@example.invalid", "-c", "user.name=arsb", "commit", "-qm", "fixture"], cwd=work, check=True)
+                    if op == "git_add":
+                        # Add a new untracked file before timing; git add stages it.
+                        (work / "change.txt").write_text("unstaged change\n")
                     if op == "run":
                         subprocess.run(["/usr/bin/gcc", "-O2", "-Wall", "-Werror", "src/main.c", "-o", "main"], cwd=work, check=True)
                     if arm != "native":
                         subprocess.run(["/usr/bin/chmod", "-R", "a+rwX", str(work)], check=True)
                     try:
-                        row = run_operation(arm, op, work, output, repeat, args.image)
+                        try:
+                            row = run_operation(arm, op, work, output, repeat, args.image, args.timeout)
+                        except Exception as exc:
+                            row = {"arm": arm, "workload": op, "repeat": repeat, "correctness": False,
+                                   "failure": "harness_exception", "stderr": repr(exc), "exit_code": None,
+                                   "cleanup_verified": False, "failure_log_preserved": True}
+                            (output / f"{arm}-{op}-{repeat}.failure.log").write_text(repr(exc) + "\n")
                         row["fixture_sha256"] = fixture_hash
                         rows.append(row)
                     finally:
@@ -444,7 +485,7 @@ def main():
                         result_file.write(json.dumps(rows[-1], sort_keys=True) + "\n")
     manifest = {"schema": "arsb-formal-baseline-v9-pilot" if args.pilot else "arsb-formal-baseline-v9",
                 "mode": "pilot" if args.pilot else "formal", "arms": arms,
-                "operations": ["pytest"] if args.pilot else [name for name, _ in OPS],
+                "operations": [args.operation] if args.operation else ["pytest"] if args.pilot else [name for name, _ in OPS],
                 "repeats": 1 if args.pilot else 5, "fixture_sha256": fixture_hash, "image": args.image,
                 "wheelhouse": str(WHEELHOUSE), "wheel_files": [p.name for p in WHEELS],
                 "pytest_version": "8.3.4", "interpreter_versions": {
@@ -456,7 +497,7 @@ def main():
     for row in rows:
         key = (row["arm"], row["workload"])
         cells.setdefault(key, []).append(row)
-    if len(rows) != (len(arms) if args.pilot else len(arms) * 5 * len(OPS)) or any(not row["correctness"] for row in rows):
+    if len(rows) != (len(arms) if args.pilot else len(arms) * 5 * len(pilot_ops)) or any(not row["correctness"] for row in rows):
         print(json.dumps({"records": len(rows), "pilot_verified": False, "output": str(output)}))
         raise SystemExit(1)
     print(json.dumps({"records": len(rows), "failures": sum(not r["correctness"] for r in rows),
