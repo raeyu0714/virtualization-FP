@@ -2,6 +2,8 @@
 
 狀態：已有策略與描述性實驗；正式匹配比較未完成。依 2026-11-27 本機盤點及分析包（非目前 GitHub 原始資料），不將未審閱目錄視為未執行。GitHub 尚缺 P2 原始結果及 runner，正式補測前先在 Desktop 核對既有檔案。
 
+[已同步的歷史分析摘錄](../experiments/p2-existing-analysis-20261127/README.md)：190 筆任務及 scaling 統計，非原始 Desktop logs。
+
 ## 可沿用的既有成果
 
 - 共同父層 cgroup、資源監控與准入策略已有實作；不重寫架構。

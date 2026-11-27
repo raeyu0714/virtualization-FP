@@ -1,0 +1,12 @@
+experiment,task_count,success_count,median_task_seconds,configured_cap_mb,budget_mb
+core-mixed-real-20261127-admission,15,15,1.626585126,128,256
+core-mixed-real-20261127-feedback,15,15,1.860340949,128,256
+core-mixed-real-20261127-fixed,15,15,1.622437689,128,256
+core-mixed-real-20261127-serial,15,15,1.614002328,128,256
+formal-parent-pressure-feedback-4-r1,20,20,2.999568039,128,512
+formal-parent-pressure-fixed-4-r1,20,20,2.887820353,128,512
+formal-parent-pressure-high-admission-4-r1,20,20,2.982715058,128,512
+formal-parent-pressure-high-feedback-4-r1,20,20,2.995335085,128,512
+formal-parent-pressure-high-fixed-4-r1,20,20,2.920110262,128,512
+formal-parent-pressure-memory-admission-4-r1,20,20,2.895057890,128,512
+formal-parent-pressure-recovery-feedback-2-r1,10,10,2.977464988,128,256

@@ -262,6 +262,8 @@ TraceLab 固定公開 checkout、每操作五輪（20/20 exit 0）：
 
 ### 6.3 資源管理與擴展性（P2）
 
+[既有 P2 分析證據](experiments/p2-existing-analysis-20261127/README.md)：已發布 190 筆去重任務摘錄、11 組任務統計與 19 組 scaling 摘要；仍須以 Desktop 原始資料核對控制條件。
+
 低壓混合工作負載既有報告（五輪，Makespan 中位數；匹配條件待核對）：
 
 | Policy | Makespan (s) |
