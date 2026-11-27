@@ -1,0 +1,5 @@
+3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66  /tmp/out.o
+[2026-11-27T19:14:38.980663 7    ] Result: direct_cache_hit
+[2026-11-27T19:14:38.980666 7    ] Result: local_storage_hit
+[2026-11-27T19:14:38.980668 7    ] Result: local_storage_read_hit
+[2026-11-27T19:14:38.980671 7    ] Result: local_storage_read_hit

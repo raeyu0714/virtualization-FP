@@ -1,0 +1,16 @@
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-b.log:[2026-11-27T19:11:12.024706 7    ] Result: direct_cache_hit
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-b.log:[2026-11-27T19:11:12.024709 7    ] Result: local_storage_hit
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-b.log:[2026-11-27T19:11:12.024712 7    ] Result: local_storage_read_hit
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-b.log:[2026-11-27T19:11:12.024715 7    ] Result: local_storage_read_hit
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/producer.log:[2026-11-27T19:10:23.170724 7    ] Result: cache_miss
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/producer.log:[2026-11-27T19:10:23.170728 7    ] Result: direct_cache_miss
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/producer.log:[2026-11-27T19:10:23.170731 7    ] Result: local_storage_miss
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/producer.log:[2026-11-27T19:10:23.170734 7    ] Result: local_storage_read_miss
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/producer.log:[2026-11-27T19:10:23.170737 7    ] Result: local_storage_read_miss
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/producer.log:[2026-11-27T19:10:23.170740 7    ] Result: local_storage_write
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/producer.log:[2026-11-27T19:10:23.170743 7    ] Result: local_storage_write
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/producer.log:[2026-11-27T19:10:23.170746 7    ] Result: preprocessed_cache_miss
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-a.log:[2026-11-27T19:11:11.879634 7    ] Result: direct_cache_hit
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-a.log:[2026-11-27T19:11:11.879637 7    ] Result: local_storage_hit
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-a.log:[2026-11-27T19:11:11.879640 7    ] Result: local_storage_read_hit
+/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-a.log:[2026-11-27T19:11:11.879643 7    ] Result: local_storage_read_hit

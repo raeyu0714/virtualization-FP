@@ -1,0 +1,5 @@
+3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66  /tmp/consumer.o
+[2026-11-27T19:11:12.024706 7    ] Result: direct_cache_hit
+[2026-11-27T19:11:12.024709 7    ] Result: local_storage_hit
+[2026-11-27T19:11:12.024712 7    ] Result: local_storage_read_hit
+[2026-11-27T19:11:12.024715 7    ] Result: local_storage_read_hit

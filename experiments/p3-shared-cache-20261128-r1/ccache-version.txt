@@ -1,0 +1,12 @@
+ccache version unknown
+Features: avx2 crsh-storage file-storage remote-storage
+
+Copyright (C) 2002-2007 Andrew Tridgell
+Copyright (C) 2009-2026 Joel Rosdahl and other contributors
+
+See <https://ccache.dev/credits.html> for a complete list of contributors.
+
+This program is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation; either version 3 of the License, or (at your option) any later
+version.

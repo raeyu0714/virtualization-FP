@@ -1,0 +1,4 @@
+uid=65532 gid=65532
+cache=
+touch: cannot touch '/cache/P3_WRITE_PROBE': Read-only file system
+readable=1

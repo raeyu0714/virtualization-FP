@@ -1,0 +1,1 @@
+76abd00f420bea142b1c26557c1c69dbf47ed2b452f179fcb29d19b4fd15ad57  /workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-2/cache-files.txt

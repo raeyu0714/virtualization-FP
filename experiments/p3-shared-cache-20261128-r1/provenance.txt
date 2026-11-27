@@ -1,0 +1,1 @@
+CCACHE_DIR=/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/cache

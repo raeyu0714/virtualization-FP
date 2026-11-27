@@ -1,0 +1,9 @@
+3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66  /tmp/out.o
+[2026-11-27T19:14:38.471795 7    ] Result: cache_miss
+[2026-11-27T19:14:38.471798 7    ] Result: direct_cache_miss
+[2026-11-27T19:14:38.471801 7    ] Result: local_storage_miss
+[2026-11-27T19:14:38.471804 7    ] Result: local_storage_read_miss
+[2026-11-27T19:14:38.471807 7    ] Result: local_storage_read_miss
+[2026-11-27T19:14:38.471810 7    ] Result: local_storage_write
+[2026-11-27T19:14:38.471813 7    ] Result: local_storage_write
+[2026-11-27T19:14:38.471816 7    ] Result: preprocessed_cache_miss

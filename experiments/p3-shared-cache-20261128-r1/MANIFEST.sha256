@@ -1,0 +1,16 @@
+0412f884bd9e7eb1a83c968e0dbb77af695fe44176a999cdab8f85229bc47728  experiments/p3-shared-cache-20261128-r1/comparison.csv
+0dfbacc6c4239ae6988b8ff1091d554753557d9dcd7f09452ff22d917095484a  experiments/p3-shared-cache-20261128-r1/provenance.txt
+32e284ce71e0ba8ed6a745e18aa444d22cecf1a0687e424aa3fa93418d3bd5cb  experiments/p3-shared-cache-20261128-r1/input.sha256
+330c14c284d6fde9b7661c672eb5ab4ea4f7242679be355406785dd424f33866  experiments/p3-shared-cache-20261128-r1/cache-filelist-after.sha256
+330c14c284d6fde9b7661c672eb5ab4ea4f7242679be355406785dd424f33866  experiments/p3-shared-cache-20261128-r1/cache-filelist-before.sha256
+41e99a96ede4397280308a78dbac4b880e018e138a2e58aeaeec18f950896dff  experiments/p3-shared-cache-20261128-r1/ccache-stats-host.txt
+70c77e1ba89f834aa2c26bc57329371e836c2c97bef131458e3fd90a0bdcaea3  experiments/p3-shared-cache-20261128-r1/evidence-digests.sha256
+7c3b5c8a8e12bd3f751660bb0eaabac1aec1bc0535ee6fb73f330432fa2394cf  experiments/p3-shared-cache-20261128-r1/summary.txt
+7ed2214185ef75ad769360d28c1a7c46850297e09b3df121d7d5fd5b242a940a  experiments/p3-shared-cache-20261128-r1/host-env.txt
+96088557f23ab5a37806877f022c5340b526f2aff58dde10969a3fbb704885dd  experiments/p3-shared-cache-20261128-r1/cache-stat-after.txt
+96088557f23ab5a37806877f022c5340b526f2aff58dde10969a3fbb704885dd  experiments/p3-shared-cache-20261128-r1/cache-stat-before.txt
+a43310e6b0480b353439463ffc523065ae1d36c73ffd3be0a4899d3aab7414a1  experiments/p3-shared-cache-20261128-r1/REPORT.md
+b2ef20082080e86442ee61916f2efc28f3a348955ce7815f17dcd490ff5d33e9  experiments/p3-shared-cache-20261128-r1/ccache-version.txt
+d020ab2503a4d077353b94c71978753ad9a16a26cab87e4b2c2e69b7e76a27f3  experiments/p3-shared-cache-20261128-r1/cache-after.sha256
+d020ab2503a4d077353b94c71978753ad9a16a26cab87e4b2c2e69b7e76a27f3  experiments/p3-shared-cache-20261128-r1/cache-before.sha256
+d940916990e01241a1ce4f7464304fc9d3223ed062e14c5d41db031bdd3530d8  experiments/p3-shared-cache-20261128-r1/provenance-hashes.txt

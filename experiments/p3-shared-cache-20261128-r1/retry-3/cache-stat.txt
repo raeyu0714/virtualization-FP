@@ -1,0 +1,3 @@
+drwxr-xr-x 1000:1000 /workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/cache
+-rw-r--r-- 1000:1000 /workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/cache/c/b/57eef6b2874e7245fb6613b5c648b8ab60974c
+-rw-r--r-- 1000:1000 /workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/cache/4/5/9d4c3ceb38b78c3b2aac46de88c29426427e52

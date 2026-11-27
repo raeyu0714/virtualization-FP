@@ -1,0 +1,37 @@
+source,mode,repeat,phase,elapsed_seconds,exit_code,cache_hits,cache_misses,qualification
+experiments/formal-ccache-envfix-20261127-r1/run/results.json,uncached,1,cold_build,134.28247714601457,0,0,0,legacy-host run; not independent Docker consumer; warm is clean rebuild
+experiments/formal-ccache-envfix-20261127-r1/run/results.json,uncached,1,warm_build,134.0351324530202,0,0,0,legacy-host run; not independent Docker consumer; warm is clean rebuild
+experiments/formal-ccache-envfix-20261127-r1/run/results.json,private,1,cold_build,143.69927520200144,0,0,116,legacy-host run; not independent Docker consumer; warm is clean rebuild
+experiments/formal-ccache-envfix-20261127-r1/run/results.json,private,1,warm_build,9.97073369199643,0,116,116,legacy-host run; not independent Docker consumer; warm is clean rebuild
+experiments/formal-ccache-envfix-20261127-r1/run/results.json,shared_readonly,1,cold_build,143.53713948704535,0,0,116,legacy-host run; not independent Docker consumer; warm is clean rebuild
+experiments/formal-ccache-envfix-20261127-r1/run/results.json,shared_readonly,1,warm_build,143.5729348930181,0,0,232,legacy-host run; not independent Docker consumer; warm is clean rebuild
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,1,cold_build,67.77668998599984,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,1,warm_build,0.012980169034563005,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,2,cold_build,67.05145334301051,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,2,warm_build,0.01220161298988387,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,3,cold_build,67.8663346170215,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,3,warm_build,0.013020879006944597,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,4,cold_build,67.94408239703625,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,4,warm_build,0.011800428037531674,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,5,cold_build,67.9020420369925,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,uncached,5,warm_build,0.013558263017330319,0,,,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,1,cold_build,72.21218880201923,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,1,warm_build,0.01317442097933963,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,2,cold_build,73.40020680701127,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,2,warm_build,0.011853217030875385,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,3,cold_build,72.89750952203758,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,3,warm_build,0.013105049030855298,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,4,cold_build,72.6486301139812,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,4,warm_build,0.012397174956277013,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,5,cold_build,72.42956204200163,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,private,5,warm_build,0.011662157019600272,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,1,cold_build,73.1740220009815,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,1,warm_build,0.011727632023394108,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,2,cold_build,72.2810932790162,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,2,warm_build,0.013199416978750378,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,3,cold_build,73.38533867598744,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,3,warm_build,0.012933480029460043,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,4,cold_build,72.34622018400114,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,4,warm_build,0.013014837983064353,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,5,cold_build,73.36135745799402,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)
+experiments/formal-ccache-fivefold-20261127-r5/results.json,shared_readonly,5,warm_build,0.012263640994206071,0,0,116,legacy record; warm_build is Ninja no-op (not clean rebuild)

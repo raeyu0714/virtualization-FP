@@ -1,0 +1,11 @@
+mode,repeat,uid,elapsed_seconds,exit,output_sha256,result,reads,writes
+private,1,65534,0.164094007,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,cache_miss,0,0
+private,2,65534,0.168682279,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,cache_miss,0,0
+private,3,65534,0.167372726,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,cache_miss,0,0
+private,4,65534,0.15920027,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,cache_miss,0,0
+private,5,65534,0.167114548,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,cache_miss,0,0
+shared,1,65534,0.146062832,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,direct_cache_hit,2,0
+shared,2,65534,0.144199151,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,direct_cache_hit,2,0
+shared,3,65534,0.136838758,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,direct_cache_hit,2,0
+shared,4,65534,0.136845448,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,direct_cache_hit,2,0
+shared,5,65534,0.134432088,0,3980cafb19fcc7afc97b616acd31db5d36948c7d0ddf5321c8fc8fc2b3963d66,direct_cache_hit,2,0

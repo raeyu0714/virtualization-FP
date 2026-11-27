@@ -1,0 +1,2 @@
+drwxr-xr-x 1000:1000 /workspace/projects/agent-resource-sandbox/experiments/formal-ccache-envfix-20261127-r1/run/shared_seed
+-rw-r--r-- 0:0 /workspace/projects/agent-resource-sandbox/experiments/formal-ccache-envfix-20261127-r1/run/shared_seed/3/stats

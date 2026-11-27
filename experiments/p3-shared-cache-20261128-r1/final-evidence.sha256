@@ -1,0 +1,6 @@
+e0637386aceb5400f34b9cf501e4eb87238bf9dfad4fd4d7ce6da717634323c4  experiments/p3-shared-cache-20261128-r1/formal-fivefold/results.csv
+879d6d6d09738c0abb729ff8c16e66dad218fe46918c0ad0cdebea0f2457921a  experiments/p3-shared-cache-20261128-r1/formal-fivefold/run_comparison.sh
+6075bbd070c08cee6f58fa7ae79ab07fa9eb09d67542da356528d2f0048f890e  experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-a.log
+5914041b906e921393842689d78b26e4444cc59f23841b6c51c15e5b0a1d6fd8  experiments/p3-shared-cache-20261128-r1/retry-3/logs/consumer-b.log
+80610fd9fa845f5986fda69b23dc2c90e0f93008132ca17435ec2fe584594913  experiments/p3-shared-cache-20261128-r1/retry-3/logs/producer.log
+47e63a697ac7d506c1f29c6576abdf9364230ac0004ed646927f82d620f541f1  experiments/p3-shared-cache-20261128-r1/retry-3/write-probe.log

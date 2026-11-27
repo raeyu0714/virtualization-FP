@@ -1,0 +1,12 @@
+Cache directory:       /home/raeyu/.cache/ccache
+Config file:           /home/raeyu/.config/ccache/ccache.conf
+Directory config file:
+System config file:    /usr/local/etc/ccache.conf
+Stats updated:         never
+Local storage:
+  Cache size (GiB):    0.0 / 5.0 ( 0.00%)
+  Files:                 0
+  Hits:                  0
+  Misses:                0
+  Reads:                 0
+  Writes:                0
