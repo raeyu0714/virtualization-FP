@@ -1,0 +1,1 @@
+{"properties": "ControlGroup=/arsb.slice/arsb-d2ad2fa17315.slice\nCPUQuotaPerSecUSec=1s\nMemoryMax=536870912\nTasksMax=80\n", "unit": "arsb-d2ad2fa17315.slice", "unit_path": "/run/systemd/system/arsb-d2ad2fa17315.slice"}
