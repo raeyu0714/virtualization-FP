@@ -14,7 +14,7 @@
 
 </div>
 
-> **目前狀態（2026-11-28）**：Sandbox 核心、共同資源限制、資源監控、多種准入策略、唯讀依賴及真實 Agent 協作已有實作或實測證據。正式三環境 Baseline、跨 Sandbox 編譯快取、資源管理的公平比較及完整融合效益仍待完成。本文件包含研究規格與既有成果，不代表所有目標均已驗收。
+> **目前狀態（2026-11-28）**：Sandbox 核心、共同資源限制、資源監控、多種准入策略、唯讀依賴及真實 Agent 協作已有實作或實測證據。P1 Baseline 已以描述性 microbenchmark 結案（非完整公平比較驗收）；跨 Sandbox 編譯快取、資源管理的公平比較及完整融合效益仍待完成。下一階段為 P3 Shared Cache。本文件包含研究規格與既有成果，不代表所有目標均已驗收。
 
 ## 1. 研究背景與目標
 
@@ -131,12 +131,12 @@ Feedback 暫停的是新工作准入，而非聲稱能安全凍結任意正在�
 
 ![06 / Experimental roadmap](docs/figures/06-experiment-roadmap.svg)
 
-P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄名稱，不重新命名或因此重跑。P2、P3 可以獨立推進；實際優先順序為 P1 → P3 → P2 → P4 → P5。
+P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄名稱，不重新命名或因此重跑。P1 已以有限範圍描述性結果結案；P2、P3 可以獨立推進，剩餘優先順序為 P3 → P2 → P4 → P5。
 
 | 階段 | 已有證據 | 最小必要補充 | 預期／待驗證結論 |
 | --- | --- | --- | --- |
 | **P0** 工作負載特性 | 兩套公開資料分析；TraceLab 四操作五輪 | 整理分布與資源指標，重用現有 profile | 操作需求存在差異；不能只靠事件時間推論 CPU 或跨 Agent 競爭 |
-| **P1** Sandbox Baseline | Native 35/35；bwrap/Docker fixture 成功 | 修正正式 Benchmark 相容性失敗；僅補缺失組別 | 量化隔離初始化、執行成本與相容性 |
+| **P1** Sandbox Baseline | v11 三環境各 35 筆 exit 0；v12 Git Search/Add 各 15 筆通過 runner 檢查 | 已結案（有限範圍）；pytest、工具鏈及 I/O 限制保留，不再補測 | 描述 launcher 與短指令成本，非純隔離因果比較 |
 | **P2** 資源管理 | 五種策略、多批 pressure、1–16 worker replay | 匹配共同預算、負載與快取；補 live transition、slowdown | 低壓可能沒有收益；高壓可能減少 OOM 或改善成功吞吐 |
 | **P3** 資源共享 | wheelhouse、private cache、共享讀取與既有對照 | 修正跨 UID cache hit、正確性及成本，補必要重複 | 減少重複編譯；可能有 I/O 或準備開銷 |
 | **P4** 融合 | 已有候選個別組別及部分 ablation | 同條件完整四組；優先重用有效既有組別 | 評估兩種方法的主效應、交互作用及完整系統收益 |
@@ -150,7 +150,7 @@ P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄
 | B1 | Bubblewrap（輕量 namespace Sandbox） |
 | B2 | Docker / runc（主要後續執行環境） |
 
-七種既有操作：Git search、Git add、Git status、search、pytest、build、run。固定輸入、toolchain、依賴、資源配置、快取狀態與計時範圍；每操作五輪有效量測。分開記錄冷啟動／每次指令啟動成本。Native 已有紀錄，匹配時不重跑。隔離能力不同須如實記錄，不假設三種環境有相同安全保證。
+原定七種操作：Git search、Git add、Git status、search、pytest、build、run。v12 已修正 Git Search/Add，各環境五輪正式量測；v11 其餘可用操作保留描述性結果。pytest 版本未匹配，排除公平效能比較；完整工具鏈、快取狀態、I/O 與隔離等差異如實保留。本階段已按有限範圍結案，不再補測。
 
 ### 5.4 P2：資源管理及效能干擾
 
@@ -230,15 +230,35 @@ TraceLab 固定公開 checkout、每操作五輪（20/20 exit 0）：
 
 該 profile 已可保留；不代表所有真實 Agent 工作負載。
 
-### 6.2 正式 Sandbox Baseline（P1）
+### 6.2 Sandbox Baseline（P1：有限範圍結案）
 
-| Arm | r2 | r4 | 判讀 |
-| --- | ---: | ---: | --- |
-| Native | 35/35 | 35/35 | 七操作各五輪 |
-| Bubblewrap | 0/5 | 0/5 | Workspace/Git 步驟失敗 |
-| Docker | 0/5 | 0/5 | Workspace/Git 步驟失敗 |
+歷史 r2/r4 的容器相容性失敗已由 v11 成功執行紀錄取代。v11 三個環境各 35 筆 exit 0（共 105 筆），但 Git Search 實為 init、Git Add 為 no-op，且 Python 版本不一致。v12 修正前兩項。
 
-早期 fixture 的成功仍有效，但無法取代正式相同操作的三組比較。現在尚不能提出 Native、Bubblewrap、Docker 的完整 speed ranking。
+| 操作 | Native | Bubblewrap | Docker |
+| --- | ---: | ---: | ---: |
+| Git Search（v12） | 5/5 | 5/5 | 5/5 |
+| Git Add（v12） | 5/5 | 5/5 | 5/5 |
+| pytest（v12） | 未執行 | 未執行 | 未執行 |
+
+**v12 正式指令執行時間中位數（ms）**
+
+| 操作 | Native | Bubblewrap | Docker |
+| --- | ---: | ---: | ---: |
+| git_search | 2.155 | 6.235 | 2.231 |
+| git_add | 1.850 | 5.821 | 1.913 |
+
+**v12 Launcher 啟動時間中位數（ms）**
+
+| 操作 | Native | Bubblewrap | Docker |
+| --- | ---: | ---: | ---: |
+| git_search | 22.537 | 21.361 | 107.002 |
+| git_add | 19.809 | 20.500 | 106.978 |
+
+每組五輪，排除 Pilot。全部 30 筆正式紀錄通過 runner correctness、cgroup limit readback 與 cleanup checks。Git Add index 驗證完整輸出未逐筆保存；不可將 runner flag 視為獨立重驗。Docker 在目前 launcher 實作中觀察到較高啟動成本，指令本身接近 Native；此非純粹容器初始化成本。v11 的 build、run、git_status 與 file-walk search 僅保留原始描述性數據，pytest 不納入公平比較。I/O 缺失不填零；完整硬 timeout、工具鏈及快取匹配仍有待驗證。
+
+**P1 結案範圍：描述性微基準，而非完整匹配七操作的驗收。** 不再阻塞後續主要研究。
+
+[Baseline 完整報告](FORMAL_SANDBOX_BASELINE_20261127.md) · [v12 修正報告](experiments/formal-v12-comparison-20261128-0142/REPORT.md) · [正式統計 CSV](experiments/formal-v12-comparison-20261128-0142/summary.csv)
 
 ### 6.3 資源管理與擴展性（P2）
 
@@ -332,11 +352,11 @@ Mixed workload scaling（現有 replay）：
 
 | 優先 | 工作 | 完成條件 | 不重做 |
 | ---: | --- | --- | --- |
-| 1 | P1 正式 Baseline | 三環境相同操作可比較；缺失組五輪量測、失敗紀錄及重現指令 | 已匹配 Native 及 fixture |
-| 2 | P3 Shared ccache | 跨 UID/workspace 真正命中、正確建置／測試、唯讀邊界、匹配成本比較 | wheelhouse、私有快取基本機制 |
-| 3 | P2 管理策略 | 補匹配策略與 slowdown；如保留 Feedback，取得同 run 的即時高壓／恢復證據，並評估實際收益 | 五種策略的重寫、全部 scaling |
-| 4 | P4 2×2 融合 | 四組同條件、有完整成本及正確性數據 | 可匹配的既有對照組 |
-| 5 | P5 最終驗收 | 新增信任邊界及最終版本相容、清理、重現、最終統計 | 已驗收且未受變動影響的功能 |
+| 已結案 | P1 Baseline | 保留有限範圍描述性基準及已知限制；不宣稱完整公平比較驗收 | 所有 Baseline 補測 |
+| 1 | P3 Shared ccache | 跨 UID/workspace 真正命中、正確建置／測試、唯讀邊界、匹配成本比較 | wheelhouse、私有快取基本機制 |
+| 2 | P2 管理策略 | 補匹配策略與 slowdown；如保留 Feedback，取得同 run 的即時高壓／恢復證據，並評估實際收益 | 五種策略的重寫、全部 scaling |
+| 3 | P4 2×2 融合 | 四組同條件、有完整成本及正確性數據 | 可匹配的既有對照組 |
+| 4 | P5 最終驗收 | 新增信任邊界及最終版本相容、清理、重現、最終統計 | 已驗收且未受變動影響的功能 |
 
 ### 安全驗收範圍
 
