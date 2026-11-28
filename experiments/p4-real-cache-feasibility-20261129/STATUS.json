@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "status": "preflight_only",
+  "valid_private_rounds": 0,
+  "required_private_rounds": 3,
+  "valid_shared_rounds": 0,
+  "required_shared_rounds": 3,
+  "source_revision": "14cda36b68ca5df18f78837e2f0a771009bdbb53",
+  "source_clean": true,
+  "host_memavailable_approx_gb": 24.5,
+  "host_configure_exit": 0,
+  "host_build_steps": 129,
+  "host_build_exit": 0,
+  "host_ctest_total": 53,
+  "host_ctest_failed": 0,
+  "host_ctest_elapsed_seconds": 35.41,
+  "container_has_cmake_ninja_ctest": false,
+  "concurrent_batches_started": 0,
+  "adapter_written_but_not_run": "scripts/p4_real_cache_adapter.py",
+  "pushed": false
+}

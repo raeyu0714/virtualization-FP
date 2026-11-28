@@ -1,0 +1,1096 @@
+Start testing: Nov 29 01:05 CST
+----------------------------------------------------------
+1/53 Testing: unittest
+1/53 Test: unittest
+Command: "/tmp/p4-ccache-preflight/unittest/unittest"
+Directory: /tmp/p4-ccache-preflight/unittest
+"unittest" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases:  296 |  296 passed | 0 failed | 0 skipped
+[doctest] assertions: 3431 | 3431 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"unittest" end time: Nov 29 01:05 CST
+"unittest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/53 Testing: test.base
+2/53 Test: test.base
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "base"
+Directory: /tmp/p4-ccache-preflight
+"test.base" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite base................................................................................................................
+PASSED
+<end of output>
+Test time =   5.82 sec
+----------------------------------------------------------
+Test Passed.
+"test.base" end time: Nov 29 01:05 CST
+"test.base" time elapsed: 00:00:05
+----------------------------------------------------------
+
+3/53 Testing: test.basedir
+3/53 Test: test.basedir
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "basedir"
+Directory: /tmp/p4-ccache-preflight
+"test.basedir" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite basedir.....................
+PASSED
+<end of output>
+Test time =   1.53 sec
+----------------------------------------------------------
+Test Passed.
+"test.basedir" end time: Nov 29 01:05 CST
+"test.basedir" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/53 Testing: test.cache_levels
+4/53 Test: test.cache_levels
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "cache_levels"
+Directory: /tmp/p4-ccache-preflight
+"test.cache_levels" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite cache_levels.....
+PASSED
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"test.cache_levels" end time: Nov 29 01:05 CST
+"test.cache_levels" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/53 Testing: test.clang_cu
+5/53 Test: test.clang_cu
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "clang_cu"
+Directory: /tmp/p4-ccache-preflight
+"test.clang_cu" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite clang_cu [nvcc is not available]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.clang_cu" end time: Nov 29 01:05 CST
+"test.clang_cu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/53 Testing: test.clang_cu_alias
+6/53 Test: test.clang_cu_alias
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "clang_cu_alias"
+Directory: /tmp/p4-ccache-preflight
+"test.clang_cu_alias" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite clang_cu_alias [nvcc is not available]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.clang_cu_alias" end time: Nov 29 01:05 CST
+"test.clang_cu_alias" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/53 Testing: test.clang_cu_direct
+7/53 Test: test.clang_cu_direct
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "clang_cu_direct"
+Directory: /tmp/p4-ccache-preflight
+"test.clang_cu_direct" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite clang_cu_direct [nvcc is not available]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.clang_cu_direct" end time: Nov 29 01:05 CST
+"test.clang_cu_direct" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/53 Testing: test.cleanup
+8/53 Test: test.cleanup
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "cleanup"
+Directory: /tmp/p4-ccache-preflight
+"test.cleanup" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite cleanup..........
+PASSED
+<end of output>
+Test time =   2.76 sec
+----------------------------------------------------------
+Test Passed.
+"test.cleanup" end time: Nov 29 01:05 CST
+"test.cleanup" time elapsed: 00:00:02
+----------------------------------------------------------
+
+9/53 Testing: test.color_diagnostics
+9/53 Test: test.color_diagnostics
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "color_diagnostics"
+Directory: /tmp/p4-ccache-preflight
+"test.color_diagnostics" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite color_diagnostics...................................
+PASSED
+<end of output>
+Test time =   2.53 sec
+----------------------------------------------------------
+Test Passed.
+"test.color_diagnostics" end time: Nov 29 01:05 CST
+"test.color_diagnostics" time elapsed: 00:00:02
+----------------------------------------------------------
+
+10/53 Testing: test.config
+10/53 Test: test.config
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "config"
+Directory: /tmp/p4-ccache-preflight
+"test.config" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite config..............
+PASSED
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"test.config" end time: Nov 29 01:05 CST
+"test.config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/53 Testing: test.coverage_compilation_dir
+11/53 Test: test.coverage_compilation_dir
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "coverage_compilation_dir"
+Directory: /tmp/p4-ccache-preflight
+"test.coverage_compilation_dir" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite coverage_compilation_dir [-fcoverage-compilation-dir not supported by compiler]
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test.coverage_compilation_dir" end time: Nov 29 01:05 CST
+"test.coverage_compilation_dir" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/53 Testing: test.coverage_prefix_map
+12/53 Test: test.coverage_prefix_map
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "coverage_prefix_map"
+Directory: /tmp/p4-ccache-preflight
+"test.coverage_prefix_map" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite coverage_prefix_map [-fcoverage-prefix-map not supported by compiler]
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test.coverage_prefix_map" end time: Nov 29 01:05 CST
+"test.coverage_prefix_map" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/53 Testing: test.debug_compilation_dir
+13/53 Test: test.debug_compilation_dir
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "debug_compilation_dir"
+Directory: /tmp/p4-ccache-preflight
+"test.debug_compilation_dir" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite debug_compilation_dir [-fdebug-compilation-dir not supported by compiler]
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test.debug_compilation_dir" end time: Nov 29 01:05 CST
+"test.debug_compilation_dir" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/53 Testing: test.debug_prefix_map
+14/53 Test: test.debug_prefix_map
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "debug_prefix_map"
+Directory: /tmp/p4-ccache-preflight
+"test.debug_prefix_map" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite debug_prefix_map..
+PASSED
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"test.debug_prefix_map" end time: Nov 29 01:05 CST
+"test.debug_prefix_map" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/53 Testing: test.depend
+15/53 Test: test.depend
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "depend"
+Directory: /tmp/p4-ccache-preflight
+"test.depend" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite depend.......
+PASSED
+<end of output>
+Test time =   0.83 sec
+----------------------------------------------------------
+Test Passed.
+"test.depend" end time: Nov 29 01:05 CST
+"test.depend" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/53 Testing: test.direct
+16/53 Test: test.direct
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "direct"
+Directory: /tmp/p4-ccache-preflight
+"test.direct" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite direct................................................................................
+PASSED
+<end of output>
+Test time =   6.86 sec
+----------------------------------------------------------
+Test Passed.
+"test.direct" end time: Nov 29 01:05 CST
+"test.direct" time elapsed: 00:00:06
+----------------------------------------------------------
+
+17/53 Testing: test.distributed_thinlto_clang
+17/53 Test: test.distributed_thinlto_clang
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "distributed_thinlto_clang"
+Directory: /tmp/p4-ccache-preflight
+"test.distributed_thinlto_clang" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite distributed_thinlto_clang [compiler is not Clang]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.distributed_thinlto_clang" end time: Nov 29 01:05 CST
+"test.distributed_thinlto_clang" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/53 Testing: test.fdiagnostics_addset_output
+18/53 Test: test.fdiagnostics_addset_output
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "fdiagnostics_addset_output"
+Directory: /tmp/p4-ccache-preflight
+"test.fdiagnostics_addset_output" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite fdiagnostics_addset_output [-fdiagnostics-set-output=sarif not supported by compiler]
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test.fdiagnostics_addset_output" end time: Nov 29 01:05 CST
+"test.fdiagnostics_addset_output" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/53 Testing: test.fdiagnostics_format
+19/53 Test: test.fdiagnostics_format
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "fdiagnostics_format"
+Directory: /tmp/p4-ccache-preflight
+"test.fdiagnostics_format" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite fdiagnostics_format...
+PASSED
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"test.fdiagnostics_format" end time: Nov 29 01:05 CST
+"test.fdiagnostics_format" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/53 Testing: test.fileclone
+20/53 Test: test.fileclone
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "fileclone"
+Directory: /tmp/p4-ccache-preflight
+"test.fileclone" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite fileclone [file system doesn't support file cloning]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.fileclone" end time: Nov 29 01:05 CST
+"test.fileclone" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/53 Testing: test.fmodule_file
+21/53 Test: test.fmodule_file
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "fmodule_file"
+Directory: /tmp/p4-ccache-preflight
+"test.fmodule_file" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite fmodule_file [-fmodule-file not supported by compiler]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.fmodule_file" end time: Nov 29 01:05 CST
+"test.fmodule_file" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/53 Testing: test.fprebuilt_module_path
+22/53 Test: test.fprebuilt_module_path
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "fprebuilt_module_path"
+Directory: /tmp/p4-ccache-preflight
+"test.fprebuilt_module_path" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite fprebuilt_module_path [-fprebuilt-module-path not supported by compiler]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.fprebuilt_module_path" end time: Nov 29 01:05 CST
+"test.fprebuilt_module_path" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/53 Testing: test.hardlink
+23/53 Test: test.hardlink
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "hardlink"
+Directory: /tmp/p4-ccache-preflight
+"test.hardlink" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite hardlink.......
+PASSED
+<end of output>
+Test time =   0.41 sec
+----------------------------------------------------------
+Test Passed.
+"test.hardlink" end time: Nov 29 01:05 CST
+"test.hardlink" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/53 Testing: test.inode_cache
+24/53 Test: test.inode_cache
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "inode_cache"
+Directory: /tmp/p4-ccache-preflight
+"test.inode_cache" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite inode_cache......
+PASSED
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"test.inode_cache" end time: Nov 29 01:05 CST
+"test.inode_cache" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/53 Testing: test.input_charset
+25/53 Test: test.input_charset
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "input_charset"
+Directory: /tmp/p4-ccache-preflight
+"test.input_charset" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite input_charset.
+PASSED
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"test.input_charset" end time: Nov 29 01:05 CST
+"test.input_charset" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/53 Testing: test.ivfsoverlay
+26/53 Test: test.ivfsoverlay
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "ivfsoverlay"
+Directory: /tmp/p4-ccache-preflight
+"test.ivfsoverlay" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite ivfsoverlay [-ivfsoverlay not supported by compiler]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.ivfsoverlay" end time: Nov 29 01:05 CST
+"test.ivfsoverlay" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/53 Testing: test.masquerading
+27/53 Test: test.masquerading
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "masquerading"
+Directory: /tmp/p4-ccache-preflight
+"test.masquerading" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite masquerading...
+PASSED
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"test.masquerading" end time: Nov 29 01:05 CST
+"test.masquerading" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/53 Testing: test.modules
+28/53 Test: test.modules
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "modules"
+Directory: /tmp/p4-ccache-preflight
+"test.modules" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite modules [-fmodules/-fcxx-modules not supported by compiler]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.modules" end time: Nov 29 01:05 CST
+"test.modules" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/53 Testing: test.multi_arch
+29/53 Test: test.multi_arch
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "multi_arch"
+Directory: /tmp/p4-ccache-preflight
+"test.multi_arch" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite multi_arch [multiple -arch options not supported on Linux]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.multi_arch" end time: Nov 29 01:05 CST
+"test.multi_arch" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/53 Testing: test.namespace
+30/53 Test: test.namespace
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "namespace"
+Directory: /tmp/p4-ccache-preflight
+"test.namespace" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite namespace..
+PASSED
+<end of output>
+Test time =   0.36 sec
+----------------------------------------------------------
+Test Passed.
+"test.namespace" end time: Nov 29 01:05 CST
+"test.namespace" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/53 Testing: test.no_compression
+31/53 Test: test.no_compression
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "no_compression"
+Directory: /tmp/p4-ccache-preflight
+"test.no_compression" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite no_compression....
+PASSED
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"test.no_compression" end time: Nov 29 01:05 CST
+"test.no_compression" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/53 Testing: test.nvcc
+32/53 Test: test.nvcc
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "nvcc"
+Directory: /tmp/p4-ccache-preflight
+"test.nvcc" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite nvcc [nvcc is not available]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.nvcc" end time: Nov 29 01:05 CST
+"test.nvcc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/53 Testing: test.nvcc_direct
+33/53 Test: test.nvcc_direct
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "nvcc_direct"
+Directory: /tmp/p4-ccache-preflight
+"test.nvcc_direct" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite nvcc_direct [nvcc is not available]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.nvcc_direct" end time: Nov 29 01:05 CST
+"test.nvcc_direct" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/53 Testing: test.nvcc_ldir
+34/53 Test: test.nvcc_ldir
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "nvcc_ldir"
+Directory: /tmp/p4-ccache-preflight
+"test.nvcc_ldir" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite nvcc_ldir [nvcc is not available]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.nvcc_ldir" end time: Nov 29 01:05 CST
+"test.nvcc_ldir" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/53 Testing: test.pch
+35/53 Test: test.pch
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "pch"
+Directory: /tmp/p4-ccache-preflight
+"test.pch" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite pch........................
+PASSED
+<end of output>
+Test time =   4.62 sec
+----------------------------------------------------------
+Test Passed.
+"test.pch" end time: Nov 29 01:05 CST
+"test.pch" time elapsed: 00:00:04
+----------------------------------------------------------
+
+36/53 Testing: test.profiling
+36/53 Test: test.profiling
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "profiling"
+Directory: /tmp/p4-ccache-preflight
+"test.profiling" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite profiling.............
+PASSED
+<end of output>
+Test time =   1.09 sec
+----------------------------------------------------------
+Test Passed.
+"test.profiling" end time: Nov 29 01:05 CST
+"test.profiling" time elapsed: 00:00:01
+----------------------------------------------------------
+
+37/53 Testing: test.profiling_clang
+37/53 Test: test.profiling_clang
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "profiling_clang"
+Directory: /tmp/p4-ccache-preflight
+"test.profiling_clang" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite profiling_clang [compiler is not Clang]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.profiling_clang" end time: Nov 29 01:05 CST
+"test.profiling_clang" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/53 Testing: test.profiling_gcc
+38/53 Test: test.profiling_gcc
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "profiling_gcc"
+Directory: /tmp/p4-ccache-preflight
+"test.profiling_gcc" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite profiling_gcc.......
+PASSED
+<end of output>
+Test time =   0.68 sec
+----------------------------------------------------------
+Test Passed.
+"test.profiling_gcc" end time: Nov 29 01:05 CST
+"test.profiling_gcc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/53 Testing: test.profiling_gcc_10+
+39/53 Test: test.profiling_gcc_10+
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "profiling_gcc_10+"
+Directory: /tmp/p4-ccache-preflight
+"test.profiling_gcc_10+" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite profiling_gcc_10+.....
+PASSED
+<end of output>
+Test time =   0.48 sec
+----------------------------------------------------------
+Test Passed.
+"test.profiling_gcc_10+" end time: Nov 29 01:05 CST
+"test.profiling_gcc_10+" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/53 Testing: test.profiling_hip_clang
+40/53 Test: test.profiling_hip_clang
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "profiling_hip_clang"
+Directory: /tmp/p4-ccache-preflight
+"test.profiling_hip_clang" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite profiling_hip_clang [compiler is not Clang]
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test.profiling_hip_clang" end time: Nov 29 01:05 CST
+"test.profiling_hip_clang" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/53 Testing: test.readonly
+41/53 Test: test.readonly
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "readonly"
+Directory: /tmp/p4-ccache-preflight
+"test.readonly" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite readonly...
+PASSED
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"test.readonly" end time: Nov 29 01:05 CST
+"test.readonly" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/53 Testing: test.readonly_direct
+42/53 Test: test.readonly_direct
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "readonly_direct"
+Directory: /tmp/p4-ccache-preflight
+"test.readonly_direct" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite readonly_direct..
+PASSED
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"test.readonly_direct" end time: Nov 29 01:05 CST
+"test.readonly_direct" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/53 Testing: test.remote_file
+43/53 Test: test.remote_file
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "remote_file"
+Directory: /tmp/p4-ccache-preflight
+"test.remote_file" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite remote_file................
+PASSED
+<end of output>
+Test time =   2.15 sec
+----------------------------------------------------------
+Test Passed.
+"test.remote_file" end time: Nov 29 01:05 CST
+"test.remote_file" time elapsed: 00:00:02
+----------------------------------------------------------
+
+44/53 Testing: test.remote_helper
+44/53 Test: test.remote_helper
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "remote_helper"
+Directory: /tmp/p4-ccache-preflight
+"test.remote_helper" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite remote_helper......Helper stopped
+.
+PASSED
+<end of output>
+Test time =   0.48 sec
+----------------------------------------------------------
+Test Passed.
+"test.remote_helper" end time: Nov 29 01:05 CST
+"test.remote_helper" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/53 Testing: test.remote_only
+45/53 Test: test.remote_only
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "remote_only"
+Directory: /tmp/p4-ccache-preflight
+"test.remote_only" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite remote_only.
+PASSED
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"test.remote_only" end time: Nov 29 01:05 CST
+"test.remote_only" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/53 Testing: test.remote_url
+46/53 Test: test.remote_url
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "remote_url"
+Directory: /tmp/p4-ccache-preflight
+"test.remote_url" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite remote_url....
+PASSED
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"test.remote_url" end time: Nov 29 01:05 CST
+"test.remote_url" time elapsed: 00:00:00
+----------------------------------------------------------
+
+47/53 Testing: test.sanitize_ignorelist
+47/53 Test: test.sanitize_ignorelist
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "sanitize_ignorelist"
+Directory: /tmp/p4-ccache-preflight
+"test.sanitize_ignorelist" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite sanitize_ignorelist [-fsanitize-ignorelist not supported by compiler]
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test.sanitize_ignorelist" end time: Nov 29 01:05 CST
+"test.sanitize_ignorelist" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/53 Testing: test.serialize_diagnostics
+48/53 Test: test.serialize_diagnostics
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "serialize_diagnostics"
+Directory: /tmp/p4-ccache-preflight
+"test.serialize_diagnostics" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Skipped test suite serialize_diagnostics [--serialize-diagnostics not supported by compiler]
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test.serialize_diagnostics" end time: Nov 29 01:05 CST
+"test.serialize_diagnostics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/53 Testing: test.source_date_epoch
+49/53 Test: test.source_date_epoch
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "source_date_epoch"
+Directory: /tmp/p4-ccache-preflight
+"test.source_date_epoch" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite source_date_epoch....
+PASSED
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"test.source_date_epoch" end time: Nov 29 01:05 CST
+"test.source_date_epoch" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/53 Testing: test.split_dwarf
+50/53 Test: test.split_dwarf
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "split_dwarf"
+Directory: /tmp/p4-ccache-preflight
+"test.split_dwarf" start time: Nov 29 01:05 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite split_dwarf......
+PASSED
+<end of output>
+Test time =   0.49 sec
+----------------------------------------------------------
+Test Passed.
+"test.split_dwarf" end time: Nov 29 01:06 CST
+"test.split_dwarf" time elapsed: 00:00:00
+----------------------------------------------------------
+
+51/53 Testing: test.stats_log
+51/53 Test: test.stats_log
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "stats_log"
+Directory: /tmp/p4-ccache-preflight
+"test.stats_log" start time: Nov 29 01:06 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite stats_log.
+PASSED
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"test.stats_log" end time: Nov 29 01:06 CST
+"test.stats_log" time elapsed: 00:00:00
+----------------------------------------------------------
+
+52/53 Testing: test.trim_dir
+52/53 Test: test.trim_dir
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "trim_dir"
+Directory: /tmp/p4-ccache-preflight
+"test.trim_dir" start time: Nov 29 01:06 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite trim_dir....
+PASSED
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"test.trim_dir" end time: Nov 29 01:06 CST
+"test.trim_dir" time elapsed: 00:00:00
+----------------------------------------------------------
+
+53/53 Testing: test.upgrade
+53/53 Test: test.upgrade
+Command: "/usr/bin/bash" "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache/test/run" "upgrade"
+Directory: /tmp/p4-ccache-preflight
+"test.upgrade" start time: Nov 29 01:06 CST
+Output:
+----------------------------------------------------------
+Compiler:         gcc (/usr/bin/gcc)
+Compiler version: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CUDA compiler:    not available
+
+Running test suite upgrade.....
+PASSED
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"test.upgrade" end time: Nov 29 01:06 CST
+"test.upgrade" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 29 01:06 CST

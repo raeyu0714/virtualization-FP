@@ -1,0 +1,10 @@
+configure:
+cmake -S tools/third_party/ccache -B /tmp/p4-ccache-preflight -G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_TESTING=ON -DENABLE_BENCHMARKS=OFF -DCMAKE_C_COMPILER_LAUNCHER=/workspace/projects/agent-resource-sandbox/ccache-build-formal/ccache -DCMAKE_CXX_COMPILER_LAUNCHER=/workspace/projects/agent-resource-sandbox/ccache-build-formal/ccache
+build:
+cmake --build /tmp/p4-ccache-preflight --parallel 4
+result: exit 0, 129 steps
+ctest:
+ctest --test-dir /tmp/p4-ccache-preflight --output-on-failure
+result: exit 0, 53 tests, 0 failed, 35.41 seconds total
+
+These host-side feasibility probes are not concurrent cache-treatment rounds and have no experimental cgroup isolation claim.
