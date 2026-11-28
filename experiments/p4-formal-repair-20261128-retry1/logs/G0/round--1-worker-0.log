@@ -1,0 +1,6 @@
+
+invalid argument "type=bind,src=/workspace/projects/agent-resource-sandbox/experiments/p4-formal-repair-20261128-retry1/private-cache/G0/round--1-worker-0,dst=/ccache-dir,rw" for "--mount" flag: invalid field 'rw' must be a key=value pair
+
+Usage:  docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
+
+Run 'docker run --help' for more information

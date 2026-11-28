@@ -1,0 +1,5 @@
+group,pilot,formal_valid_rounds,reason
+G0,failed: initial and one retry,0,Docker bind mount invalid bare rw; exit 125
+G1,not run,0,all-pilot gate failed at G0
+G2,not run,0,all-pilot gate failed at G0
+G3,not run,0,all-pilot gate failed at G0

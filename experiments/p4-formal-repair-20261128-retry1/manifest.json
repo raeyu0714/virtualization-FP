@@ -1,0 +1,42 @@
+{
+  "image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+  "ccache": "/workspace/projects/agent-resource-sandbox/ccache-build-formal/ccache",
+  "ccache_sha256": "f62e5f5d266a8218b5da7dd30551dccb630cc44876222e9b90d4e64e501ab5ed",
+  "compiler": "/usr/bin/gcc-13",
+  "compiler_sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+  "input_sha256": {
+    "main.c": "e07ef23f09a4e3171a43efe7990272387a51e525e1c8785a3b9082e66143a3ae",
+    "p3.h": "2e23ec81fe0ad67f3ca88001d208e8f5251c952c7ee6f6de202fba33cdcfe363"
+  },
+  "seed_cache": "/workspace/projects/agent-resource-sandbox/experiments/p3-shared-cache-20261128-r1/retry-3/cache",
+  "seed_cache_tree_before": {
+    "files": 9,
+    "bytes": 5900959,
+    "listing_sha256": "636643e5323170c1a164241ee2b3d212b57b99c9e8f7e5980ff9595b7918f474"
+  },
+  "envelope": {
+    "parent_memory_mb": 512,
+    "parent_cpu_percent": 200,
+    "parent_pids": 80,
+    "child_memory_mb": 128,
+    "child_swap_mb": 128,
+    "child_cpus": "0.5",
+    "child_pids": 32,
+    "task_timeout": 60,
+    "batch_timeout": 120
+  },
+  "pilot_source": "new P4 runner; edac8d7 pilot excluded and untouched",
+  "parent": {
+    "unit": "arsb-p4-56306c486436.slice",
+    "path": "/run/systemd/system/arsb-p4-56306c486436.slice",
+    "properties": "ControlGroup=/arsb.slice/arsb-p4.slice/arsb-p4-56306c486436.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=536870912\nTasksMax=80\n",
+    "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p4.slice/arsb-p4-56306c486436.slice"
+  },
+  "seed_cache_tree_after": {
+    "files": 9,
+    "bytes": 5900959,
+    "listing_sha256": "636643e5323170c1a164241ee2b3d212b57b99c9e8f7e5980ff9595b7918f474"
+  },
+  "pilot_gate_passed": false,
+  "formal_completed": false
+}
