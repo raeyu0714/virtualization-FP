@@ -1,0 +1,16 @@
+{
+  "status": "blocked; no new treatment rounds launched in this authorization window",
+  "reason": "Prior private-warm evidence reports 1/232 cacheable hits (0.43%), below the required 95% threshold; per instruction no subsequent experiments.",
+  "existing_attempt_dirs": [
+    "experiments/p4-cache-resource-impact-r2-20261129",
+    "experiments/p4-cache-resource-impact-r3-20261129"
+  ],
+  "attempt_artifacts_preserved": true,
+  "valid_round_counts": {
+    "private-cold": 0,
+    "private-warm": 0,
+    "shared-readonly": 0
+  },
+  "cleanup": "No p4impact Docker containers present and only generic umbrella slice remains active at final check.",
+  "next_step": "Hermes audit raw seed/build/cache evidence and determine cache hit-rate diagnosis before any new experiment."
+}

@@ -1,0 +1,7 @@
+# Independent audit of the hit-rate stop
+
+No new treatment rounds were run in this authorization window. The report's earlier `1/232 = 0.43%` number is the private-cache accumulated counter including the copied seed's previous misses, not this build's independent hit rate. The same raw summary's `--show-log-stats` section shows **1 hit / 116 cacheable calls = 0.86%, 115 misses** for each of the two prior private-warm build phases, still below the requested 95% stop threshold. The prior rounds therefore cannot satisfy this new goal.
+
+A directly inspectable protocol difference explains a plausible source of misses, but is not by itself a proven causal diagnosis: the previously successful 116/116-hit worker used CMake build directory `/work/build`; `runner-snapshot.py` still configures and builds in `/tmp/build`. Build paths appear in generated compile options including forced `/.../build/config.h`; cache keys can change when effective inputs or command options differ. The new goal explicitly requires `/work/build`, and the snapshot does not implement it. It also does not establish a tested watchdog signal cleanup fix. No further build was run after the stop decision; zero qualifying rounds for this window.
+
+The prior P4.1 valid readonly worker command is preserved in `experiments/p4-worker-stats-20261129/worker-20261129T024217/command.txt`; raw prior warm log-stat summaries are in `experiments/p4-cache-resource-impact-r3-20261129/private-warm-round*/ccache-stats-summary.log`. No admission-memory conclusion can be drawn from this partial run.
