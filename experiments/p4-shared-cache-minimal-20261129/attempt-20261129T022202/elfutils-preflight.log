@@ -1,0 +1,5 @@
+/usr/bin/eu-elfcmp
+eu-elfcmp (elfutils) 0.188
+Copyright (C) 2022 The elfutils developers <http://elfutils.org/>.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

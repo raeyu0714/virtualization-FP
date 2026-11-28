@@ -1,0 +1,9 @@
+# Shared cache minimal verification — partial result
+
+## Status: incomplete, actual hits not established
+
+The incremental Dockerfile adds elfutils; `eu-elfcmp` was verified inside the new image. Seed built all 129 steps and CTest reported 0 failures of 53 registered tests, with 21 skipped. Seed exit 0 in 80.248 s. The first read-only worker failed with exit 1 because ccache could not create temporary files under `/cache/tmp`. The raw `worker.log` is retained.
+
+A worker retry used `CCACHE_TEMPDIR=/tmp` and a fresh independent workspace. It completed all 129 steps and CTest reported 0 failures of 53 registered tests (21 skipped); exit 0 in 42.070 s. It passed the negative write probe against the read-only cache, and the before/after cache file-hash manifests are identical. **This is not proof of an actual cache hit.** The required separate `CCACHE_STATSLOG` is absent: the worker command sets a host path which is not mounted at that path inside the container. Read-only ccache's `--show-stats` output still shows the seed's persisted 0 hits / 116 misses, not a trustworthy worker hit count. No hit rate can be calculated from these artifacts.
+
+The requested hit verification and complete goal therefore remain open. The seed/worker image IDs, source revision, initial failure and retry logs, hash lists, raw result codes and preflight are preserved under `attempt-20261129T022202/`. The successful retry used the same image ID, source and CMake build settings; changing `CCACHE_TEMPDIR` was needed because the cache mount is read-only. Project-owned seed cache and work directories are not published as raw bulk data. No multi-agent experiment was run. The coding session timed out with exit 124 after producing worker logs; no new runs were started after the experiment cutoff. Cleanup readback found no experiment container; existing unrelated service remains running.
