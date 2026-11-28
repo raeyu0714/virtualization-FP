@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-29",
+  "scope": "one readonly shared-cache worker only",
+  "image_id": "sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff",
+  "source_revision": "14cda36b68ca5df18f78837e2f0a771009bdbb53",
+  "worker_exit_code": 0,
+  "worker_wall_seconds": 42.377,
+  "build_steps": "129/129",
+  "compile_wall_seconds": 5,
+  "ctest": "53 tests, 0 failures, 37.19 seconds",
+  "readonly_negative_probe": true,
+  "ccache_cacheable_calls": 116,
+  "ccache_direct_hits": 0,
+  "ccache_preprocessed_hits": 116,
+  "ccache_misses": 0,
+  "ccache_hit_rate": "116/116 (100%)",
+  "uncacheable_counters": 0,
+  "cache_hash_manifests_equal": true,
+  "docker_limits_requested": {
+    "cpus": 4,
+    "memory": "4g",
+    "memory_swap": "0",
+    "network": "none"
+  },
+  "host_memavailable_above_8gib": true,
+  "per_container_inspect_metrics": "unavailable after --rm container exited",
+  "push": false
+}

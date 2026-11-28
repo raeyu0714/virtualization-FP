@@ -1,0 +1,17 @@
+{
+  "build_wall_seconds_including_configure": 5.0,
+  "ctest_passed": true,
+  "negative_write_probe_passed": true,
+  "ccache_log_stats": {
+    "cacheable_calls": 116,
+    "hits": 116,
+    "direct_hits": 0,
+    "preprocessed_hits": 116,
+    "misses": 0,
+    "hit_rate": "116/116 = 100%",
+    "stats_log_result_entries": 232,
+    "uncacheable_counters_in_stats_log": 0
+  },
+  "cache_hashes_equal": true,
+  "docker_inspect_limits": "container auto-removed on completion; runtime inspect details are absent"
+}
