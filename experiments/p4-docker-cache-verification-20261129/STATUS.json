@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "scope": "single Docker seed and readonly-cache verification",
+  "image_id": "sha256:70b433f7603daf6bbb2ff899a6af339ef6e8592398fb6f7299c73bddcf017476",
+  "source_revision": "14cda36b68ca5df18f78837e2f0a771009bdbb53",
+  "seed_compile_steps": "129/129",
+  "seed_ctest_exit": 8,
+  "seed_result": "failed: missing elfutils/eu-elfcmp required by tests",
+  "worker_started": false,
+  "worker_result": "not run because seed gate failed",
+  "host_memavailable_above_8gib": true,
+  "image_rebuilt": false,
+  "image_pulled": false,
+  "containers_remaining": false,
+  "push": false,
+  "note": "Initial seed log was overwritten by the one permitted workspace-permission repair; final seed output is preserved in seed.log, but the initial failed-start raw log is not separately retained."
+}
