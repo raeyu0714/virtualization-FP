@@ -1,0 +1,44 @@
+{
+  "audited_at": "2026-11-29T04:55:27+0800",
+  "source_directory": "/workspace/projects/agent-resource-sandbox/experiments/p4-work-build-comparison-20261129",
+  "round": "/workspace/projects/agent-resource-sandbox/experiments/p4-work-build-comparison-20261129/shared-readonly-round1-20261129T043122-d801",
+  "checks": {
+    "source_revision_exact": true,
+    "source_tree_digest_present": true,
+    "image_exact": true,
+    "seed_path_exact": true,
+    "seed_hash_matches_cache_before_after": true,
+    "build_path_work_build": true,
+    "compile_flags_exact": false,
+    "live_container_limits": true,
+    "round_at_most_120s": true,
+    "build_passed": true,
+    "ctest_passed": true,
+    "readonly_probe_passed": true,
+    "cache_unchanged": true,
+    "final_show_log_stats_116_116": true,
+    "evidence_not_in_original_manifest": true
+  },
+  "parsed_final_show_log_stats": {
+    "hits": [
+      116,
+      116
+    ],
+    "cacheable_calls": [
+      116,
+      116
+    ],
+    "misses": [
+      0,
+      116
+    ]
+  },
+  "ctest_skipped": 21,
+  "round_inclusive_seconds": 42.659430742263794,
+  "shared_qualifies_for_reuse": false,
+  "notes": [
+    "Original parser-failed manifest preserved unchanged.",
+    "Compile flags are inferred from CMakeCache; runner command was not separately retained in the historical manifest.",
+    "Live container inspect recorded an idle sleep container after the round; cgroup before/after metrics and final limits verify treatment envelope."
+  ]
+}

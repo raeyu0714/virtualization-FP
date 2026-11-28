@@ -1,0 +1,50 @@
+[
+  {
+    "name": "saved-shared",
+    "hits": [
+      116,
+      116
+    ],
+    "calls": [
+      116,
+      116
+    ],
+    "misses": [
+      0,
+      116
+    ],
+    "passed": true
+  },
+  {
+    "name": "old-warm-1",
+    "hits": [
+      1,
+      116
+    ],
+    "calls": [
+      116,
+      116
+    ],
+    "misses": [
+      115,
+      116
+    ],
+    "passed": true
+  },
+  {
+    "name": "old-warm-2",
+    "hits": [
+      1,
+      116
+    ],
+    "calls": [
+      116,
+      116
+    ],
+    "misses": [
+      115,
+      116
+    ],
+    "passed": true
+  }
+]
