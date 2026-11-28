@@ -1,0 +1,6 @@
+fixed_concurrency 2 rc=1
+fixed_concurrency 3 rc=1
+memory_admission 1 rc=0
+memory_admission 2 rc=0
+memory_admission 3 rc=0
+completed requested launches

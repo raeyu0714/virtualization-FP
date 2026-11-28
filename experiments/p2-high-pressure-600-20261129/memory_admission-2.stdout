@@ -1,0 +1,1 @@
+{"mode": "run", "arm": "memory_admission", "workload": "cpu", "reservation_semantics": "hard-container-cap-budget", "tasks": 2, "repeats": 1, "planned_concurrency": 2, "budget_mb": 600, "image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0"}
