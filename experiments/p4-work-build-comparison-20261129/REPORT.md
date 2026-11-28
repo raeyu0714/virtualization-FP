@@ -1,0 +1,11 @@
+# P4.2 /work/build comparison — partial, parser stop
+
+## Outcome
+
+One new Shared Readonly attempt completed configure/build and CTest with return codes 0. The independent `ccache --show-log-stats` section in `shared-readonly-round1-20261129T043122-d801/ccache-stats-summary.log` reports **116/116 cacheable calls hit**, 116 preprocessed hits, 0 misses. The earlier `ccache --show-stats` section is the seed's persisted 0/116 and is not the worker measurement. The runner's hit parser returned `None`, then aborted with `cacheable hit rate below 95% for shared: None`; this is a parser failure, not evidence that actual hit rate was below 95%. Manifest marks this round invalid; do not silently change the recorded valid count. No Private Warm or Private Cold treatment was launched.
+
+## Raw resource observations
+
+The shared worker's live child control record shows 4 GiB memory max, zero swap, CPU `400000 100000`, pids 512, with verified ancestry. Build elapsed 5.0359 s, cgroup `usage_usec` delta 13,810,145, sampled `memory.current` maximum 89,845,760 B; sampled block-I/O delta device 259:0 reads 0 B, writes 9,437,184 B. CTest elapsed 36.8122 s, CPU usage delta 38,193,766 µs, sampled memory current max 66,461,696 B, cgroup block I/O device 259:0 reads 0 B, writes 52,170,752 B. Block I/O is cgroup accounting, not all logical bytes. Sampled maximum is not exact independently-reset memory.peak. Refer to `manifest.json` and `*-metrics.json` for raw details and sample timestamps. Readonly probe returned 0; cache_unchanged was true in manifest. CTest output retains skipped cases and should not be described as 53 executed passes.
+
+The runner/session ended by watchdog exit 124; at delivery no experiment container remained. No valid treatment comparison or admission-budget conclusion is claimed. No image or seed rebuild, scheduler changes, P4.3 or additional groups were performed. Snapshot `final-runner.py` is the actual desktop source after the attempt; its hit parser needs correction and test before further authorized runs. The original manifest, failure, phase logs, ccache stats log and runner snapshot are retained. Existing seed preparation cost predates this attempt and should not be conflated with fresh cache-copy cost.
