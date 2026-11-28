@@ -1,0 +1,10 @@
+{
+  "path": "/sys/fs/cgroup/arsb.slice/arsb-explore.slice/arsb-explore-c6231f978f.slice",
+  "memory_current": null,
+  "memory_peak": null,
+  "memory_events": {},
+  "memory_pressure": null,
+  "cpu_pressure": null,
+  "pids_current": null,
+  "pids_peak": null
+}

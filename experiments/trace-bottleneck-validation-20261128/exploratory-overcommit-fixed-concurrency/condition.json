@@ -1,0 +1,15 @@
+{
+  "budget_mb": 768,
+  "policy": "fixed_concurrency",
+  "image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+  "parent_slice": "arsb-explore-dd2c40c867.slice",
+  "parent_cgroup": "/sys/fs/cgroup/arsb.slice/arsb-explore.slice/arsb-explore-dd2c40c867.slice",
+  "parent_properties": "ControlGroup=/arsb.slice/arsb-explore.slice/arsb-explore-dd2c40c867.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=805306368\nTasksMax=96\n",
+  "roles": {
+    "dask": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1/resources.json",
+    "github3a": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json",
+    "github3b": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json"
+  },
+  "approximate_load": true,
+  "fidelity_gate_failed_preserved": true
+}
