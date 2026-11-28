@@ -1,0 +1,17 @@
+Internal ctest changing into directory: /tmp/build
+Test project /tmp/build
+      Start  1: unittest
+ 1/53 Test  #1: unittest ..........................   Passed    0.10 sec
+      Start  2: test.base
+ 2/53 Test  #2: test.base .........................   Passed    6.21 sec
+      Start  3: test.basedir
+ 3/53 Test  #3: test.basedir ......................   Passed    1.63 sec
+      Start  4: test.cache_levels
+ 4/53 Test  #4: test.cache_levels .................   Passed    0.51 sec
+      Start  5: test.clang_cu
+ 5/53 Test  #5: test.clang_cu .....................***Skipped   0.05 sec
+      Start  6: test.clang_cu_alias
+ 6/53 Test  #6: test.clang_cu_alias ...............***Skipped   0.04 sec
+      Start  7: test.clang_cu_direct
+ 7/53 Test  #7: test.clang_cu_direct ..............***Skipped   0.05 sec
+      Start  8: test.cleanup

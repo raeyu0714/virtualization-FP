@@ -1,0 +1,2411 @@
+{
+  "groups": {
+    "private-cold": [
+      {
+        "cache_prep": {
+          "bytes": 0,
+          "round_start_before_prep_unix": 1795893197.3721886,
+          "seconds": 0.0
+        },
+        "cache_sha256_after": "b60beb4d2691693d696c22d6885ef2435f65bf397c2a47ada7ca28733c728fd2",
+        "cache_sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cache_unchanged": false,
+        "container_cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e.scope",
+        "container_limit_verification": {
+          "actual": {
+            "cpu_max": "400000 100000",
+            "memory_max_bytes": 4294967296,
+            "memory_swap_max_bytes": 0,
+            "pids_max": 512
+          },
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e.scope",
+          "expected": {
+            "cpu_max": "400000 100000",
+            "memory_max_bytes": 4294967296,
+            "memory_swap_max_bytes": 0,
+            "pids_max": 512
+          },
+          "verified": true
+        },
+        "ctest_summary": "Internal ctest changing into directory: /tmp/build\nTest project /tmp/build\n      Start  1: unittest\n 1/53 Test  #1: unittest ..........................   Passed    0.12 sec\n      Start  2: test.base\n 2/53 Test  #2: test.base .........................   Passed    6.30 sec\n      Start  3: test.basedir\n 3/53 Test  #3: test.basedir ......................   Passed    1.67 sec\n      Start  4: test.cache_levels\n 4/53 Test  #4: test.cache_levels .................   Passed    0.53 sec\n      Start  5: test.clang_cu\n 5/53 Test  #5: test.clang_cu .....................***Skipped   0.05 sec\n      Start  6: test.clang_cu_alias\n 6/53 Test  #6: test.clang_cu_alias ...............***Skipped   0.05 sec\n      Start  7: test.clang_cu_direct\n 7/53 Test  #7: test.clang_cu_direct ..............***Skipped   0.05 sec\n      Start  8: test.cleanup\n 8/53 Test  #8: test.cleanup ......................   Passed    2.59 sec\n      Start  9: test.color_diagnostics\n 9/53 Test  #9: test.color_diagnostics ............   Passed    2.63 sec\n      Start 10: test.config\n10/53 Test #10: test.config .......................   Passed    0.17 sec\n      Start 11: test.coverage_compilation_dir\n11/53 Test #11: test.coverage_compilation_dir .....***Skipped   0.06 sec\n      Start 12: test.coverage_prefix_map\n12/53 Test #12: test.coverage_prefix_map ..........***Skipped   0.06 sec\n      Start 13: test.debug_compilation_dir\n13/53 Test #13: test.debug_compilation_dir ........***Skipped   0.06 sec\n      Start 14: test.debug_prefix_map\n14/53 Test #14: test.debug_prefix_map .............   Passed    0.20 sec\n      Start 15: test.depend\n15/53 Test #15: test.depend .......................   Passed    0.92 sec\n      Start 16: test.direct\n16/53 Test #16: test.direct .......................   Passed    7.73 sec\n      Start 17: test.distributed_thinlto_clang\n17/53 Test #17: test.distributed_thinlto_clang ....***Skipped   0.05 sec\n      Start 18: test.fdiagnostics_addset_output\n18/53 Test #18: test.fdiagnostics_addset_output ...***Skipped   0.06 sec\n      Start 19: test.fdiagnostics_format\n19/53 Test #19: test.fdiagnostics_format ..........   Passed    0.12 sec\n      Start 20: test.fileclone\n20/53 Test #20: test.fileclone ....................***Skipped   0.05 sec\n      Start 21: test.fmodule_file\n21/53 Test #21: test.fmodule_file .................***Skipped   0.05 sec\n      Start 22: test.fprebuilt_module_path\n22/53 Test #22: test.fprebuilt_module_path ........***Skipped   0.05 sec\n      Start 23: test.hardlink\n23/53 Test #23: test.hardlink .....................   Passed    0.47 sec\n      Start 24: test.inode_cache\n24/53 Test #24: test.inode_cache ..................   Passed    0.31 sec\n      Start 25: test.input_charset\n25/53 Test #25: test.input_charset ................   Passed    0.10 sec\n      Start 26: test.ivfsoverlay\n26/53 Test #26: test.ivfsoverlay ..................***Skipped   0.05 sec\n      Start 27: test.masquerading\n27/53 Test #27: test.masquerading .................   Passed    0.23 sec\n      Start 28: test.modules\n28/53 Test #28: test.modules ......................***Skipped   0.05 sec\n      Start 29: test.multi_arch\n29/53 Test #29: test.multi_arch ...................***Skipped   0.05 sec\n      Start 30: test.namespace\n30/53 Test #30: test.namespace ....................   Passed    0.36 sec\n      Start 31: test.no_compression\n31/53 Test #31: test.no_compression ...............   Passed    0.29 sec\n      Start 32: test.nvcc\n32/53 Test #32: test.nvcc .........................***Skipped   0.05 sec\n      Start 33: test.nvcc_direct\n33/53 Test #33: test.nvcc_direct ..................***Skipped   0.05 sec\n      Start 34: test.nvcc_ldir\n34/53 Test #34: test.nvcc_ldir ....................***Skipped   0.04 sec\n      Start 35: test.pch\n35/53 Test #35: test.pch ..........................   Passed    4.66 sec\n      Start 36: test.profiling\n36/53 Test #36: test.profiling ....................   Passed    1.13 sec\n      Start 37: test.profiling_clang\n37/53 Test #37: test.profiling_clang ..............***Skipped   0.05 sec\n      Start 38: test.profiling_gcc\n38/53 Test #38: test.profiling_gcc ................   Passed    0.76 sec\n      Start 39: test.profiling_gcc_10+\n39/53 Test #39: test.profiling_gcc_10+ ............   Passed    0.52 sec\n      Start 40: test.profiling_hip_clang\n40/53 Test #40: test.profiling_hip_clang ..........***Skipped   0.05 sec\n      Start 41: test.readonly\n41/53 Test #41: test.readonly .....................   Passed    0.18 sec\n      Start 42: test.readonly_direct\n42/53 Test #42: test.readonly_direct ..............   Passed    0.19 sec\n      Start 43: test.remote_file\n43/53 Test #43: test.remote_file ..................   Passed    2.40 sec\n      Start 44: test.remote_helper\n44/53 Test #44: test.remote_helper ................   Passed    0.65 sec\n      Start 45: test.remote_only\n45/53 Test #45: test.remote_only ..................   Passed    0.17 sec\n      Start 46: test.remote_url\n46/53 Test #46: test.remote_url ...................   Passed    0.08 sec\n      Start 47: test.sanitize_ignorelist\n47/53 Test #47: test.sanitize_ignorelist ..........***Skipped   0.06 sec\n      Start 48: test.serialize_diagnostics\n48/53 Test #48: test.serialize_diagnostics ........***Skipped   0.06 sec\n      Start 49: test.source_date_epoch\n49/53 Test #49: test.source_date_epoch ............   Passed    0.34 sec\n      Start 50: test.split_dwarf\n50/53 Test #50: test.split_dwarf ..................   Passed    0.55 sec\n      Start 51: test.stats_log\n51/53 Test #51: test.stats_log ....................   Passed    0.11 sec\n      Start 52: test.trim_dir\n52/53 Test #52: test.trim_dir .....................   Passed    0.26 sec\n      Start 53: test.upgrade\n53/53 Test #53: test.upgrade ......................   Passed    0.09 sec\n\n100% tests passed, 0 tests failed out of 53\n\nTotal Test time (real) =  37.90 sec\n\nThe following tests did not run:\n\t  5 - test.clang_cu (Skipped)\n\t  6 - test.clang_cu_alias (Skipped)\n\t  7 - test.clang_cu_direct (Skipped)\n\t 11 - test.coverage_compilation_dir (Skipped)\n\t 12 - test.coverage_prefix_map (Skipped)\n\t 13 - test.debug_compilation_dir (Skipped)\n\t 17 - test.distributed_thinlto_clang (Skipped)\n\t 18 - test.fdiagnostics_addset_output (Skipped)\n\t 20 - test.fileclone (Skipped)\n\t 21 - test.fmodule_file (Skipped)\n\t 22 - test.fprebuilt_module_path (Skipped)\n\t 26 - test.ivfsoverlay (Skipped)\n\t 28 - test.modules (Skipped)\n\t 29 - test.multi_arch (Skipped)\n\t 32 - test.nvcc (Skipped)\n\t 33 - test.nvcc_direct (Skipped)\n\t 34 - test.nvcc_ldir (Skipped)\n\t 37 - test.profiling_clang (Skipped)\n\t 40 - test.profiling_hip_clang (Skipped)\n\t 47 - test.sanitize_ignorelist (Skipped)\n\t 48 - test.serialize_diagnostics (Skipped)\n",
+        "docker_inspect_live": "[\n    {\n        \"Id\": \"c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e\",\n        \"Created\": \"2026-11-28T19:13:17.390437508Z\",\n        \"Path\": \"sh\",\n        \"Args\": [\n            \"-ceu\",\n            \"sleep 200\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 3865006,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-11-28T19:13:17.419563796Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e/c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e-json.log\",\n        \"Name\": \"/p4impact-priva-1-13093d\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"docker-default\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {}\n            },\n            \"NetworkMode\": \"none\",\n            \"PortBindings\": {},\n            \"RestartPolicy\": {\n                \"Name\": \"no\",\n                \"MaximumRetryCount\": 0\n            },\n            \"AutoRemove\": false,\n            \"VolumeDriver\": \"\",\n            \"VolumesFrom\": null,\n            \"ConsoleSize\": [\n                0,\n                0\n            ],\n            \"CapAdd\": null,\n            \"CapDrop\": [\n                \"ALL\"\n            ],\n            \"CgroupnsMode\": \"private\",\n            \"Dns\": null,\n            \"DnsOptions\": [],\n            \"DnsSearch\": [],\n            \"ExtraHosts\": null,\n            \"GroupAdd\": null,\n            \"IpcMode\": \"private\",\n            \"Cgroup\": \"\",\n            \"Links\": null,\n            \"OomScoreAdj\": 0,\n            \"PidMode\": \"\",\n            \"Privileged\": false,\n            \"PublishAllPorts\": false,\n            \"ReadonlyRootfs\": true,\n            \"SecurityOpt\": [\n                \"no-new-privileges\"\n            ],\n            \"Tmpfs\": {\n                \"/tmp\": \"rw,exec,nosuid,nodev,size=3g,mode=1777\"\n            },\n            \"UTSMode\": \"\",\n            \"UsernsMode\": \"\",\n            \"ShmSize\": 67108864,\n            \"Runtime\": \"runc\",\n            \"Isolation\": \"\",\n            \"CpuShares\": 0,\n            \"Memory\": 4294967296,\n            \"NanoCpus\": 4000000000,\n            \"CgroupParent\": \"arsb-p4impact-41ad0bfd.slice\",\n            \"BlkioWeight\": 0,\n            \"BlkioWeightDevice\": [],\n            \"BlkioDeviceReadBps\": [],\n            \"BlkioDeviceWriteBps\": [],\n            \"BlkioDeviceReadIOps\": [],\n            \"BlkioDeviceWriteIOps\": [],\n            \"CpuPeriod\": 0,\n            \"CpuQuota\": 0,\n            \"CpuRealtimePeriod\": 0,\n            \"CpuRealtimeRuntime\": 0,\n            \"CpusetCpus\": \"\",\n            \"CpusetMems\": \"\",\n            \"Devices\": [],\n            \"DeviceCgroupRules\": null,\n            \"DeviceRequests\": null,\n            \"MemoryReservation\": 0,\n            \"MemorySwap\": 4294967296,\n            \"MemorySwappiness\": null,\n            \"OomKillDisable\": null,\n            \"PidsLimit\": 512,\n            \"Ulimits\": [],\n            \"CpuCount\": 0,\n            \"CpuPercent\": 0,\n            \"IOMaximumIOps\": 0,\n            \"IOMaximumBandwidth\": 0,\n            \"Mounts\": [\n                {\n                    \"Type\": \"bind\",\n                    \"Source\": \"/workspace/projects/agent-resource-sandbox/tools/third_party/ccache\",\n                    \"Target\": \"/src\",\n                    \"ReadOnly\": true\n                },\n                {\n                    \"Type\": \"bind\",\n                    \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round1-20261129T031317-85b3/work\",\n                    \"Target\": \"/work\"\n                },\n                {\n                    \"Type\": \"bind\",\n                    \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round1-20261129T031317-85b3/cache\",\n                    \"Target\": \"/cache\"\n                }\n            ],\n            \"MaskedPaths\": [\n                \"/proc/acpi\",\n                \"/proc/asound\",\n                \"/proc/interrupts\",\n                \"/proc/kcore\",\n                \"/proc/keys\",\n                \"/proc/latency_stats\",\n                \"/proc/sched_debug\",\n                \"/proc/scsi\",\n                \"/proc/timer_list\",\n                \"/proc/timer_stats\",\n                \"/sys/devices/virtual/powercap\",\n                \"/sys/firmware\"\n            ],\n            \"ReadonlyPaths\": [\n                \"/proc/bus\",\n                \"/proc/fs\",\n                \"/proc/irq\",\n                \"/proc/sys\",\n                \"/proc/sysrq-trigger\"\n            ]\n        },\n        \"Storage\": {\n            \"RootFS\": {\n                \"Snapshot\": {\n                    \"Name\": \"overlayfs\"\n                }\n            }\n        },\n        \"Mounts\": [\n            {\n                \"Type\": \"bind\",\n                \"Source\": \"/workspace/projects/agent-resource-sandbox/tools/third_party/ccache\",\n                \"Destination\": \"/src\",\n                \"Mode\": \"\",\n                \"RW\": false,\n                \"Propagation\": \"rprivate\"\n            },\n            {\n                \"Type\": \"bind\",\n                \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round1-20261129T031317-85b3/work\",\n                \"Destination\": \"/work\",\n                \"Mode\": \"\",\n                \"RW\": true,\n                \"Propagation\": \"rprivate\"\n            },\n            {\n                \"Type\": \"bind\",\n                \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round1-20261129T031317-85b3/cache\",\n                \"Destination\": \"/cache\",\n                \"Mode\": \"\",\n                \"RW\": true,\n                \"Propagation\": \"rprivate\"\n            }\n        ],\n        \"Config\": {\n            \"Hostname\": \"c06c41683ceb\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": false,\n            \"AttachStderr\": false,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"MODE=cold\",\n                \"CCACHE_DIR=/cache\",\n                \"CCACHE_BASEDIR=/src\",\n                \"CCACHE_NODIRECT=1\",\n                \"CCACHE_TEMPDIR=/tmp\",\n                \"CCACHE_STATSLOG=/work/ccache-stats.log\",\n                \"PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"RUSTUP_HOME=/usr/local/rustup\",\n                \"CARGO_HOME=/usr/local/cargo\",\n                \"RUST_VERSION=1.88.0\",\n                \"DEBIAN_FRONTEND=noninteractive\"\n            ],\n            \"Cmd\": [\n                \"sh\",\n                \"-ceu\",\n                \"sleep 200\"\n            ],\n            \"Image\": \"sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"/opt\",\n            \"Entrypoint\": null,\n            \"Labels\": {\n                \"org.opencontainers.image.source\": \"https://github.com/rust-lang/docker-rust\"\n            }\n        },\n        \"NetworkSettings\": {\n            \"SandboxID\": \"08eb278dfec8c84a15e4659988046821c549668a77ea64cce01ba9f36e51d8fd\",\n            \"SandboxKey\": \"/var/run/docker/netns/08eb278dfec8\",\n            \"Ports\": {},\n            \"Networks\": {\n                \"none\": {\n                    \"IPAMConfig\": null,\n                    \"Links\": null,\n                    \"Aliases\": null,\n                    \"DriverOpts\": null,\n                    \"GwPriority\": 0,\n                    \"NetworkID\": \"a1edebe75e28d98462d79822e098684e135846b2749edfd99db5d2adb17256e6\",\n                    \"EndpointID\": \"1915782ce7da89006a0bb74e711915404aa0880d5ef760ca6f2d4350ab82c0da\",\n                    \"Gateway\": \"\",\n                    \"IPAddress\": \"\",\n                    \"MacAddress\": \"\",\n                    \"IPPrefixLen\": 0,\n                    \"IPv6Gateway\": \"\",\n                    \"GlobalIPv6Address\": \"\",\n                    \"GlobalIPv6PrefixLen\": 0,\n                    \"DNSNames\": null\n                }\n            }\n        },\n        \"ImageManifestDescriptor\": {\n            \"mediaType\": \"application/vnd.oci.image.manifest.v1+json\",\n            \"digest\": \"sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff\",\n            \"size\": 1629,\n            \"platform\": {\n                \"architecture\": \"amd64\",\n                \"os\": \"linux\"\n            }\n        }\n    }\n]\n",
+        "final_cgroup": {
+          "cpu_pressure": {
+            "full": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 76282
+            },
+            "some": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 76911
+            }
+          },
+          "cpu_stat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 786,
+            "nr_throttled": 118,
+            "system_usec": 45336832,
+            "throttled_usec": 113992,
+            "usage_usec": 199058348,
+            "user_usec": 153721516
+          },
+          "io_pressure": {
+            "full": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 105
+            },
+            "some": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 105
+            }
+          },
+          "io_stat": {
+            "259:0": {
+              "dbytes": 0,
+              "dios": 0,
+              "rbytes": 0,
+              "rios": 0,
+              "wbytes": 4009984,
+              "wios": 236
+            }
+          },
+          "memory_current_bytes": 33357824,
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max_bytes": 4294967296,
+          "memory_peak_bytes": 1246330880,
+          "memory_pressure": {
+            "full": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 0
+            },
+            "some": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 0
+            }
+          },
+          "memory_stat": {
+            "active_anon": 25313280,
+            "active_file": 0,
+            "anon": 208896,
+            "anon_thp": 0,
+            "file": 28794880,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_thp": 0,
+            "file_writeback": 0,
+            "inactive_anon": 0,
+            "inactive_file": 3690496,
+            "kernel": 2686976,
+            "kernel_stack": 32768,
+            "numa_hint_faults": 0,
+            "numa_pages_migrated": 0,
+            "numa_pte_updates": 0,
+            "pagetables": 102400,
+            "percpu": 6696,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgdemote_direct": 0,
+            "pgdemote_khugepaged": 0,
+            "pgdemote_kswapd": 0,
+            "pgdemote_proactive": 0,
+            "pgfault": 12331950,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgpromote_success": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgscan_direct": 0,
+            "pgscan_khugepaged": 0,
+            "pgscan_kswapd": 0,
+            "pgscan_proactive": 0,
+            "pgsteal": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_khugepaged": 0,
+            "pgsteal_kswapd": 0,
+            "pgsteal_proactive": 0,
+            "pswpin": 0,
+            "pswpout": 0,
+            "sec_pagetables": 0,
+            "shmem": 25104384,
+            "shmem_thp": 0,
+            "slab": 2529000,
+            "slab_reclaimable": 2126304,
+            "slab_unreclaimable": 402696,
+            "sock": 0,
+            "swapcached": 0,
+            "swpin_zero": 0,
+            "swpout_zero": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "thp_swpout": 0,
+            "thp_swpout_fallback": 0,
+            "unevictable": 0,
+            "vmalloc": 12288,
+            "workingset_activate_anon": 0,
+            "workingset_activate_file": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault_anon": 0,
+            "workingset_refault_file": 0,
+            "workingset_restore_anon": 0,
+            "workingset_restore_file": 0,
+            "zswap": 0,
+            "zswapped": 0,
+            "zswpin": 0,
+            "zswpout": 0,
+            "zswpwb": 0
+          },
+          "memory_swap_current_bytes": 0,
+          "memory_swap_max_bytes": 0,
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e.scope",
+          "pids_current": 2,
+          "pids_events": {
+            "max": 0
+          },
+          "pids_max": 512,
+          "timestamp": 1795893277.7998202
+        },
+        "finish_unix": 1795893277.8142524,
+        "mode": "cold",
+        "name": "p4impact-priva-1-13093d",
+        "overall_deadline_unix": 1795895117.0134554,
+        "path": "/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round1-20261129T031317-85b3",
+        "phases": {
+          "build": {
+            "cgroup_after": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 49977
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 50379
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 420,
+                "nr_throttled": 118,
+                "system_usec": 18530714,
+                "throttled_usec": 113992,
+                "usage_usec": 159471569,
+                "user_usec": 140940854
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 103
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 103
+                }
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 1208320,
+                  "wios": 138
+                }
+              },
+              "memory_current_bytes": 33697792,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 1246330880,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 25137152,
+                "active_file": 0,
+                "anon": 208896,
+                "anon_thp": 0,
+                "file": 28745728,
+                "file_dirty": 2801664,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 3690496,
+                "kernel": 2375680,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 102400,
+                "percpu": 6696,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 6409475,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 25055232,
+                "shmem_thp": 0,
+                "slab": 2217240,
+                "slab_reclaimable": 1826328,
+                "slab_unreclaimable": 390912,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893239.4638062
+            },
+            "cgroup_before": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 146
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 146
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 1,
+                "nr_throttled": 0,
+                "system_usec": 10619,
+                "throttled_usec": 0,
+                "usage_usec": 20177,
+                "user_usec": 9557
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "io_stat": {},
+              "memory_current_bytes": 1339392,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 5402624,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 163840,
+                "active_file": 0,
+                "anon": 208896,
+                "anon_thp": 0,
+                "file": 0,
+                "file_dirty": 0,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 0,
+                "kernel": 454656,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 102400,
+                "percpu": 6696,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 1337,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 0,
+                "shmem_thp": 0,
+                "slab": 300256,
+                "slab_reclaimable": 91416,
+                "slab_unreclaimable": 208840,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893197.5517695
+            },
+            "cgroup_delta": {
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 419,
+                "nr_throttled": 118,
+                "system_usec": 18520095,
+                "throttled_usec": 113992,
+                "usage_usec": 159451392,
+                "user_usec": 140931297
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 1208320,
+                  "wios": 138
+                }
+              },
+              "memory_current_change_bytes": 32358400,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "pids_events": {
+                "max": 0
+              }
+            },
+            "elapsed_s": 41.911519821034744,
+            "memory_current_sampled_peak_bytes": 1228562432,
+            "memory_peak_kind": "sampled memory.current; not kernel memory.peak",
+            "memory_peak_sample_count": 149,
+            "rc": 0,
+            "start_unix": 1795893197.552125,
+            "timed_out": false
+          },
+          "test": {
+            "cgroup_after": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 76260
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 76889
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 784,
+                "nr_throttled": 118,
+                "system_usec": 45335652,
+                "throttled_usec": 113992,
+                "usage_usec": 199045516,
+                "user_usec": 153709863
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 105
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 105
+                }
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 4009984,
+                  "wios": 236
+                }
+              },
+              "memory_current_bytes": 33615872,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 1246330880,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 25313280,
+                "active_file": 0,
+                "anon": 208896,
+                "anon_thp": 0,
+                "file": 28794880,
+                "file_dirty": 0,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 3690496,
+                "kernel": 2637824,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 102400,
+                "percpu": 6696,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 12331346,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 25104384,
+                "shmem_thp": 0,
+                "slab": 2479200,
+                "slab_reclaimable": 2074112,
+                "slab_unreclaimable": 405088,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893277.5201633
+            },
+            "cgroup_before": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 49977
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 50379
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 421,
+                "nr_throttled": 118,
+                "system_usec": 18530714,
+                "throttled_usec": 113992,
+                "usage_usec": 159471569,
+                "user_usec": 140940854
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 103
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 103
+                }
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 1208320,
+                  "wios": 138
+                }
+              },
+              "memory_current_bytes": 33648640,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 1246330880,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 25137152,
+                "active_file": 0,
+                "anon": 208896,
+                "anon_thp": 0,
+                "file": 28745728,
+                "file_dirty": 2801664,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 3690496,
+                "kernel": 2375680,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 102400,
+                "percpu": 6696,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 6409475,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 25055232,
+                "shmem_thp": 0,
+                "slab": 2217240,
+                "slab_reclaimable": 1826328,
+                "slab_unreclaimable": 390912,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-c06c41683ceb1d9bcd99e595412f66579d90d187d9ddfe88bdd3b98fbd60376e.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893239.4798195
+            },
+            "cgroup_delta": {
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 363,
+                "nr_throttled": 0,
+                "system_usec": 26804938,
+                "throttled_usec": 0,
+                "usage_usec": 39573947,
+                "user_usec": 12769009
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 2801664,
+                  "wios": 98
+                }
+              },
+              "memory_current_change_bytes": -32768,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "pids_events": {
+                "max": 0
+              }
+            },
+            "elapsed_s": 38.03981175401714,
+            "memory_current_sampled_peak_bytes": 67624960,
+            "memory_peak_kind": "sampled memory.current; not kernel memory.peak",
+            "memory_peak_sample_count": 136,
+            "rc": 0,
+            "start_unix": 1795893239.4802203,
+            "timed_out": false
+          }
+        },
+        "round": 1,
+        "samples": [],
+        "start_unix": 1795893197.3721886,
+        "stats_log_path": "/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round1-20261129T031317-85b3/work/ccache-stats.log",
+        "stats_summary": {
+          "elapsed_s": 0.27815887599717826,
+          "memory_current_sampled_peak_bytes": 32907264,
+          "memory_peak_kind": "sampled memory.current; not kernel memory.peak",
+          "memory_peak_sample_count": 1,
+          "rc": 0,
+          "start_unix": 1795893277.5215251,
+          "timed_out": false
+        },
+        "timeout_seconds": 180,
+        "wall_seconds": 80.44206380844116
+      },
+      {
+        "cache_prep": {
+          "bytes": 0,
+          "round_start_before_prep_unix": 1795893277.97017,
+          "seconds": 0.0
+        },
+        "cache_sha256_after": "03a6694bf61375436230efa0aa88eb8ef2d8dcf82d31fe060d234a1a72fc66cf",
+        "cache_sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cache_unchanged": false,
+        "container_cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1.scope",
+        "container_limit_verification": {
+          "actual": {
+            "cpu_max": "400000 100000",
+            "memory_max_bytes": 4294967296,
+            "memory_swap_max_bytes": 0,
+            "pids_max": 512
+          },
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1.scope",
+          "expected": {
+            "cpu_max": "400000 100000",
+            "memory_max_bytes": 4294967296,
+            "memory_swap_max_bytes": 0,
+            "pids_max": 512
+          },
+          "verified": true
+        },
+        "ctest_summary": "Internal ctest changing into directory: /tmp/build\nTest project /tmp/build\n      Start  1: unittest\n 1/53 Test  #1: unittest ..........................   Passed    0.12 sec\n      Start  2: test.base\n 2/53 Test  #2: test.base .........................   Passed    6.67 sec\n      Start  3: test.basedir\n 3/53 Test  #3: test.basedir ......................   Passed    1.72 sec\n      Start  4: test.cache_levels\n 4/53 Test  #4: test.cache_levels .................   Passed    0.54 sec\n      Start  5: test.clang_cu\n 5/53 Test  #5: test.clang_cu .....................***Skipped   0.05 sec\n      Start  6: test.clang_cu_alias\n 6/53 Test  #6: test.clang_cu_alias ...............***Skipped   0.05 sec\n      Start  7: test.clang_cu_direct\n 7/53 Test  #7: test.clang_cu_direct ..............***Skipped   0.05 sec\n      Start  8: test.cleanup\n 8/53 Test  #8: test.cleanup ......................   Passed    2.63 sec\n      Start  9: test.color_diagnostics\n 9/53 Test  #9: test.color_diagnostics ............   Passed    2.75 sec\n      Start 10: test.config\n10/53 Test #10: test.config .......................   Passed    0.18 sec\n      Start 11: test.coverage_compilation_dir\n11/53 Test #11: test.coverage_compilation_dir .....***Skipped   0.06 sec\n      Start 12: test.coverage_prefix_map\n12/53 Test #12: test.coverage_prefix_map ..........***Skipped   0.06 sec\n      Start 13: test.debug_compilation_dir\n13/53 Test #13: test.debug_compilation_dir ........***Skipped   0.06 sec\n      Start 14: test.debug_prefix_map\n14/53 Test #14: test.debug_prefix_map .............   Passed    0.21 sec\n      Start 15: test.depend\n15/53 Test #15: test.depend .......................   Passed    0.96 sec\n      Start 16: test.direct\n16/53 Test #16: test.direct .......................   Passed    8.06 sec\n      Start 17: test.distributed_thinlto_clang\n17/53 Test #17: test.distributed_thinlto_clang ....***Skipped   0.05 sec\n      Start 18: test.fdiagnostics_addset_output\n18/53 Test #18: test.fdiagnostics_addset_output ...***Skipped   0.06 sec\n      Start 19: test.fdiagnostics_format\n19/53 Test #19: test.fdiagnostics_format ..........   Passed    0.13 sec\n      Start 20: test.fileclone\n20/53 Test #20: test.fileclone ....................***Skipped   0.05 sec\n      Start 21: test.fmodule_file\n21/53 Test #21: test.fmodule_file .................***Skipped   0.05 sec\n      Start 22: test.fprebuilt_module_path\n22/53 Test #22: test.fprebuilt_module_path ........***Skipped   0.05 sec\n      Start 23: test.hardlink\n23/53 Test #23: test.hardlink .....................   Passed    0.47 sec\n      Start 24: test.inode_cache\n24/53 Test #24: test.inode_cache ..................   Passed    0.31 sec\n      Start 25: test.input_charset\n25/53 Test #25: test.input_charset ................   Passed    0.11 sec\n      Start 26: test.ivfsoverlay\n26/53 Test #26: test.ivfsoverlay ..................***Skipped   0.05 sec\n      Start 27: test.masquerading\n27/53 Test #27: test.masquerading .................   Passed    0.24 sec\n      Start 28: test.modules\n28/53 Test #28: test.modules ......................***Skipped   0.05 sec\n      Start 29: test.multi_arch\n29/53 Test #29: test.multi_arch ...................***Skipped   0.05 sec\n      Start 30: test.namespace\n30/53 Test #30: test.namespace ....................   Passed    0.38 sec\n      Start 31: test.no_compression\n31/53 Test #31: test.no_compression ...............   Passed    0.30 sec\n      Start 32: test.nvcc\n32/53 Test #32: test.nvcc .........................***Skipped   0.05 sec\n      Start 33: test.nvcc_direct\n33/53 Test #33: test.nvcc_direct ..................***Skipped   0.05 sec\n      Start 34: test.nvcc_ldir\n34/53 Test #34: test.nvcc_ldir ....................***Skipped   0.05 sec\n      Start 35: test.pch\n35/53 Test #35: test.pch ..........................   Passed    4.77 sec\n      Start 36: test.profiling\n36/53 Test #36: test.profiling ....................   Passed    1.18 sec\n      Start 37: test.profiling_clang\n37/53 Test #37: test.profiling_clang ..............***Skipped   0.05 sec\n      Start 38: test.profiling_gcc\n38/53 Test #38: test.profiling_gcc ................   Passed    0.78 sec\n      Start 39: test.profiling_gcc_10+\n39/53 Test #39: test.profiling_gcc_10+ ............   Passed    0.54 sec\n      Start 40: test.profiling_hip_clang\n40/53 Test #40: test.profiling_hip_clang ..........***Skipped   0.05 sec\n      Start 41: test.readonly\n41/53 Test #41: test.readonly .....................   Passed    0.19 sec\n      Start 42: test.readonly_direct\n42/53 Test #42: test.readonly_direct ..............   Passed    0.19 sec\n      Start 43: test.remote_file\n43/53 Test #43: test.remote_file ..................   Passed    2.44 sec\n      Start 44: test.remote_helper\n44/53 Test #44: test.remote_helper ................   Passed    0.64 sec\n      Start 45: test.remote_only\n45/53 Test #45: test.remote_only ..................   Passed    0.17 sec\n      Start 46: test.remote_url\n46/53 Test #46: test.remote_url ...................   Passed    0.08 sec\n      Start 47: test.sanitize_ignorelist\n47/53 Test #47: test.sanitize_ignorelist ..........***Skipped   0.06 sec\n      Start 48: test.serialize_diagnostics\n48/53 Test #48: test.serialize_diagnostics ........***Skipped   0.06 sec\n      Start 49: test.source_date_epoch\n49/53 Test #49: test.source_date_epoch ............   Passed    0.33 sec\n      Start 50: test.split_dwarf\n50/53 Test #50: test.split_dwarf ..................   Passed    0.55 sec\n      Start 51: test.stats_log\n51/53 Test #51: test.stats_log ....................   Passed    0.11 sec\n      Start 52: test.trim_dir\n52/53 Test #52: test.trim_dir .....................   Passed    0.27 sec\n      Start 53: test.upgrade\n53/53 Test #53: test.upgrade ......................   Passed    0.10 sec\n\n100% tests passed, 0 tests failed out of 53\n\nTotal Test time (real) =  39.22 sec\n\nThe following tests did not run:\n\t  5 - test.clang_cu (Skipped)\n\t  6 - test.clang_cu_alias (Skipped)\n\t  7 - test.clang_cu_direct (Skipped)\n\t 11 - test.coverage_compilation_dir (Skipped)\n\t 12 - test.coverage_prefix_map (Skipped)\n\t 13 - test.debug_compilation_dir (Skipped)\n\t 17 - test.distributed_thinlto_clang (Skipped)\n\t 18 - test.fdiagnostics_addset_output (Skipped)\n\t 20 - test.fileclone (Skipped)\n\t 21 - test.fmodule_file (Skipped)\n\t 22 - test.fprebuilt_module_path (Skipped)\n\t 26 - test.ivfsoverlay (Skipped)\n\t 28 - test.modules (Skipped)\n\t 29 - test.multi_arch (Skipped)\n\t 32 - test.nvcc (Skipped)\n\t 33 - test.nvcc_direct (Skipped)\n\t 34 - test.nvcc_ldir (Skipped)\n\t 37 - test.profiling_clang (Skipped)\n\t 40 - test.profiling_hip_clang (Skipped)\n\t 47 - test.sanitize_ignorelist (Skipped)\n\t 48 - test.serialize_diagnostics (Skipped)\n",
+        "docker_inspect_live": "[\n    {\n        \"Id\": \"dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1\",\n        \"Created\": \"2026-11-28T19:14:37.986098825Z\",\n        \"Path\": \"sh\",\n        \"Args\": [\n            \"-ceu\",\n            \"sleep 200\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 3896289,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-11-28T19:14:38.012979383Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1/dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1-json.log\",\n        \"Name\": \"/p4impact-priva-2-854c99\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"docker-default\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {}\n            },\n            \"NetworkMode\": \"none\",\n            \"PortBindings\": {},\n            \"RestartPolicy\": {\n                \"Name\": \"no\",\n                \"MaximumRetryCount\": 0\n            },\n            \"AutoRemove\": false,\n            \"VolumeDriver\": \"\",\n            \"VolumesFrom\": null,\n            \"ConsoleSize\": [\n                0,\n                0\n            ],\n            \"CapAdd\": null,\n            \"CapDrop\": [\n                \"ALL\"\n            ],\n            \"CgroupnsMode\": \"private\",\n            \"Dns\": null,\n            \"DnsOptions\": [],\n            \"DnsSearch\": [],\n            \"ExtraHosts\": null,\n            \"GroupAdd\": null,\n            \"IpcMode\": \"private\",\n            \"Cgroup\": \"\",\n            \"Links\": null,\n            \"OomScoreAdj\": 0,\n            \"PidMode\": \"\",\n            \"Privileged\": false,\n            \"PublishAllPorts\": false,\n            \"ReadonlyRootfs\": true,\n            \"SecurityOpt\": [\n                \"no-new-privileges\"\n            ],\n            \"Tmpfs\": {\n                \"/tmp\": \"rw,exec,nosuid,nodev,size=3g,mode=1777\"\n            },\n            \"UTSMode\": \"\",\n            \"UsernsMode\": \"\",\n            \"ShmSize\": 67108864,\n            \"Runtime\": \"runc\",\n            \"Isolation\": \"\",\n            \"CpuShares\": 0,\n            \"Memory\": 4294967296,\n            \"NanoCpus\": 4000000000,\n            \"CgroupParent\": \"arsb-p4impact-41ad0bfd.slice\",\n            \"BlkioWeight\": 0,\n            \"BlkioWeightDevice\": [],\n            \"BlkioDeviceReadBps\": [],\n            \"BlkioDeviceWriteBps\": [],\n            \"BlkioDeviceReadIOps\": [],\n            \"BlkioDeviceWriteIOps\": [],\n            \"CpuPeriod\": 0,\n            \"CpuQuota\": 0,\n            \"CpuRealtimePeriod\": 0,\n            \"CpuRealtimeRuntime\": 0,\n            \"CpusetCpus\": \"\",\n            \"CpusetMems\": \"\",\n            \"Devices\": [],\n            \"DeviceCgroupRules\": null,\n            \"DeviceRequests\": null,\n            \"MemoryReservation\": 0,\n            \"MemorySwap\": 4294967296,\n            \"MemorySwappiness\": null,\n            \"OomKillDisable\": null,\n            \"PidsLimit\": 512,\n            \"Ulimits\": [],\n            \"CpuCount\": 0,\n            \"CpuPercent\": 0,\n            \"IOMaximumIOps\": 0,\n            \"IOMaximumBandwidth\": 0,\n            \"Mounts\": [\n                {\n                    \"Type\": \"bind\",\n                    \"Source\": \"/workspace/projects/agent-resource-sandbox/tools/third_party/ccache\",\n                    \"Target\": \"/src\",\n                    \"ReadOnly\": true\n                },\n                {\n                    \"Type\": \"bind\",\n                    \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round2-20261129T031437-1dc1/work\",\n                    \"Target\": \"/work\"\n                },\n                {\n                    \"Type\": \"bind\",\n                    \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round2-20261129T031437-1dc1/cache\",\n                    \"Target\": \"/cache\"\n                }\n            ],\n            \"MaskedPaths\": [\n                \"/proc/acpi\",\n                \"/proc/asound\",\n                \"/proc/interrupts\",\n                \"/proc/kcore\",\n                \"/proc/keys\",\n                \"/proc/latency_stats\",\n                \"/proc/sched_debug\",\n                \"/proc/scsi\",\n                \"/proc/timer_list\",\n                \"/proc/timer_stats\",\n                \"/sys/devices/virtual/powercap\",\n                \"/sys/firmware\"\n            ],\n            \"ReadonlyPaths\": [\n                \"/proc/bus\",\n                \"/proc/fs\",\n                \"/proc/irq\",\n                \"/proc/sys\",\n                \"/proc/sysrq-trigger\"\n            ]\n        },\n        \"Storage\": {\n            \"RootFS\": {\n                \"Snapshot\": {\n                    \"Name\": \"overlayfs\"\n                }\n            }\n        },\n        \"Mounts\": [\n            {\n                \"Type\": \"bind\",\n                \"Source\": \"/workspace/projects/agent-resource-sandbox/tools/third_party/ccache\",\n                \"Destination\": \"/src\",\n                \"Mode\": \"\",\n                \"RW\": false,\n                \"Propagation\": \"rprivate\"\n            },\n            {\n                \"Type\": \"bind\",\n                \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round2-20261129T031437-1dc1/work\",\n                \"Destination\": \"/work\",\n                \"Mode\": \"\",\n                \"RW\": true,\n                \"Propagation\": \"rprivate\"\n            },\n            {\n                \"Type\": \"bind\",\n                \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round2-20261129T031437-1dc1/cache\",\n                \"Destination\": \"/cache\",\n                \"Mode\": \"\",\n                \"RW\": true,\n                \"Propagation\": \"rprivate\"\n            }\n        ],\n        \"Config\": {\n            \"Hostname\": \"dde8e2f6d125\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": false,\n            \"AttachStderr\": false,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"MODE=cold\",\n                \"CCACHE_DIR=/cache\",\n                \"CCACHE_BASEDIR=/src\",\n                \"CCACHE_NODIRECT=1\",\n                \"CCACHE_TEMPDIR=/tmp\",\n                \"CCACHE_STATSLOG=/work/ccache-stats.log\",\n                \"PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"RUSTUP_HOME=/usr/local/rustup\",\n                \"CARGO_HOME=/usr/local/cargo\",\n                \"RUST_VERSION=1.88.0\",\n                \"DEBIAN_FRONTEND=noninteractive\"\n            ],\n            \"Cmd\": [\n                \"sh\",\n                \"-ceu\",\n                \"sleep 200\"\n            ],\n            \"Image\": \"sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"/opt\",\n            \"Entrypoint\": null,\n            \"Labels\": {\n                \"org.opencontainers.image.source\": \"https://github.com/rust-lang/docker-rust\"\n            }\n        },\n        \"NetworkSettings\": {\n            \"SandboxID\": \"93527394d6650f1f08cda8c5120fcdd6dd52bb3d2b4db46bf7ce3c3597d3c84a\",\n            \"SandboxKey\": \"/var/run/docker/netns/93527394d665\",\n            \"Ports\": {},\n            \"Networks\": {\n                \"none\": {\n                    \"IPAMConfig\": null,\n                    \"Links\": null,\n                    \"Aliases\": null,\n                    \"DriverOpts\": null,\n                    \"GwPriority\": 0,\n                    \"NetworkID\": \"a1edebe75e28d98462d79822e098684e135846b2749edfd99db5d2adb17256e6\",\n                    \"EndpointID\": \"ca7add93f75ab5bb254d3b9e0587604c9b6bb14de784cc61576f9769d09a199a\",\n                    \"Gateway\": \"\",\n                    \"IPAddress\": \"\",\n                    \"MacAddress\": \"\",\n                    \"IPPrefixLen\": 0,\n                    \"IPv6Gateway\": \"\",\n                    \"GlobalIPv6Address\": \"\",\n                    \"GlobalIPv6PrefixLen\": 0,\n                    \"DNSNames\": null\n                }\n            }\n        },\n        \"ImageManifestDescriptor\": {\n            \"mediaType\": \"application/vnd.oci.image.manifest.v1+json\",\n            \"digest\": \"sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff\",\n            \"size\": 1629,\n            \"platform\": {\n                \"architecture\": \"amd64\",\n                \"os\": \"linux\"\n            }\n        }\n    }\n]\n",
+        "final_cgroup": {
+          "cpu_pressure": {
+            "full": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 74909
+            },
+            "some": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 75643
+            }
+          },
+          "cpu_stat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 794,
+            "nr_throttled": 136,
+            "system_usec": 46697800,
+            "throttled_usec": 65838,
+            "usage_usec": 198759810,
+            "user_usec": 152062010
+          },
+          "io_pressure": {
+            "full": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 3
+            },
+            "some": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 3
+            }
+          },
+          "io_stat": {
+            "259:0": {
+              "dbytes": 0,
+              "dios": 0,
+              "rbytes": 0,
+              "rios": 0,
+              "wbytes": 4009984,
+              "wios": 236
+            }
+          },
+          "memory_current_bytes": 32755712,
+          "memory_events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_max_bytes": 4294967296,
+          "memory_peak_bytes": 1251213312,
+          "memory_pressure": {
+            "full": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 0
+            },
+            "some": {
+              "avg10": 0.0,
+              "avg300": 0.0,
+              "avg60": 0.0,
+              "total": 0
+            }
+          },
+          "memory_stat": {
+            "active_anon": 25309184,
+            "active_file": 0,
+            "anon": 204800,
+            "anon_thp": 0,
+            "file": 28762112,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_thp": 0,
+            "file_writeback": 0,
+            "inactive_anon": 0,
+            "inactive_file": 3657728,
+            "kernel": 2670592,
+            "kernel_stack": 32768,
+            "numa_hint_faults": 0,
+            "numa_pages_migrated": 0,
+            "numa_pte_updates": 0,
+            "pagetables": 98304,
+            "percpu": 6696,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgdemote_direct": 0,
+            "pgdemote_khugepaged": 0,
+            "pgdemote_kswapd": 0,
+            "pgdemote_proactive": 0,
+            "pgfault": 12334866,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgpromote_success": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgscan_direct": 0,
+            "pgscan_khugepaged": 0,
+            "pgscan_kswapd": 0,
+            "pgscan_proactive": 0,
+            "pgsteal": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_khugepaged": 0,
+            "pgsteal_kswapd": 0,
+            "pgsteal_proactive": 0,
+            "pswpin": 0,
+            "pswpout": 0,
+            "sec_pagetables": 0,
+            "shmem": 25104384,
+            "shmem_thp": 0,
+            "slab": 2517176,
+            "slab_reclaimable": 2118440,
+            "slab_unreclaimable": 398736,
+            "sock": 0,
+            "swapcached": 0,
+            "swpin_zero": 0,
+            "swpout_zero": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "thp_swpout": 0,
+            "thp_swpout_fallback": 0,
+            "unevictable": 0,
+            "vmalloc": 12288,
+            "workingset_activate_anon": 0,
+            "workingset_activate_file": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault_anon": 0,
+            "workingset_refault_file": 0,
+            "workingset_restore_anon": 0,
+            "workingset_restore_file": 0,
+            "zswap": 0,
+            "zswapped": 0,
+            "zswpin": 0,
+            "zswpout": 0,
+            "zswpwb": 0
+          },
+          "memory_swap_current_bytes": 0,
+          "memory_swap_max_bytes": 0,
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1.scope",
+          "pids_current": 2,
+          "pids_events": {
+            "max": 0
+          },
+          "pids_max": 512,
+          "timestamp": 1795893359.261203
+        },
+        "finish_unix": 1795893359.2750947,
+        "mode": "cold",
+        "name": "p4impact-priva-2-854c99",
+        "overall_deadline_unix": 1795895117.0134556,
+        "path": "/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round2-20261129T031437-1dc1",
+        "phases": {
+          "build": {
+            "cgroup_after": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 48996
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 49382
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 416,
+                "nr_throttled": 136,
+                "system_usec": 18157389,
+                "throttled_usec": 65838,
+                "usage_usec": 157715497,
+                "user_usec": 139558107
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 1265664,
+                  "wios": 140
+                }
+              },
+              "memory_current_bytes": 32829440,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 1251213312,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 25210880,
+                "active_file": 0,
+                "anon": 204800,
+                "anon_thp": 0,
+                "file": 28712960,
+                "file_dirty": 2744320,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 3657728,
+                "kernel": 2867200,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 503808,
+                "percpu": 6696,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 6406221,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 25055232,
+                "shmem_thp": 0,
+                "slab": 2308936,
+                "slab_reclaimable": 1829664,
+                "slab_unreclaimable": 479272,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893319.666466
+            },
+            "cgroup_before": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 46
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 46
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 1,
+                "nr_throttled": 0,
+                "system_usec": 6545,
+                "throttled_usec": 0,
+                "usage_usec": 18702,
+                "user_usec": 12156
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "io_stat": {},
+              "memory_current_bytes": 1392640,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 5640192,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 110592,
+                "active_file": 0,
+                "anon": 204800,
+                "anon_thp": 0,
+                "file": 0,
+                "file_dirty": 0,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 0,
+                "kernel": 671744,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 262144,
+                "percpu": 6696,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 1333,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 0,
+                "shmem_thp": 0,
+                "slab": 348408,
+                "slab_reclaimable": 91416,
+                "slab_unreclaimable": 256992,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893278.1328454
+            },
+            "cgroup_delta": {
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 415,
+                "nr_throttled": 136,
+                "system_usec": 18150844,
+                "throttled_usec": 65838,
+                "usage_usec": 157696795,
+                "user_usec": 139545951
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 1265664,
+                  "wios": 140
+                }
+              },
+              "memory_current_change_bytes": 31436800,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "pids_events": {
+                "max": 0
+              }
+            },
+            "elapsed_s": 41.53317166498164,
+            "memory_current_sampled_peak_bytes": 1220112384,
+            "memory_peak_kind": "sampled memory.current; not kernel memory.peak",
+            "memory_peak_sample_count": 148,
+            "rc": 0,
+            "start_unix": 1795893278.1331656,
+            "timed_out": false
+          },
+          "test": {
+            "cgroup_after": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 74890
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 75624
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 792,
+                "nr_throttled": 136,
+                "system_usec": 46693574,
+                "throttled_usec": 65838,
+                "usage_usec": 198745855,
+                "user_usec": 152052280
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 3
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 3
+                }
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 4009984,
+                  "wios": 236
+                }
+              },
+              "memory_current_bytes": 34185216,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 1251213312,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 25300992,
+                "active_file": 0,
+                "anon": 204800,
+                "anon_thp": 0,
+                "file": 28762112,
+                "file_dirty": 0,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 3657728,
+                "kernel": 2957312,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 237568,
+                "percpu": 6696,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 12334261,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 25104384,
+                "shmem_thp": 0,
+                "slab": 2657752,
+                "slab_reclaimable": 2071440,
+                "slab_unreclaimable": 586312,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893358.9794436
+            },
+            "cgroup_before": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 48996
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 49382
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 416,
+                "nr_throttled": 136,
+                "system_usec": 18157389,
+                "throttled_usec": 65838,
+                "usage_usec": 157715497,
+                "user_usec": 139558107
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 1265664,
+                  "wios": 140
+                }
+              },
+              "memory_current_bytes": 32829440,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 1251213312,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 25210880,
+                "active_file": 0,
+                "anon": 204800,
+                "anon_thp": 0,
+                "file": 28712960,
+                "file_dirty": 2744320,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 3657728,
+                "kernel": 2867200,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 503808,
+                "percpu": 6696,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 6406221,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 25055232,
+                "shmem_thp": 0,
+                "slab": 2308936,
+                "slab_reclaimable": 1829664,
+                "slab_unreclaimable": 479272,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-dde8e2f6d125db1c19a553e2685360c11e8ce1de4742daa5de6042d1378c87c1.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893319.6833022
+            },
+            "cgroup_delta": {
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 376,
+                "nr_throttled": 0,
+                "system_usec": 28536185,
+                "throttled_usec": 0,
+                "usage_usec": 41030358,
+                "user_usec": 12494173
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 2744320,
+                  "wios": 96
+                }
+              },
+              "memory_current_change_bytes": 1355776,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "pids_events": {
+                "max": 0
+              }
+            },
+            "elapsed_s": 39.29566229705233,
+            "memory_current_sampled_peak_bytes": 63401984,
+            "memory_peak_kind": "sampled memory.current; not kernel memory.peak",
+            "memory_peak_sample_count": 140,
+            "rc": 0,
+            "start_unix": 1795893319.683655,
+            "timed_out": false
+          }
+        },
+        "round": 2,
+        "samples": [],
+        "start_unix": 1795893277.97017,
+        "stats_log_path": "/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round2-20261129T031437-1dc1/work/ccache-stats.log",
+        "stats_summary": {
+          "elapsed_s": 0.2796917340019718,
+          "memory_current_sampled_peak_bytes": 33837056,
+          "memory_peak_kind": "sampled memory.current; not kernel memory.peak",
+          "memory_peak_sample_count": 1,
+          "rc": 0,
+          "start_unix": 1795893358.9813588,
+          "timed_out": false
+        },
+        "timeout_seconds": 180,
+        "wall_seconds": 81.3049247264862
+      },
+      {
+        "cache_prep": {
+          "bytes": 0,
+          "round_start_before_prep_unix": 1795893359.38826,
+          "seconds": 0.0
+        },
+        "container_cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097.scope",
+        "container_limit_verification": {
+          "actual": {
+            "cpu_max": "400000 100000",
+            "memory_max_bytes": 4294967296,
+            "memory_swap_max_bytes": 0,
+            "pids_max": 512
+          },
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097.scope",
+          "expected": {
+            "cpu_max": "400000 100000",
+            "memory_max_bytes": 4294967296,
+            "memory_swap_max_bytes": 0,
+            "pids_max": 512
+          },
+          "verified": true
+        },
+        "docker_inspect_live": "[\n    {\n        \"Id\": \"76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097\",\n        \"Created\": \"2026-11-28T19:15:59.404586069Z\",\n        \"Path\": \"sh\",\n        \"Args\": [\n            \"-ceu\",\n            \"sleep 200\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 3927718,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-11-28T19:15:59.431536689Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097/76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097-json.log\",\n        \"Name\": \"/p4impact-priva-3-e2c1cd\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"docker-default\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {}\n            },\n            \"NetworkMode\": \"none\",\n            \"PortBindings\": {},\n            \"RestartPolicy\": {\n                \"Name\": \"no\",\n                \"MaximumRetryCount\": 0\n            },\n            \"AutoRemove\": false,\n            \"VolumeDriver\": \"\",\n            \"VolumesFrom\": null,\n            \"ConsoleSize\": [\n                0,\n                0\n            ],\n            \"CapAdd\": null,\n            \"CapDrop\": [\n                \"ALL\"\n            ],\n            \"CgroupnsMode\": \"private\",\n            \"Dns\": null,\n            \"DnsOptions\": [],\n            \"DnsSearch\": [],\n            \"ExtraHosts\": null,\n            \"GroupAdd\": null,\n            \"IpcMode\": \"private\",\n            \"Cgroup\": \"\",\n            \"Links\": null,\n            \"OomScoreAdj\": 0,\n            \"PidMode\": \"\",\n            \"Privileged\": false,\n            \"PublishAllPorts\": false,\n            \"ReadonlyRootfs\": true,\n            \"SecurityOpt\": [\n                \"no-new-privileges\"\n            ],\n            \"Tmpfs\": {\n                \"/tmp\": \"rw,exec,nosuid,nodev,size=3g,mode=1777\"\n            },\n            \"UTSMode\": \"\",\n            \"UsernsMode\": \"\",\n            \"ShmSize\": 67108864,\n            \"Runtime\": \"runc\",\n            \"Isolation\": \"\",\n            \"CpuShares\": 0,\n            \"Memory\": 4294967296,\n            \"NanoCpus\": 4000000000,\n            \"CgroupParent\": \"arsb-p4impact-41ad0bfd.slice\",\n            \"BlkioWeight\": 0,\n            \"BlkioWeightDevice\": [],\n            \"BlkioDeviceReadBps\": [],\n            \"BlkioDeviceWriteBps\": [],\n            \"BlkioDeviceReadIOps\": [],\n            \"BlkioDeviceWriteIOps\": [],\n            \"CpuPeriod\": 0,\n            \"CpuQuota\": 0,\n            \"CpuRealtimePeriod\": 0,\n            \"CpuRealtimeRuntime\": 0,\n            \"CpusetCpus\": \"\",\n            \"CpusetMems\": \"\",\n            \"Devices\": [],\n            \"DeviceCgroupRules\": null,\n            \"DeviceRequests\": null,\n            \"MemoryReservation\": 0,\n            \"MemorySwap\": 4294967296,\n            \"MemorySwappiness\": null,\n            \"OomKillDisable\": null,\n            \"PidsLimit\": 512,\n            \"Ulimits\": [],\n            \"CpuCount\": 0,\n            \"CpuPercent\": 0,\n            \"IOMaximumIOps\": 0,\n            \"IOMaximumBandwidth\": 0,\n            \"Mounts\": [\n                {\n                    \"Type\": \"bind\",\n                    \"Source\": \"/workspace/projects/agent-resource-sandbox/tools/third_party/ccache\",\n                    \"Target\": \"/src\",\n                    \"ReadOnly\": true\n                },\n                {\n                    \"Type\": \"bind\",\n                    \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round3-20261129T031559-53a3/work\",\n                    \"Target\": \"/work\"\n                },\n                {\n                    \"Type\": \"bind\",\n                    \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round3-20261129T031559-53a3/cache\",\n                    \"Target\": \"/cache\"\n                }\n            ],\n            \"MaskedPaths\": [\n                \"/proc/acpi\",\n                \"/proc/asound\",\n                \"/proc/interrupts\",\n                \"/proc/kcore\",\n                \"/proc/keys\",\n                \"/proc/latency_stats\",\n                \"/proc/sched_debug\",\n                \"/proc/scsi\",\n                \"/proc/timer_list\",\n                \"/proc/timer_stats\",\n                \"/sys/devices/virtual/powercap\",\n                \"/sys/firmware\"\n            ],\n            \"ReadonlyPaths\": [\n                \"/proc/bus\",\n                \"/proc/fs\",\n                \"/proc/irq\",\n                \"/proc/sys\",\n                \"/proc/sysrq-trigger\"\n            ]\n        },\n        \"Storage\": {\n            \"RootFS\": {\n                \"Snapshot\": {\n                    \"Name\": \"overlayfs\"\n                }\n            }\n        },\n        \"Mounts\": [\n            {\n                \"Type\": \"bind\",\n                \"Source\": \"/workspace/projects/agent-resource-sandbox/tools/third_party/ccache\",\n                \"Destination\": \"/src\",\n                \"Mode\": \"\",\n                \"RW\": false,\n                \"Propagation\": \"rprivate\"\n            },\n            {\n                \"Type\": \"bind\",\n                \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round3-20261129T031559-53a3/work\",\n                \"Destination\": \"/work\",\n                \"Mode\": \"\",\n                \"RW\": true,\n                \"Propagation\": \"rprivate\"\n            },\n            {\n                \"Type\": \"bind\",\n                \"Source\": \"/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round3-20261129T031559-53a3/cache\",\n                \"Destination\": \"/cache\",\n                \"Mode\": \"\",\n                \"RW\": true,\n                \"Propagation\": \"rprivate\"\n            }\n        ],\n        \"Config\": {\n            \"Hostname\": \"76852209e8b6\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": false,\n            \"AttachStderr\": false,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"CCACHE_DIR=/cache\",\n                \"CCACHE_BASEDIR=/src\",\n                \"CCACHE_NODIRECT=1\",\n                \"CCACHE_TEMPDIR=/tmp\",\n                \"CCACHE_STATSLOG=/work/ccache-stats.log\",\n                \"MODE=cold\",\n                \"PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"RUSTUP_HOME=/usr/local/rustup\",\n                \"CARGO_HOME=/usr/local/cargo\",\n                \"RUST_VERSION=1.88.0\",\n                \"DEBIAN_FRONTEND=noninteractive\"\n            ],\n            \"Cmd\": [\n                \"sh\",\n                \"-ceu\",\n                \"sleep 200\"\n            ],\n            \"Image\": \"sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"/opt\",\n            \"Entrypoint\": null,\n            \"Labels\": {\n                \"org.opencontainers.image.source\": \"https://github.com/rust-lang/docker-rust\"\n            }\n        },\n        \"NetworkSettings\": {\n            \"SandboxID\": \"ab8b1fa3c86120772e3df5f60c2aa958e58aac2d05af15653c2b2e73e6c8463d\",\n            \"SandboxKey\": \"/var/run/docker/netns/ab8b1fa3c861\",\n            \"Ports\": {},\n            \"Networks\": {\n                \"none\": {\n                    \"IPAMConfig\": null,\n                    \"Links\": null,\n                    \"Aliases\": null,\n                    \"DriverOpts\": null,\n                    \"GwPriority\": 0,\n                    \"NetworkID\": \"a1edebe75e28d98462d79822e098684e135846b2749edfd99db5d2adb17256e6\",\n                    \"EndpointID\": \"418e369350b25ed36e1b354480cc927d159d5102aaee4d3e9c7a52075d97eac4\",\n                    \"Gateway\": \"\",\n                    \"IPAddress\": \"\",\n                    \"MacAddress\": \"\",\n                    \"IPPrefixLen\": 0,\n                    \"IPv6Gateway\": \"\",\n                    \"GlobalIPv6Address\": \"\",\n                    \"GlobalIPv6PrefixLen\": 0,\n                    \"DNSNames\": null\n                }\n            }\n        },\n        \"ImageManifestDescriptor\": {\n            \"mediaType\": \"application/vnd.oci.image.manifest.v1+json\",\n            \"digest\": \"sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff\",\n            \"size\": 1629,\n            \"platform\": {\n                \"architecture\": \"amd64\",\n                \"os\": \"linux\"\n            }\n        }\n    }\n]\n",
+        "mode": "cold",
+        "name": "p4impact-priva-3-e2c1cd",
+        "overall_deadline_unix": 1795895117.0134559,
+        "path": "/workspace/projects/agent-resource-sandbox/experiments/p4-cache-resource-impact-r2-20261129/private-cold-round3-20261129T031559-53a3",
+        "phases": {
+          "build": {
+            "cgroup_after": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 42168
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 42168
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 413,
+                "nr_throttled": 105,
+                "system_usec": 17171676,
+                "throttled_usec": 33154,
+                "usage_usec": 156314820,
+                "user_usec": 139143144
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 95
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 95
+                }
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 618496,
+                  "wios": 114
+                }
+              },
+              "memory_current_bytes": 33488896,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 1251090432,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 25247744,
+                "active_file": 0,
+                "anon": 208896,
+                "anon_thp": 0,
+                "file": 28717056,
+                "file_dirty": 3391488,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 3661824,
+                "kernel": 2383872,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 110592,
+                "percpu": 6984,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 6404402,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 25055232,
+                "shmem_thp": 0,
+                "slab": 2221848,
+                "slab_reclaimable": 1828824,
+                "slab_unreclaimable": 393024,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893400.7941139
+            },
+            "cgroup_before": {
+              "cpu_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 34
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 34
+                }
+              },
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 1,
+                "nr_throttled": 0,
+                "system_usec": 7929,
+                "throttled_usec": 0,
+                "usage_usec": 19824,
+                "user_usec": 11894
+              },
+              "io_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "io_stat": {},
+              "memory_current_bytes": 1806336,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "memory_max_bytes": 4294967296,
+              "memory_peak_bytes": 5140480,
+              "memory_pressure": {
+                "full": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                },
+                "some": {
+                  "avg10": 0.0,
+                  "avg300": 0.0,
+                  "avg60": 0.0,
+                  "total": 0
+                }
+              },
+              "memory_stat": {
+                "active_anon": 45056,
+                "active_file": 0,
+                "anon": 208896,
+                "anon_thp": 0,
+                "file": 0,
+                "file_dirty": 0,
+                "file_mapped": 0,
+                "file_thp": 0,
+                "file_writeback": 0,
+                "inactive_anon": 0,
+                "inactive_file": 0,
+                "kernel": 688128,
+                "kernel_stack": 32768,
+                "numa_hint_faults": 0,
+                "numa_pages_migrated": 0,
+                "numa_pte_updates": 0,
+                "pagetables": 282624,
+                "percpu": 6696,
+                "pgactivate": 0,
+                "pgdeactivate": 0,
+                "pgdemote_direct": 0,
+                "pgdemote_khugepaged": 0,
+                "pgdemote_kswapd": 0,
+                "pgdemote_proactive": 0,
+                "pgfault": 1335,
+                "pglazyfree": 0,
+                "pglazyfreed": 0,
+                "pgmajfault": 0,
+                "pgpromote_success": 0,
+                "pgrefill": 0,
+                "pgscan": 0,
+                "pgscan_direct": 0,
+                "pgscan_khugepaged": 0,
+                "pgscan_kswapd": 0,
+                "pgscan_proactive": 0,
+                "pgsteal": 0,
+                "pgsteal_direct": 0,
+                "pgsteal_khugepaged": 0,
+                "pgsteal_kswapd": 0,
+                "pgsteal_proactive": 0,
+                "pswpin": 0,
+                "pswpout": 0,
+                "sec_pagetables": 0,
+                "shmem": 0,
+                "shmem_thp": 0,
+                "slab": 349248,
+                "slab_reclaimable": 91416,
+                "slab_unreclaimable": 257832,
+                "sock": 0,
+                "swapcached": 0,
+                "swpin_zero": 0,
+                "swpout_zero": 0,
+                "thp_collapse_alloc": 0,
+                "thp_fault_alloc": 0,
+                "thp_swpout": 0,
+                "thp_swpout_fallback": 0,
+                "unevictable": 0,
+                "vmalloc": 12288,
+                "workingset_activate_anon": 0,
+                "workingset_activate_file": 0,
+                "workingset_nodereclaim": 0,
+                "workingset_refault_anon": 0,
+                "workingset_refault_file": 0,
+                "workingset_restore_anon": 0,
+                "workingset_restore_file": 0,
+                "zswap": 0,
+                "zswapped": 0,
+                "zswpin": 0,
+                "zswpout": 0,
+                "zswpwb": 0
+              },
+              "memory_swap_current_bytes": 0,
+              "memory_swap_max_bytes": 0,
+              "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice/docker-76852209e8b6c3980c0421f61e3b04bd7b08bfaa30d128577f505f31a9127097.scope",
+              "pids_current": 2,
+              "pids_events": {
+                "max": 0
+              },
+              "pids_max": 512,
+              "timestamp": 1795893359.5516984
+            },
+            "cgroup_delta": {
+              "cpu_stat": {
+                "burst_usec": 0,
+                "core_sched.force_idle_usec": 0,
+                "nice_usec": 0,
+                "nr_bursts": 0,
+                "nr_periods": 412,
+                "nr_throttled": 105,
+                "system_usec": 17163747,
+                "throttled_usec": 33154,
+                "usage_usec": 156294996,
+                "user_usec": 139131250
+              },
+              "io_stat": {
+                "259:0": {
+                  "dbytes": 0,
+                  "dios": 0,
+                  "rbytes": 0,
+                  "rios": 0,
+                  "wbytes": 618496,
+                  "wios": 114
+                }
+              },
+              "memory_current_change_bytes": 31682560,
+              "memory_events": {
+                "high": 0,
+                "low": 0,
+                "max": 0,
+                "oom": 0,
+                "oom_group_kill": 0,
+                "oom_kill": 0,
+                "sock_throttled": 0
+              },
+              "pids_events": {
+                "max": 0
+              }
+            },
+            "elapsed_s": 41.2418807639624,
+            "memory_current_sampled_peak_bytes": 1249779712,
+            "memory_peak_kind": "sampled memory.current; not kernel memory.peak",
+            "memory_peak_sample_count": 147,
+            "rc": 0,
+            "start_unix": 1795893359.552072,
+            "timed_out": false
+          }
+        },
+        "round": 3,
+        "samples": [],
+        "start_unix": 1795893359.38826,
+        "timeout_seconds": 180
+      }
+    ]
+  },
+  "image_id": "sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff",
+  "parent_cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice",
+  "parent_limits": {
+    "cpu_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nice_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "system_usec": 0,
+      "throttled_usec": 0,
+      "usage_usec": 0,
+      "user_usec": 0
+    },
+    "io_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "io_stat": {},
+    "memory_current_bytes": 0,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory_max_bytes": 4294967296,
+    "memory_peak_bytes": 0,
+    "memory_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "memory_stat": {
+      "active_anon": 0,
+      "active_file": 0,
+      "anon": 0,
+      "anon_thp": 0,
+      "file": 0,
+      "file_dirty": 0,
+      "file_mapped": 0,
+      "file_thp": 0,
+      "file_writeback": 0,
+      "inactive_anon": 0,
+      "inactive_file": 0,
+      "kernel": 0,
+      "kernel_stack": 0,
+      "numa_hint_faults": 0,
+      "numa_pages_migrated": 0,
+      "numa_pte_updates": 0,
+      "pagetables": 0,
+      "percpu": 0,
+      "pgactivate": 0,
+      "pgdeactivate": 0,
+      "pgdemote_direct": 0,
+      "pgdemote_khugepaged": 0,
+      "pgdemote_kswapd": 0,
+      "pgdemote_proactive": 0,
+      "pgfault": 0,
+      "pglazyfree": 0,
+      "pglazyfreed": 0,
+      "pgmajfault": 0,
+      "pgpromote_success": 0,
+      "pgrefill": 0,
+      "pgscan": 0,
+      "pgscan_direct": 0,
+      "pgscan_khugepaged": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_proactive": 0,
+      "pgsteal": 0,
+      "pgsteal_direct": 0,
+      "pgsteal_khugepaged": 0,
+      "pgsteal_kswapd": 0,
+      "pgsteal_proactive": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "sec_pagetables": 0,
+      "shmem": 0,
+      "shmem_thp": 0,
+      "slab": 0,
+      "slab_reclaimable": 0,
+      "slab_unreclaimable": 0,
+      "sock": 0,
+      "swapcached": 0,
+      "swpin_zero": 0,
+      "swpout_zero": 0,
+      "thp_collapse_alloc": 0,
+      "thp_fault_alloc": 0,
+      "thp_swpout": 0,
+      "thp_swpout_fallback": 0,
+      "unevictable": 0,
+      "vmalloc": 0,
+      "workingset_activate_anon": 0,
+      "workingset_activate_file": 0,
+      "workingset_nodereclaim": 0,
+      "workingset_refault_anon": 0,
+      "workingset_refault_file": 0,
+      "workingset_restore_anon": 0,
+      "workingset_restore_file": 0,
+      "zswap": 0,
+      "zswapped": 0,
+      "zswpin": 0,
+      "zswpout": 0,
+      "zswpwb": 0
+    },
+    "memory_swap_current_bytes": 0,
+    "memory_swap_max_bytes": 0,
+    "path": "/sys/fs/cgroup/arsb.slice/arsb-p4impact.slice/arsb-p4impact-41ad0bfd.slice",
+    "pids_current": 0,
+    "pids_events": {
+      "max": 0
+    },
+    "pids_max": 528,
+    "timestamp": 1795893197.3130522
+  },
+  "seed_cache_path": "/workspace/projects/agent-resource-sandbox/experiments/p4-shared-cache-minimal-20261129/attempt-20261129T022202/seed-cache",
+  "seed_cache_sha256": "b2f3d5a4ff68f1ee591a9ce2f88a617d4076729c0d2e5056c36f13c167f6846a",
+  "source_revision": "14cda36b68ca5df18f78837e2f0a771009bdbb53",
+  "source_tree_sha256": "8482b04c3070a68bf3d44f8411fa2d30e7b745c984701c1d7ac92979838b599b",
+  "started_at": "2026-11-29T03:13:17+0800"
+}
