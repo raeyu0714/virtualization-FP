@@ -1,0 +1,14 @@
+{
+  "alignment_csv_sha256": "5afa68180373b79d96f95908ee78edf7271c584e50d03e79b86bb753d68ab3cb",
+  "base_memory_mb": 100.0,
+  "captured_cgroup_sample_count": 37,
+  "r2_results_sha256": "b60963ab7909fb127fa61d1a662ff52e49443faab819bdbd093ed56f3febfd41",
+  "raw_trace_sample_count": 95,
+  "replay": "tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+  "replay_sha256": "b91aced47f336b219710f1c35264cfe5898c39075c9353cc6620d5aef4ec8fae",
+  "sample_interval_observed_s": "~0.28 (runner intended 0.05; Docker inspect polling dominates)",
+  "source": "tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1/resources.json",
+  "source_sha256": "84f7c4f16f1aebe8841b41f721c71b0c045a700c86c02988e5cea5e3b7965757",
+  "speed_factor": 10.0,
+  "valid_cgroup_sample_count": 36
+}

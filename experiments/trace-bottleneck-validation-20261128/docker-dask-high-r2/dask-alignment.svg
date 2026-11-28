@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+<title id="title">Dask trace and replay cgroup memory</title><desc id="desc">Measured cgroup memory current and nearest-time source memory plus 100 MiB replay baseline. This is an approximate alignment.</desc>
+<rect width="1100" height="640" fill="#fcfcfb"/>
+<style>text{font-family:system-ui,sans-serif;fill:#0b0b0b}.muted{fill:#52514e}.axis{stroke:#85847f;stroke-width:1}.grid{stroke:#ddd;stroke-width:1}.measured{fill:none;stroke:#2a78d6;stroke-width:2.5}.expected{fill:none;stroke:#eb6834;stroke-width:2;stroke-dasharray:7 5}</style>
+<text x="90" y="32" font-size="21" font-weight="650">Dask trace replay: sampled cgroup memory</text>
+<text x="90" y="53" class="muted" font-size="12">10× trace-time mapping; 100 MiB base; sampled memory_current. End-to-end fidelity remains approximate.</text>
+<line x1="90" x2="1065" y1="550.0" y2="550.0" class="grid"/>
+<text x="78" y="554.0" text-anchor="end" font-size="12">0 MiB</text>
+<line x1="90" x2="1065" y1="454.0" y2="454.0" class="grid"/>
+<text x="78" y="458.0" text-anchor="end" font-size="12">95 MiB</text>
+<line x1="90" x2="1065" y1="358.0" y2="358.0" class="grid"/>
+<text x="78" y="362.0" text-anchor="end" font-size="12">190 MiB</text>
+<line x1="90" x2="1065" y1="262.0" y2="262.0" class="grid"/>
+<text x="78" y="266.0" text-anchor="end" font-size="12">285 MiB</text>
+<line x1="90" x2="1065" y1="166.0" y2="166.0" class="grid"/>
+<text x="78" y="170.0" text-anchor="end" font-size="12">380 MiB</text>
+<line x1="90" x2="1065" y1="70.0" y2="70.0" class="grid"/>
+<text x="78" y="74.0" text-anchor="end" font-size="12">475 MiB</text>
+<line x1="90.0" x2="90.0" y1="70" y2="550" class="grid"/>
+<text x="90.0" y="574" text-anchor="middle" font-size="12">0.0</text>
+<line x1="285.0" x2="285.0" y1="70" y2="550" class="grid"/>
+<text x="285.0" y="574" text-anchor="middle" font-size="12">2.0</text>
+<line x1="480.0" x2="480.0" y1="70" y2="550" class="grid"/>
+<text x="480.0" y="574" text-anchor="middle" font-size="12">3.9</text>
+<line x1="675.0" x2="675.0" y1="70" y2="550" class="grid"/>
+<text x="675.0" y="574" text-anchor="middle" font-size="12">5.9</text>
+<line x1="870.0" x2="870.0" y1="70" y2="550" class="grid"/>
+<text x="870.0" y="574" text-anchor="middle" font-size="12">7.8</text>
+<line x1="1065.0" x2="1065.0" y1="70" y2="550" class="grid"/>
+<text x="1065.0" y="574" text-anchor="middle" font-size="12">9.8</text>
+<line x1="90" x2="1065" y1="550" y2="550" class="axis"/>
+<line x1="90" x2="90" y1="70" y2="550" class="axis"/>
+<polyline points="90.0,436.8 118.0,265.8 145.8,264.3 173.6,259.1 201.5,285.4 229.3,285.3 257.1,279.3 285.0,281.6 312.8,279.8 340.6,275.8 368.5,248.5 396.3,269.4 424.2,259.2 452.0,248.2 479.9,248.9 507.7,203.1 535.6,131.0 563.5,191.8 591.3,255.2 619.2,252.8 647.0,251.1 674.9,250.7 702.7,249.8 730.6,246.1 758.4,247.8 786.3,247.4 814.1,244.4 842.1,244.4 870.0,244.3 897.8,241.2 925.6,237.7 953.5,238.0 981.4,237.0 1009.3,239.0 1037.1,237.5 1065.0,229.8" class="expected"/>
+<polyline points="90.0,536.0 118.0,252.9 145.8,256.2 173.6,251.2 201.5,278.5 229.3,277.0 257.1,275.7 285.0,270.9 312.8,272.4 340.6,267.6 368.5,259.0 396.3,259.0 424.2,249.7 452.0,246.1 479.9,230.2 507.7,142.5 535.6,105.6 563.5,143.8 591.3,208.8 619.2,208.8 647.0,209.0 674.9,209.0 702.7,209.0 730.6,209.0 758.4,209.0 786.3,209.1 814.1,209.1 842.1,209.1 870.0,209.1 897.8,209.1 925.6,209.1 953.5,209.3 981.4,209.3 1009.3,209.3 1037.1,209.3 1065.0,209.3" class="measured"/>
+<text x="577.5" y="616" text-anchor="middle" font-size="13">Replay elapsed time (s), mapped to source time at ×10</text>
+<line x1="755" y1="78" x2="795" y2="78" class="measured"/><text x="803" y="82" font-size="12">Measured cgroup memory_current</text>
+<line x1="755" y1="99" x2="795" y2="99" class="expected"/><text x="803" y="103" font-size="12">Source used + 100 MiB (approx.)</text>
+<text x="90" y="635" class="muted" font-size="11">Dots are omitted; source mapping uses nearest sample and start-alignment. Container/runtime overhead, first-sample delay and allocation lag are not corrected.</text>
+</svg>
