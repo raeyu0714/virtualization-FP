@@ -1,0 +1,20 @@
+{
+  "base_image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+  "built_image_tag": "agent-resource-sandbox/p4-build-env:20261129",
+  "built_image_inspect": "sha256:70b433f7603daf6bbb2ff899a6af339ef6e8592398fb6f7299c73bddcf017476 [\"agent-resource-sandbox/p4-build-env@sha256:70b433f7603daf6bbb2ff899a6af339ef6e8592398fb6f7299c73bddcf017476\"]",
+  "image_id": "sha256:70b433f7603daf6bbb2ff899a6af339ef6e8592398fb6f7299c73bddcf017476",
+  "source_revision": "14cda36b68ca5df18f78837e2f0a771009bdbb53",
+  "source_clean": true,
+  "source_sha256": null,
+  "host_memavailable_bytes": 25183145984,
+  "limits": {
+    "parent_memory_mb": 1024,
+    "parent_swap_mb": 0,
+    "parent_cpu_percent": 200,
+    "parent_pids": 80,
+    "child_memory_mb": 768,
+    "child_swap_mb": 0,
+    "child_cpus": "1.5",
+    "child_pids": 64
+  }
+}

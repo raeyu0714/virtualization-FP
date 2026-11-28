@@ -1,0 +1,9 @@
+# Independent evidence review
+
+Status: incomplete. No worker full build/test, shared read-only cache demonstration, or verified hit rate has been captured. This snapshot preserves the final available logs and the unvalidated adapter draft; it is not a successful build-environment acceptance.
+
+The latest `seed.log` shows the `maybe-uninitialized` diagnostic as a **warning**, not an error, and progresses to step 27/129. Thus the claim in `REPORT.md` and `STATUS.json` that the latest seed failed at step 14 because this diagnostic remained an error is contradicted by the saved log. `failure.txt` says only `seed phase failed or lacked live isolation verification`; the exact reason for that latest failure, including whether it was a timeout or missing isolation evidence, is not resolved in the retained artifacts. Earlier logs were overwritten by the runner and are not independently recoverable here. Do not infer a successful seed or a particular failure cause from the partial log.
+
+The report's CPU quota and successful live limit assertions are session-reported; manifest lacks saved timestamped live samples and therefore these assertions are not independently verified. The manifest's `built_image_inspect` representation must not be interpreted as a registry RepoDigest without independent Docker evidence. Image ID is a local content-addressed image ID, not proof of a pushed registry digest. The existing P2 isolation helper is used by the draft, but end-to-end reuse has not been validated.
+
+The dedicated Dockerfile and draft adapter are supplied; the latter may contain unvalidated cleanup and monitoring logic and must not be used as a production runner. `seed-cache/` is a partial build cache and was not published. Failures and the latest partial raw log are retained. No formal multi-agent experiment or P0–P3 rerun is claimed.

@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "scope": "dedicated build environment, single real-project build/test validation; no formal concurrency experiment",
+  "image_tag": "agent-resource-sandbox/p4-build-env:20261129",
+  "image_id": "sha256:70b433f7603daf6bbb2ff899a6af339ef6e8592398fb6f7299c73bddcf017476",
+  "base_image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+  "source_revision": "14cda36b68ca5df18f78837e2f0a771009bdbb53",
+  "image_tools_verified": ["gcc 12.2", "g++ 12.2", "cmake 3.25.1", "ninja 1.11.1", "ctest 3.25.1", "ccache 4.7.5", "doctest 2.4.9", "libxxhash-dev", "libzstd-dev"],
+  "seed_image_id": "sha256:70b433f7603daf6bbb2ff899a6af339ef6e8592398fb6f7299c73bddcf017476",
+  "seed_configure_exit": 0,
+  "seed_build_exit": 1,
+  "failure": "GCC 12 -Werror=maybe-uninitialized in bundled tl::expected at argprocessing.cpp, build step 14/129",
+  "worker_runs": 0,
+  "test_runs": 0,
+  "host_memavailable_above_8gib": true,
+  "experiment_parent_slice_removed": true,
+  "image_retained": true,
+  "pushed": false
+}

@@ -1,0 +1,21 @@
+Sending build context to Docker daemon   3.22GB
+
+Step 1/4 : FROM rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0
+ ---> af306cfa71d9
+Step 2/4 : ENV DEBIAN_FRONTEND=noninteractive
+ ---> Using cache
+ ---> 0c8cb4d84f5b
+Step 3/4 : RUN apt-get update && apt-get install -y --no-install-recommends     build-essential gcc g++ cmake ninja-build ccache git python3 ca-certificates     libxxhash-dev libzstd-dev && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> c8b19dcd9735
+Step 4/4 : WORKDIR /opt
+ ---> Using cache
+ ---> d367b3dbddb9
+Successfully built d367b3dbddb9
+Successfully tagged agent-resource-sandbox/p4-build-env:20261129
+
+Running as unit: p4img-93f064161d.scope; invocation ID: 5c3bb9c6b16240d8b672f3258e06e9c8
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
