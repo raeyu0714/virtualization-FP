@@ -14,7 +14,7 @@
 
 </div>
 
-> **目前狀態（2026-11-28）**：Sandbox 核心、共同資源限制、資源監控、多種准入策略、唯讀依賴及真實 Agent 協作已有實作或實測證據。P1 Baseline 已以描述性 microbenchmark 結案（非完整公平比較驗收）；P3 已完成跨 UID / workspace 的共享快取命中與小型 C 程式的冷／熱對照，按有限範圍結案（共享 CPU 與準備成本缺失）。P2 已完成既有 19 組／270 筆任務的資源管理分析，按有限範圍結案（完整匹配 R0–R4、batch 指標及 live feedback 尚未驗證）。下一階段為 P4 Integrated Evaluation；完整融合效益及最終驗收仍待完成。本文件包含研究規格與既有成果，不代表所有目標均已驗收。
+> **目前狀態（2026-11-29）**：P0 資源分析、P1 描述性基準、P2 高壓准入及 P3 跨 Sandbox 共享快取已取得有限範圍成果。P4.1 大型 C++ 建置及 P4.2 三組匹配比較已完成可行性驗證（各一輪）；剩餘 P4.3 四組融合與 P5 最終安全/相容性驗收。以 [最新實驗索引](experiments/README.md) 與 [P4.3 最終規格](docs/P4_FINAL_PROTOCOL.md) 為準，不將單輪結果視為統計顯著性。
 
 ## 1. 研究背景與目標
 
@@ -50,15 +50,15 @@ AI Coding Agent 不只呼叫語言模型，也需要在作業系統中執行 Git
 
 ![02 / System architecture](docs/figures/02-system-architecture.svg)
 
-**圖例：** 藍色是管理機制；青綠色是受控共享與服務；白／灰色是執行隔離層；黃色虛線是受信任發布的共享編譯快取，其小型 C 工作負載命中已驗證，較大工作負載與完整成本仍待評估。Feedback 已有實作，但其控制效益仍需驗證。圖示為目標架構而非全部功能已完成的證明。
+**圖例：** 藍色是管理機制；青綠色是受控共享與服務；白／灰色是執行隔離層；黃色虛線是受信任發布的共享編譯快取，其小型 C 與大型 C++ 工作負載命中已驗證，並行融合與完整成本仍待評估。Feedback 已有實作，但其控制效益仍需驗證。圖示為目標架構而非全部功能已完成的證明。
 
 | 元件 | 職責 | 現有狀態 |
 | --- | --- | --- |
 | Sandbox Runtime | 啟動、執行、終止、清理容器及設定隔離政策 | 已有實作及成功案例 |
 | Isolation Policy | UID、workspace、namespace、唯讀 root、capability、網路限制 | 基礎機制已有，最終安全驗收待完成 |
 | Resource Monitor | 父層和子層 cgroup 採樣及事件紀錄 | 已有實作 |
-| Scheduler | 固定配額、固定並行、Memory Admission、Feedback | 已有策略，效益待驗證 |
-| Sharing Manager | 唯讀依賴、可信快取及權限 | wheelhouse 已有；共享 ccache 已驗證小型 C 命中 |
+| Scheduler | 固定配額、固定並行、Memory Admission、Feedback | 已有策略；高壓准入可靠性已驗證，Feedback 效益未證明 |
+| Sharing Manager | 唯讀依賴、可信快取及權限 | wheelhouse 已有；共享 ccache 已驗證小型 C 與大型 C++ 命中 |
 | Artifact Broker | 經授權的成果發布、驗證與匯入 | 成功案例已有；競態等邊界待測 |
 | Model Broker | 受限模型請求，不向容器交付主機憑證 | 已有真實模型案例 |
 | Experiment Runner | 固定 workload、重複量測、原始紀錄與比較 | 已累積大量實驗 |
@@ -135,11 +135,11 @@ P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄
 
 | 階段 | 已有證據 | 最小必要補充 | 預期／待驗證結論 |
 | --- | --- | --- | --- |
-| **P0** 工作負載特性 | 兩套公開資料分析；TraceLab 四操作五輪 | 整理分布與資源指標，重用現有 profile | 操作需求存在差異；不能只靠事件時間推論 CPU 或跨 Agent 競爭 |
+| **P0** 工作負載特性 | 227 份 AgentCgroup 資源 Trace、TraceLab 工具呼叫；真實 Trace replay 壓力觀察 | 分析結案 | 資源需求不均與突發；未提供編譯快取命中率 |
 | **P1** Sandbox Baseline | v11 三環境各 35 筆 exit 0；v12 Git Search/Add 各 15 筆通過 runner 檢查 | 已結案（有限範圍）；pytest、工具鏈及 I/O 限制保留，不再補測 | 描述 launcher 與短指令成本，非純隔離因果比較 |
-| **P2** 資源管理 | 19 組／270 筆任務；六組匹配父層設定；61 個唯一決策 | 既有分析結案；P4 核對完整公平條件、batch/slowdown；R4 不選為融合主策略 | R3 接近 R2，R4 未觀察到延遲收益；未證明 OOM 改善 |
-| **P3** 資源共享 | Private Cold/Warm 各 5/5；Shared Hit 5/5；跨 UID、完整 compile/link/run | 有限範圍結案；共享 CPU、準備成本 N/A | 小型 C 可重用；大規模及完整成本效益未證明 |
-| **P4** 融合 | 已有候選個別組別及部分 ablation | 同條件完整四組；優先重用有效既有組別 | 評估兩種方法的主效應、交互作用及完整系統收益 |
+| **P2** 資源管理 | 19 組歷史分析；600 MiB matched replay 三輪/組 Fixed 0/6、Admission 6/6 | 有限範圍結案 | 高壓可靠性改善、低壓可能降低並行效率；R4 不納入核心融合 |
+| **P3** 資源共享 | 小型 C 跨 UID/workspace 命中與私有冷／熱五輪 | 有限範圍結案 | 可信唯讀共享可行 |
+| **P4** 融合 | P4.1 大型 C++ 116/116 命中；P4.2 三組匹配資源比較各一輪 | P4.3 四組共同預算 Pilot → 正式比較 | 端到端效益及交互作用仍待驗證 |
 | **P5** 最終驗收 | 真實四角色、10 passed、8 hash 一致 | 最終版本變動及新信任邊界的回歸驗收 | 維持隔離及開發相容性，無重大回歸 |
 
 ### 5.3 P1：底層虛擬化 Baseline
@@ -195,7 +195,7 @@ P 編號是最新研究流程，保留本機歷史 E1–E6 及其他實驗目錄
 
 G1 vs G0：管理效益；G2 vs G0：共享效益；G3 vs G1 / G2：各方法的額外效益；**G3 vs G0：完整系統相較原始 Docker 的結果**。
 
-工作負載優先重用現有 memory-intensive mixed、repeated C/C++ build 與包含 build/test/search 的 mixed development pipeline。相同工作分派與到達順序；先採四 worker、至少五輪獨立重複，八 worker 視研究缺口補充。可完全匹配的 P2/P3 組別直接納入。
+P4.3 沿用現有 C++ 專案與四獨立 workspace 的固定 patch/操作序列，先各一輪 Pilot，再每組累計五輪匹配正式實驗。部分命中約 50% 僅作敏感度參考，不預設命中率；AgentCgroup 沒有 compiler-cache hit rate。共同預算依隔離 workload profile 校準，不必填滿 Host。保留合理私有快取歷史與原生 image sharing。詳見 [P4.3 最終規格](docs/P4_FINAL_PROTOCOL.md)。
 
 對於每個「越低越好」指標 Y，可用差中差描述交互作用：**(Y11 − Y10) − (Y01 − Y00)**。同時報告絕對值、相對改善、各輪分布與不確定性，不預設融合必然勝出。
 
@@ -216,6 +216,8 @@ G1 vs G0：管理效益；G2 vs G0：共享效益；G3 vs G1 / G2：各方法的
 標準化資料來自 35 個實驗來源；JSONL 行可能包含排程事件等，並不等於獨立試驗次數。
 
 ### 6.1 公開資料與單 Agent Profile（P0）
+
+[AgentCgroup 227 份修正分析](experiments/agentcgroup-local-analysis-corrected-r1-20261128/REPORT.md) 已同步。論文與代表性公開 resources.json 無可用的 ccache 命中率；官方 replay 重播 memory 而非真實 CPU 編譯工作。
 
 TraceLab：743,819 個工具呼叫；741,773 個有效事件間隔。AgentCgroup：227 份資源紀錄，峰值／取樣平均比的中位數約 1.375。這些是特定資料集的觀察，事件間隔不是 CPU 時間，也不能直接推論真實跨 Agent 資源競爭。
 
@@ -301,6 +303,15 @@ Feedback 選定紀錄共有 61 個唯一決策，19 次因 metrics unavailable �
 
 [P2 結案](docs/P2_CLOSEOUT.md) · [分析報告](experiments/p2-existing-analysis-20261127/REPORT.md) · [270 筆任務](experiments/p2-existing-analysis-20261127/policy_tasks.csv) · [19 組統計](experiments/p2-existing-analysis-20261127/policy_summary.csv) · [Feedback 決策](experiments/p2-existing-analysis-20261127/feedback_decisions.csv)
 
+### 6.3.1 最新 P2 高壓補充（2026-11-29）
+
+| 父層預算 | Fixed Concurrency | Memory Admission | 重複 |
+| --- | --- | --- | --- |
+| 768 MiB | 2/2 成功；2.476 s makespan | 2/2 成功；4.835 s makespan | 各一輪 |
+| 600 MiB | 0/6 成功；6 OOM kills | 6/6 成功；0 OOM kills；median 4.798 s | 各三輪 |
+
+相同官方 Dask/GitHub3 replay、512 MiB child cap、零 swap。Admission full-cap reservation 在兩個預算下均序列化；高壓能避免此固定並行 2 baseline 的 OOM，未證明優於合理固定並行 1。不是 CPU replay、不是新 kernel。 [高壓原始報告](experiments/p2-high-pressure-600-20261129/SUMMARY.md) · [v13 配對報告](experiments/v13-P2-REPAIRED-ANALYSIS-20261128.md)
+
 ### 6.4 共享與編譯快取（P3：有限範圍結案）
 
 目前成功的共享快取由相同 compiler / ccache 環境建立，兩個不同 UID 的 Docker consumer 產生一致的 object hash；後續五輪 Shared Hit 使用不同 host workspace、交替 UID，完成 compile、link、run。唯讀寫入探測被拒；後續報告記錄快取內容完整性檢查。原本 Private Cold/Warm 皆設為 read-only 的測試已被修正批次取代。
@@ -321,6 +332,21 @@ Feedback 選定紀錄共有 61 個唯一決策，19 次因 metrics unavailable �
 
 [P3 機制與初步測試](experiments/p3-shared-cache-20261128-r1/REPORT.md) · [Shared Hit 五輪原始紀錄](experiments/p3-formal-followup-20261128/p3-formal-20261128-193300/results.csv) · [最終 Private Cold/Warm 報告](experiments/p3-private-final-closeout-20261127T195754Z/REPORT.md) · [原始 CSV](experiments/p3-private-final-closeout-20261127T195754Z/results.csv) · [P3 結案總表](docs/P3_CLOSEOUT.md)
 
+### 6.4.1 P4.1–P4.2 大型 C++ 專案
+
+相同 pinned image/source、121 條相同 compile database 命令、/work/build、4 CPU / 4 GiB child memory / zero swap；各一輪完整 build/test。
+
+| 指標 | Private Cold | Private Warm | Shared Readonly |
+| --- | ---: | ---: | ---: |
+| 本輪 ccache hits/calls | 0/116 | 116/116 | 116/116 |
+| Build wall (s) | 39.762 | 5.027 | 5.044 |
+| Build CPU (s) | 150.933 | 13.862 | 13.812 |
+| Build sampled memory.current max (MiB) | 1185.7 | 56.3 | 103.3 |
+| CTest wall (s) | 37.136 | 36.861 | 36.875 |
+| 完整輪 wall (s) | 77.363 | 42.453 | 42.733 |
+
+32 項通過、21 項跳過、0 失敗；共享快取寫入拒絕、hash 一致。Shared 對 Cold 的 build wall/CPU/取樣 RAM 最大值降低約 87.3%/90.8%/91.3%；Warm 也達相近效能，收益來自實際命中而非共享本身。私有 seed copy 3,303,889 B、0.0288 s；原始 seed 準備成本不在本輪。單輪最佳命中情境、不代表真實 Agent 命中率、安全 reservation 或並行收益；採樣峰值不是獨立重設的 kernel phase memory.peak。 [P4.2 報告與原始資料](experiments/p4-three-new-rounds-20261129/REPORT.md)
+
 ### 6.5 真實 Agent 與功能性隔離（P5）
 
 - 共同父層 cgroup：一次 run 內 860 個有效 child 樣本確認實際 ancestry。
@@ -332,7 +358,7 @@ Feedback 選定紀錄共有 61 個唯一決策，19 次因 metrics unavailable �
 
 ### 6.6 現階段結論
 
-目前已有基本執行、隔離控制、真實 Agent 相容性及小型 C 跨 Sandbox 快取命中的可行性證據。**尚未證明完整系統比原始 Docker 更快、共享 ccache 在大型工作負載具穩定淨收益，或 Feedback 能改善高壓效能。** 這正是剩餘實驗的重點，而非重新實作基本 Sandbox。
+目前已有基本執行、隔離控制、真實 Agent 相容性及小型 C 跨 Sandbox 快取命中的可行性證據。**已取得大型專案最佳命中情境的匹配資源比較，以及高壓 admission 避免 OOM 的有限證據；尚未證明完整系統比原始 Docker 更快、共享快取在部分命中與並行負載下的穩定淨收益，或 Feedback 能改善高壓效能。** 這正是剩餘實驗的重點，而非重新實作基本 Sandbox。
 
 ## 7. 評估規範及預期成果
 
@@ -369,8 +395,8 @@ Feedback 選定紀錄共有 61 個唯一決策，19 次因 metrics unavailable �
 | ---: | --- | --- | --- |
 | 已結案 | P1 Baseline | 保留有限範圍描述性基準及已知限制；不宣稱完整公平比較驗收 | 所有 Baseline 補測 |
 | 已結案 | P3 Shared ccache | 小型 C 跨 UID/workspace 命中及 cold/warm 對照；完整成本限制留存 | 已有效的 P3 組別 |
-| 已結案 | P2 管理策略 | 既有 19 組分析、候選策略與負結果；完整公平驗收限制保留 | 全部有效 P2 歷史組別 |
-| 1 | P4 2×2 融合 | 四組同條件、完整 batch/slowdown/成本及正確性；R2 強對照視必要加入 | 可匹配的既有對照組 |
+| 已結案 | P2 管理策略 | 既有 19 組分析及 600 MiB 高壓三輪/組結果；未證明優於所有固定並行策略 | 已有效 P2 |
+| 1 | P4.3 2×2 融合 | P4.1/P4.2 不重跑；四組匹配 pilot，正式重複及實際部分命中、資源競爭、成本 | 不新增 scheduler / runtime |
 | 2 | P5 最終驗收 | 新增信任邊界及最終版本相容、清理、重現、最終統計 | 已驗收且未受變動影響的功能 |
 
 [P2 結案與 P4 策略選擇](docs/P2_CLOSEOUT.md)。既有 P2 補測方案保留作歷史規格：[P2 剩餘工作](docs/P2_REMAINING.md)。
@@ -450,4 +476,4 @@ virtualization-FP/
 
 - P4 formal repair stopped incomplete: [pilot failures and limits](P4_FORMAL_REPAIR_STATUS.md); no formal 2×2 result.
 
-- Trace-driven bottleneck validation is blocked at the project-cgroup replay fidelity gate; see [report](TRACE_BOTTLENECK_VALIDATION.md) and [audit](TRACE_BOTTLENECK_INDEPENDENT_AUDIT.md). No policy matrix ran.
+- Historical trace-driven bottleneck pilot was incomplete; subsequent matched P2 high-pressure replay completed (see §6.3.1). Do not confuse memory replay with CPU or compiler-cache simulation.

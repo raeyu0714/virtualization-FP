@@ -18,3 +18,7 @@
 - [Private independent audit](../experiments/p3-private-final-closeout-20261127T195754Z/INDEPENDENT_AUDIT.md)
 
 歷史失敗及產物保留。GitHub 檔案路徑重整不改變 raw 內原始 Desktop 路徑。P4 才驗證較大負載、共同資源競爭及端到端淨收益；不重跑已有效 P3。
+
+## 2026-11-29 P4 大型專案補充
+
+[P4.2 三組匹配比較](../experiments/p4-three-new-rounds-20261129/REPORT.md) 各一輪：Cold/Warm/Shared 命中 0/116、116/116、116/116，build wall 39.762/5.027/5.044 s，CPU 150.933/13.862/13.812 s，記憶體取樣峰值 1185.7/56.3/103.3 MiB。共享唯讀 probe/hash 通過，完整測試無失敗（21 skipped）。單輪最佳命中情境；共享不比合理私有熱快取必然快。P3 不重跑，部分命中與並行成本放入 [P4.3](P4_FINAL_PROTOCOL.md)。
