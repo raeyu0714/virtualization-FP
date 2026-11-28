@@ -1,0 +1,18 @@
+[dask] Joined cgroup: /sys/fs/cgroup/arsb.slice/arsb-native-0ef578110972/worker-0
+[dask] Loading trace from tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1/resources.json
+[dask] Trace: 95 samples, 98s, avg=198MB, max=321MB
+[dask] Allocating 100MB base memory...
+[dask] Base memory allocated
+[dask] Starting trace replay (95 samples, 50.0x speed)
+[dask] Progress: 9%, mem=240.0MB
+[dask] Progress: 18%, mem=263.0MB
+[dask] Progress: 28%, mem=298.2MB
+[dask] Progress: 37%, mem=290.1MB
+[dask] Progress: 47%, mem=383.1MB
+[dask] Progress: 56%, mem=295.6MB
+[dask] Progress: 66%, mem=296.9MB
+[dask] Progress: 75%, mem=302.2MB
+[dask] Progress: 85%, mem=302.3MB
+[dask] Progress: 94%, mem=309.1MB
+[dask] Completed in 2.03s, peak=421MB, OOM=0
+[dask] Results saved to experiments/agentcgroup-local-analysis-20261128/native-paper-1100/dask.json

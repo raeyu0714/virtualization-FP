@@ -1,0 +1,47 @@
+{
+  "role": "github3a",
+  "command": [
+    "sudo",
+    "-n",
+    "python3",
+    "-I",
+    "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+    "tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json",
+    "--speed",
+    "50.0",
+    "--base-memory-mb",
+    "100",
+    "--cgroup",
+    "/sys/fs/cgroup/arsb.slice/arsb-native-0ef578110972/worker-1",
+    "--name",
+    "github3a",
+    "--output",
+    "experiments/agentcgroup-local-analysis-20261128/native-paper-1100/github3a.json"
+  ],
+  "returncode": -9,
+  "result_exists": false,
+  "timed_out": false,
+  "stdout": "",
+  "final_cgroup": {
+    "path": "/sys/fs/cgroup/arsb.slice/arsb-native-0ef578110972/worker-1",
+    "memory_current": 73728,
+    "memory_peak": 420487168,
+    "memory_max": "1363148800",
+    "memory_swap_current": 0,
+    "memory_swap_peak": 0,
+    "memory_swap_max": "0",
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 1,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=239\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=239",
+    "pids_current": "0",
+    "pids_peak": 1
+  }
+}

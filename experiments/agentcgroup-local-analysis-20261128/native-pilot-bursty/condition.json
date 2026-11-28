@@ -1,0 +1,17 @@
+{
+  "label": "bursty",
+  "parent": "/sys/fs/cgroup/arsb.slice/arsb-native-6eb0b33ee938",
+  "parent_memory_mb": 1536,
+  "parent_swap_max": 0,
+  "child_memory_mb": 1300,
+  "speed": 50.0,
+  "base_memory_mb": 100,
+  "timeout_seconds": 120,
+  "replay": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+  "traces": {
+    "github3": "tools/third_party/agentcgroup/experiments/all_images_local/sigmavirus24__github3.py-673/attempt_1/resources.json"
+  },
+  "official_native_replay": true,
+  "swap_match_paper": false,
+  "swap_note": "paper swap unspecified; this run explicitly uses memory.swap.max=0"
+}

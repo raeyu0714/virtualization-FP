@@ -1,0 +1,19 @@
+{
+  "label": "paper-load-parent1300",
+  "parent": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+  "parent_memory_mb": 1300,
+  "parent_swap_max": 0,
+  "child_memory_mb": 1300,
+  "speed": 50.0,
+  "base_memory_mb": 100,
+  "timeout_seconds": 120,
+  "replay": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+  "traces": {
+    "dask": "tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1/resources.json",
+    "github3a": "tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json",
+    "github3b": "tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json"
+  },
+  "official_native_replay": true,
+  "swap_match_paper": false,
+  "swap_note": "paper swap unspecified; this run explicitly uses memory.swap.max=0"
+}

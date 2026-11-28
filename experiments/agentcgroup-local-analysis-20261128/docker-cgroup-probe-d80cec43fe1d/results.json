@@ -1,0 +1,19 @@
+{
+  "docker_pid": "3589497",
+  "docker_cgroup": "/sys/fs/cgroup/arsb.slice/arsb-docker.slice/arsb-docker-cgroup.slice/arsb-docker-cgroup-probe.slice/arsb-docker-cgroup-probe-d80cec43fe1d.slice/docker-caecfec637ed5f397c4f4dccd4f38846f6465d58ed62e47d436434642d973090.scope",
+  "parent_cgroup": "/sys/fs/cgroup/arsb.slice/arsb-docker.slice/arsb-docker-cgroup.slice/arsb-docker-cgroup-probe.slice/arsb-docker-cgroup-probe-d80cec43fe1d.slice",
+  "is_descendant": true,
+  "child_readbacks": {
+    "cpu.max": "100000 100000",
+    "memory.max": "268435456",
+    "memory.swap.max": "0",
+    "pids.max": "16"
+  },
+  "parent_readbacks": {
+    "cpu.max": "200000 100000",
+    "memory.max": "536870912",
+    "memory.swap.max": "0",
+    "pids.max": "32"
+  },
+  "parent_systemd": "ControlGroup=/arsb.slice/arsb-docker.slice/arsb-docker-cgroup.slice/arsb-docker-cgroup-probe.slice/arsb-docker-cgroup-probe-d80cec43fe1d.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=536870912\nMemorySwapMax=0\nTasksMax=32\n"
+}

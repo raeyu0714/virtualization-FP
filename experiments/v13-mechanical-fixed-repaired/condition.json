@@ -1,0 +1,77 @@
+{
+  "arm": "fixed_concurrency",
+  "host_mem_available_initial_bytes": null,
+  "host_reserve_bytes": 8589934592,
+  "output_directory": "/workspace/projects/agent-resource-sandbox/experiments/v13-mechanical-fixed-repaired",
+  "parent_budget_mb": 256,
+  "parent_cpu_quota": "100%",
+  "parent_swap_max": 0,
+  "parent_tasks_max": 80,
+  "replay": null,
+  "reservation_semantics": "fixed-concurrency-overcommit",
+  "run_id": "c3468f0b1260",
+  "tasks": [
+    {
+      "arrival_index": 0,
+      "memory_cap_mb": 64,
+      "role": null,
+      "task": 0,
+      "trace": null
+    },
+    {
+      "arrival_index": 1,
+      "memory_cap_mb": 96,
+      "role": null,
+      "task": 1,
+      "trace": null
+    },
+    {
+      "arrival_index": 2,
+      "memory_cap_mb": 128,
+      "role": null,
+      "task": 2,
+      "trace": null
+    },
+    {
+      "arrival_index": 3,
+      "memory_cap_mb": 160,
+      "role": null,
+      "task": 3,
+      "trace": null
+    },
+    {
+      "arrival_index": 4,
+      "memory_cap_mb": 64,
+      "role": null,
+      "task": 4,
+      "trace": null
+    },
+    {
+      "arrival_index": 5,
+      "memory_cap_mb": 96,
+      "role": null,
+      "task": 5,
+      "trace": null
+    },
+    {
+      "arrival_index": 6,
+      "memory_cap_mb": 128,
+      "role": null,
+      "task": 6,
+      "trace": null
+    },
+    {
+      "arrival_index": 7,
+      "memory_cap_mb": 160,
+      "role": null,
+      "task": 7,
+      "trace": null
+    }
+  ],
+  "trace_base_mb": null,
+  "trace_speed": null,
+  "worker_cpu_quota": 0.5,
+  "worker_memory_mb": null,
+  "worker_pids_max": 32,
+  "worker_swap_mb": null
+}\n

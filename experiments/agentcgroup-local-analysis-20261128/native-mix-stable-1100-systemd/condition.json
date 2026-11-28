@@ -1,0 +1,17 @@
+{
+  "parent_budget_mib": 1100,
+  "worker_budget_mib": 1300,
+  "parent_cpu_max": "200000 100000",
+  "worker_cpu_max": "100000 100000",
+  "parent_swap_max": 0,
+  "worker_swap_max": 0,
+  "parent_pids_max": 96,
+  "worker_pids_max": 32,
+  "start_method": "transient services launched sequentially; offsets recorded",
+  "traces": {
+    "stable": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_local/tobymao__sqlglot-4415/attempt_1/resources.json",
+    "bursty": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/empirical_study_20260305_full/runs/study_pytorch_ignite_20260305_170357_retry/swebench/resources.json",
+    "mixed": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/tobymao__sqlglot-4014/attempt_1/resources.json"
+  },
+  "systemd_properties": "ControlGroup=/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=1153433600\nMemorySwapMax=0\nTasksMax=96\n"
+}

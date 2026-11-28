@@ -1,0 +1,21 @@
+{
+  "parent_mib": 1300,
+  "worker_mib": 1300,
+  "speed": 50,
+  "base_mib": 100,
+  "base_is_synthetic": true,
+  "swap_max": 0,
+  "paper_swap": "unspecified",
+  "cpu_quota": "200% parent, 100% each worker",
+  "pids_parent": 96,
+  "pids_worker": 32,
+  "timeout_seconds": 120,
+  "systemd_properties": "ControlGroup=/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=1363148800\nMemorySwapMax=0\nTasksMax=96\n",
+  "image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+  "traces": {
+    "dask": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1/resources.json",
+    "github3a": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json",
+    "github3b": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json"
+  },
+  "replay": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py"
+}

@@ -1,0 +1,17 @@
+[stable] Joined cgroup: /sys/fs/cgroup/arsb.slice/arsb-native-d3af17b1086d/worker-0
+[stable] Loading trace from tools/third_party/agentcgroup/experiments/all_images_local/tobymao__sqlglot-4415/attempt_1/resources.json
+[stable] Trace: 2440 samples, 2544s, avg=222MB, max=314MB
+[stable] Allocating 100MB base memory...
+[stable] Base memory allocated
+[stable] Starting trace replay (2440 samples, 50.0x speed)
+[stable] Progress: 10%, mem=323.4MB
+[stable] Progress: 20%, mem=329.5MB
+[stable] Progress: 30%, mem=304.8MB
+[stable] Progress: 40%, mem=303.5MB
+[stable] Progress: 50%, mem=332.1MB
+[stable] Progress: 60%, mem=327.2MB
+[stable] Progress: 70%, mem=321.6MB
+[stable] Progress: 80%, mem=326.1MB
+[stable] Progress: 90%, mem=319.3MB
+[stable] Completed in 50.94s, peak=414MB, OOM=0
+[stable] Results saved to experiments/agentcgroup-local-analysis-20261128/native-pilot-stable/stable.json

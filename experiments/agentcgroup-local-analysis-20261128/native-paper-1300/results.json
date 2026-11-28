@@ -1,0 +1,2111 @@
+{
+  "condition": {
+    "label": "paper-load-parent1300",
+    "parent": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+    "parent_memory_mb": 1300,
+    "parent_swap_max": 0,
+    "child_memory_mb": 1300,
+    "speed": 50.0,
+    "base_memory_mb": 100,
+    "timeout_seconds": 120,
+    "replay": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+    "traces": {
+      "dask": "tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1/resources.json",
+      "github3a": "tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json",
+      "github3b": "tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json"
+    },
+    "official_native_replay": true,
+    "swap_match_paper": false,
+    "swap_note": "paper swap unspecified; this run explicitly uses memory.swap.max=0"
+  },
+  "samples": [
+    {
+      "at": 1795872601.916339,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 71815168,
+        "memory_peak": 72077312,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=7\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=7",
+        "pids_current": "2",
+        "pids_peak": 2
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 71565312,
+          "memory_peak": 71565312,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=7\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=7",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 1048576,
+          "memory_peak": 1048576,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=5\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=5",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 0,
+          "memory_peak": 0,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "pids_current": "0",
+          "pids_peak": 0
+        }
+      }
+    },
+    {
+      "at": 1795872602.0174017,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 625987584,
+        "memory_peak": 625987584,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=57\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=57",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 286785536,
+          "memory_peak": 287047680,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=17\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=17",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 221773824,
+          "memory_peak": 221773824,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=114\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=114",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 120061952,
+          "memory_peak": 120061952,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=4\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=4",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872602.1186736,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 923250688,
+        "memory_peak": 925351936,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=78\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=78",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 303255552,
+          "memory_peak": 343932928,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 308539392,
+          "memory_peak": 310640640,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=148\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=148",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 310902784,
+          "memory_peak": 310902784,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=21\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=21",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872602.2200987,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 898433024,
+        "memory_peak": 925351936,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=231\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=231",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 275984384,
+          "memory_peak": 343932928,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=104\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=104",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 311734272,
+          "memory_peak": 311734272,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=177\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=177",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 310161408,
+          "memory_peak": 311427072,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=46\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=46",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872602.3213987,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 817991680,
+        "memory_peak": 925351936,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=255\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=255",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 282275840,
+          "memory_peak": 343932928,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=135\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=135",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 278331392,
+          "memory_peak": 311996416,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=200\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=200",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 256831488,
+          "memory_peak": 312258560,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=64\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=64",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872602.422896,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 852475904,
+        "memory_peak": 925351936,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=269\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=269",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 285732864,
+          "memory_peak": 343932928,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=144\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=144",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 286027776,
+          "memory_peak": 311996416,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=216\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=216",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 280162304,
+          "memory_peak": 312258560,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=71\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=71",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872602.5245614,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 891011072,
+        "memory_peak": 925351936,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=367\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=367",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 317976576,
+          "memory_peak": 343932928,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=228\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=228",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 286027776,
+          "memory_peak": 311996416,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=216\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=216",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 286453760,
+          "memory_peak": 312258560,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=106\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=106",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872602.626057,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 941518848,
+        "memory_peak": 941518848,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=410\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=410",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 303734784,
+          "memory_peak": 343932928,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=243\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=243",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 350777344,
+          "memory_peak": 350777344,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=260\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=260",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 286453760,
+          "memory_peak": 312258560,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=106\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=106",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872602.7273254,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 914292736,
+        "memory_peak": 958889984,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=451\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=451",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 328036352,
+          "memory_peak": 343932928,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=271\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=271",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 292999168,
+          "memory_peak": 350777344,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=287\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=287",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 293752832,
+          "memory_peak": 351457280,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=154\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=154",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872602.8286781,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1105756160,
+        "memory_peak": 1106018304,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=481\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=481",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 428011520,
+          "memory_peak": 428011520,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=277\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=277",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 367185920,
+          "memory_peak": 367185920,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=383\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=383",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 312627200,
+          "memory_peak": 351457280,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=175\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=175",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872602.9298818,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 968024064,
+        "memory_peak": 1126412288,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=495\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=495",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346841088,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 314753024,
+          "memory_peak": 367185920,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=393\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=393",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 305876992,
+          "memory_peak": 368201728,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=189\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=189",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.0310216,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1033297920,
+        "memory_peak": 1126412288,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=539\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=539",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346841088,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 365871104,
+          "memory_peak": 367185920,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=432\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=432",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 320819200,
+          "memory_peak": 368201728,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=219\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=219",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.1321445,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1188339712,
+        "memory_peak": 1188487168,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=565\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=565",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346841088,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 420134912,
+          "memory_peak": 420134912,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=453\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=453",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 420810752,
+          "memory_peak": 420958208,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=244\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=244",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.2336907,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1193881600,
+        "memory_peak": 1193881600,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=593\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=593",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346841088,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 423018496,
+          "memory_peak": 423018496,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=477\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=477",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 423694336,
+          "memory_peak": 423694336,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=271\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=271",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.3348916,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1001607168,
+        "memory_peak": 1193881600,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=641\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=641",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346841088,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 326909952,
+          "memory_peak": 423018496,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=507\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=507",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 327528448,
+          "memory_peak": 423694336,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=313\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=313",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.4363773,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1001558016,
+        "memory_peak": 1193881600,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=641\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=641",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346791936,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 326909952,
+          "memory_peak": 423018496,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=507\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=507",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 327528448,
+          "memory_peak": 423694336,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=313\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=313",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.5376549,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1175097344,
+        "memory_peak": 1193881600,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=659\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=659",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346791936,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 428097536,
+          "memory_peak": 428097536,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=528\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=528",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 401977344,
+          "memory_peak": 423694336,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=320\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=320",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.6388938,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1203884032,
+        "memory_peak": 1203933184,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=688\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=688",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346791936,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 428097536,
+          "memory_peak": 428097536,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=528\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=528",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 428666880,
+          "memory_peak": 428716032,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=350\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=350",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.740223,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1001725952,
+        "memory_peak": 1203933184,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=707\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=707",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346767360,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 326885376,
+          "memory_peak": 428097536,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=553\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=553",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 327745536,
+          "memory_peak": 428716032,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=362\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=362",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.8418303,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 1001725952,
+        "memory_peak": 1203933184,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=707\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=707",
+        "pids_current": "3",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 346767360,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 326885376,
+          "memory_peak": 428097536,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=553\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=553",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 327745536,
+          "memory_peak": 428716032,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=362\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=362",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872603.9432647,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 665186304,
+        "memory_peak": 1203933184,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=719\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=719",
+        "pids_current": "2",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 376832,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=295\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=295",
+          "pids_current": "0",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 332877824,
+          "memory_peak": 428097536,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=568\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=568",
+          "pids_current": "1",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 331603968,
+          "memory_peak": 428716032,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=376\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=376",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    },
+    {
+      "at": 1795872604.0443428,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+        "memory_current": 335597568,
+        "memory_peak": 1203933184,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=876\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=876",
+        "pids_current": "1",
+        "pids_peak": 3
+      },
+      "children": {
+        "dask": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-0",
+          "memory_current": 237568,
+          "memory_peak": 453914624,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=295\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=295",
+          "pids_current": "0",
+          "pids_peak": 1
+        },
+        "github3a": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-1",
+          "memory_current": 303104,
+          "memory_peak": 428097536,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=731\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=731",
+          "pids_current": "0",
+          "pids_peak": 1
+        },
+        "github3b": {
+          "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d/worker-2",
+          "memory_current": 334950400,
+          "memory_peak": 428716032,
+          "memory_max": "1363148800",
+          "memory_swap_current": 0,
+          "memory_swap_peak": 0,
+          "memory_swap_max": "0",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          },
+          "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=388\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=388",
+          "pids_current": "1",
+          "pids_peak": 1
+        }
+      }
+    }
+  ],
+  "parent_final": {
+    "path": "/sys/fs/cgroup/arsb.slice/arsb-native-f76a6be3842d",
+    "memory_current": 1114112,
+    "memory_peak": 1203933184,
+    "memory_max": "1363148800",
+    "memory_swap_current": 0,
+    "memory_swap_peak": 0,
+    "memory_swap_max": "0",
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=945\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=945",
+    "pids_current": "0",
+    "pids_peak": 3
+  },
+  "workers": [
+    {
+      "role": "dask",
+      "returncode": 0,
+      "result_exists": true
+    },
+    {
+      "role": "github3a",
+      "returncode": 0,
+      "result_exists": true
+    },
+    {
+      "role": "github3b",
+      "returncode": 0,
+      "result_exists": true
+    }
+  ],
+  "makespan_seconds": 2.3563196659088135,
+  "throughput_successes_per_second": 1.2731703600467585,
+  "timeout_hit": false
+}

@@ -1,0 +1,17 @@
+[github3] Joined cgroup: /sys/fs/cgroup/arsb.slice/arsb-native-6eb0b33ee938/worker-0
+[github3] Loading trace from tools/third_party/agentcgroup/experiments/all_images_local/sigmavirus24__github3.py-673/attempt_1/resources.json
+[github3] Trace: 740 samples, 771s, avg=379MB, max=973MB
+[github3] Allocating 100MB base memory...
+[github3] Base memory allocated
+[github3] Starting trace replay (740 samples, 50.0x speed)
+[github3] Progress: 10%, mem=895.4MB
+[github3] Progress: 20%, mem=353.0MB
+[github3] Progress: 30%, mem=533.0MB
+[github3] Progress: 40%, mem=357.8MB
+[github3] Progress: 50%, mem=527.0MB
+[github3] Progress: 60%, mem=539.7MB
+[github3] Progress: 70%, mem=535.0MB
+[github3] Progress: 80%, mem=534.8MB
+[github3] Progress: 90%, mem=368.7MB
+[github3] Completed in 15.50s, peak=1073MB, OOM=0
+[github3] Results saved to experiments/agentcgroup-local-analysis-20261128/native-pilot-bursty/github3.json

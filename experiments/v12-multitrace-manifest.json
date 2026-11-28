@@ -1,0 +1,4 @@
+[
+  {"role":"dask","trace":"tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1/resources.json","memory_mb":256},
+  {"role":"github3","trace":"tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json","memory_mb":256}
+]

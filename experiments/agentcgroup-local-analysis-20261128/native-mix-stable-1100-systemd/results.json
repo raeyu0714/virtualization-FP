@@ -1,0 +1,1185 @@
+{
+  "condition": {
+    "parent_budget_mib": 1100,
+    "worker_budget_mib": 1300,
+    "parent_cpu_max": "200000 100000",
+    "worker_cpu_max": "100000 100000",
+    "parent_swap_max": 0,
+    "worker_swap_max": 0,
+    "parent_pids_max": 96,
+    "worker_pids_max": 32,
+    "start_method": "transient services launched sequentially; offsets recorded",
+    "traces": {
+      "stable": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_local/tobymao__sqlglot-4415/attempt_1/resources.json",
+      "bursty": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/empirical_study_20260305_full/runs/study_pytorch_ignite_20260305_170357_retry/swebench/resources.json",
+      "mixed": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/tobymao__sqlglot-4014/attempt_1/resources.json"
+    },
+    "systemd_properties": "ControlGroup=/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=1153433600\nMemorySwapMax=0\nTasksMax=96\n"
+  },
+  "samples": [
+    {
+      "at": 1795874340.0689104,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "474517504",
+        "memory_peak": "475041792",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=20\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=20",
+        "cpu_stat": "usage_usec 253004\nuser_usec 77307\nsystem_usec 175697\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-stable.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-stable.service",
+            "memory_current": "126033920",
+            "memory_peak": "126033920",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18",
+            "cpu_stat": "usage_usec 73840\nuser_usec 24276\nsystem_usec 49564\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-bursty.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-bursty.service",
+            "memory_current": "124178432",
+            "memory_peak": "124178432",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=9\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=9",
+            "cpu_stat": "usage_usec 69165\nuser_usec 23059\nsystem_usec 46105\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "88002560",
+            "memory_peak": "88264704",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=13\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=13",
+            "cpu_stat": "usage_usec 55941\nuser_usec 22390\nsystem_usec 33550\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874340.226233,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "1153433600",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 53,
+          "oom": 2,
+          "oom_kill": 1,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=758\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=758",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18186\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18186",
+        "cpu_stat": "usage_usec 536789\nuser_usec 129190\nsystem_usec 407599\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 3\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-stable.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-stable.service",
+            "memory_current": "316870656",
+            "memory_peak": "324476928",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=498\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=498",
+            "cpu_stat": "usage_usec 151714\nuser_usec 33156\nsystem_usec 118558\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-bursty.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-bursty.service",
+            "memory_current": "484626432",
+            "memory_peak": "484626432",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=21738\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=21738",
+            "cpu_stat": "usage_usec 205412\nuser_usec 51102\nsystem_usec 154309\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "309661696",
+            "memory_peak": "355389440",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=27\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=27",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16782\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16782",
+            "cpu_stat": "usage_usec 161553\nuser_usec 42144\nsystem_usec 119408\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874340.3769577,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "283844608",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 86,
+          "oom": 3,
+          "oom_kill": 2,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=992\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=992",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18205\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18205",
+        "cpu_stat": "usage_usec 601988\nuser_usec 131653\nsystem_usec 470334\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 5\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "1",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059530836\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685145000\nuser_usec 22837082000\nsystem_usec 9848063000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059530875\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685163000\nuser_usec 22837089000\nsystem_usec 9848074000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "283561984",
+            "memory_peak": "355389440",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=605\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=605",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16796\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16796",
+            "cpu_stat": "usage_usec 176898\nuser_usec 44477\nsystem_usec 132421\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 4\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874340.5283697,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "287166464",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 86,
+          "oom": 3,
+          "oom_kill": 2,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=992\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=992",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18248\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18248",
+        "cpu_stat": "usage_usec 637012\nuser_usec 139440\nsystem_usec 497572\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 6\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "1",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059530988\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685250000\nuser_usec 22837122000\nsystem_usec 9848128000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531006\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685267000\nuser_usec 22837131000\nsystem_usec 9848136000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "286883840",
+            "memory_peak": "355389440",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=605\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=605",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16839\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16839",
+            "cpu_stat": "usage_usec 211922\nuser_usec 52227\nsystem_usec 159695\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 6\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874340.6803308,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "297906176",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 86,
+          "oom": 3,
+          "oom_kill": 2,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=992\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=992",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18270\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18270",
+        "cpu_stat": "usage_usec 670532\nuser_usec 144545\nsystem_usec 525986\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 8\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "1",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531084\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685329000\nuser_usec 22837154000\nsystem_usec 9848175000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531093\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685371000\nuser_usec 22837169000\nsystem_usec 9848202000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "297623552",
+            "memory_peak": "364736512",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=605\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=605",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16862\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16862",
+            "cpu_stat": "usage_usec 245442\nuser_usec 57337\nsystem_usec 188105\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 7\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874340.8308053,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "310476800",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 86,
+          "oom": 3,
+          "oom_kill": 2,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=992\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=992",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18288\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18288",
+        "cpu_stat": "usage_usec 705182\nuser_usec 153693\nsystem_usec 551488\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 9\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "1",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531182\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685459000\nuser_usec 22837206000\nsystem_usec 9848253000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531207\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685481000\nuser_usec 22837211000\nsystem_usec 9848270000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "310194176",
+            "memory_peak": "364736512",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=605\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=605",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16880\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16880",
+            "cpu_stat": "usage_usec 280092\nuser_usec 66496\nsystem_usec 213595\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 9\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874340.983375,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "518619136",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 86,
+          "oom": 3,
+          "oom_kill": 2,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=992\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=992",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18299\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18299",
+        "cpu_stat": "usage_usec 782524\nuser_usec 175011\nsystem_usec 607512\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 11\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "1",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531267\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685586000\nuser_usec 22837250000\nsystem_usec 9848336000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685622000\nuser_usec 22837269000\nsystem_usec 9848353000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "518336512",
+            "memory_peak": "518336512",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=605\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=605",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16890\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16890",
+            "cpu_stat": "usage_usec 357434\nuser_usec 87844\nsystem_usec 269590\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 10\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874341.1343393,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "541335552",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 86,
+          "oom": 3,
+          "oom_kill": 2,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=992\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=992",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18319\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18319",
+        "cpu_stat": "usage_usec 804133\nuser_usec 180704\nsystem_usec 623429\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 12\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "1",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531611\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685688000\nuser_usec 22837304000\nsystem_usec 9848384000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531627\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685710000\nuser_usec 22837316000\nsystem_usec 9848394000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "540266496",
+            "memory_peak": "540528640",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=605\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=605",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16910\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16910",
+            "cpu_stat": "usage_usec 379042\nuser_usec 93504\nsystem_usec 285538\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 12\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874341.284665,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "544743424",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 86,
+          "oom": 3,
+          "oom_kill": 2,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=992\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=992",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18343\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18343",
+        "cpu_stat": "usage_usec 807558\nuser_usec 182027\nsystem_usec 625530\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 14\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "1",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531780\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685788000\nuser_usec 22837354000\nsystem_usec 9848434000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059531800\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685807000\nuser_usec 22837362000\nsystem_usec 9848445000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "544460800",
+            "memory_peak": "544460800",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=605\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=605",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16934\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16934",
+            "cpu_stat": "usage_usec 382468\nuser_usec 94860\nsystem_usec 287607\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 13\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874341.4377224,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "856170496",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 86,
+          "oom": 3,
+          "oom_kill": 2,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=992\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=992",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18355",
+        "cpu_stat": "usage_usec 920094\nuser_usec 210163\nsystem_usec 709930\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 15\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "1",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059532534\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685927000\nuser_usec 22837400000\nsystem_usec 9848527000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886355\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883163",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059532557\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32685964000\nuser_usec 22837410000\nsystem_usec 9848554000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "855101440",
+            "memory_peak": "855101440",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=605\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=605",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16947\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16947",
+            "cpu_stat": "usage_usec 494004\nuser_usec 122992\nsystem_usec 371012\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 15\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": true
+        }
+      }
+    },
+    {
+      "at": 1795874341.5883038,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice",
+        "memory_current": "179023872",
+        "memory_peak": "1153433600",
+        "memory_max": "1153433600",
+        "memory_swap_current": "0",
+        "memory_swap_peak": "0",
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 125,
+          "oom": 4,
+          "oom_kill": 3,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=2139\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=2139",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=18381\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=18381",
+        "cpu_stat": "usage_usec 1070055\nuser_usec 230086\nsystem_usec 839968\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 17\nnr_throttled 1\nthrottled_usec 44901\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "1",
+        "pids_peak": "3"
+      },
+      "workers": {
+        "stable": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886892\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883700",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059533948\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32686151000\nuser_usec 22837459000\nsystem_usec 9848692000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "bursty": {
+          "cgroup": "/sys/fs/cgroup",
+          "snapshot": {
+            "path": "/sys/fs/cgroup",
+            "memory_current": null,
+            "memory_peak": null,
+            "memory_max": null,
+            "memory_swap_current": null,
+            "memory_swap_peak": null,
+            "memory_swap_max": null,
+            "memory_events": {},
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1886892\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1883700",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1059533959\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_stat": "usage_usec 32686185000\nuser_usec 22837466000\nsystem_usec 9848719000\nnice_usec 54945000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": null,
+            "pids_peak": null
+          },
+          "active": false
+        },
+        "mixed": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+            "memory_current": "188510208",
+            "memory_peak": "1153572864",
+            "memory_max": "1363148800",
+            "memory_swap_current": "0",
+            "memory_swap_peak": "0",
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 1,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1751\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1751",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16972\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16972",
+            "cpu_stat": "usage_usec 644964\nuser_usec 142881\nsystem_usec 502083\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 16\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": "1"
+          },
+          "active": false
+        }
+      }
+    }
+  ],
+  "workers": [
+    {
+      "role": "stable",
+      "unit": "arsb-agentcg-native-be7a46e3740d-stable.service",
+      "launch_offset_s": 0.30769599496852607,
+      "launch_rc": 0,
+      "argv": [
+        "sudo",
+        "-n",
+        "systemd-run",
+        "--quiet",
+        "--unit=arsb-agentcg-native-be7a46e3740d-stable.service",
+        "--slice=arsb-agentcg-native-be7a46e3740d.slice",
+        "--property=CPUQuota=100%",
+        "--property=MemoryMax=1300M",
+        "--property=MemorySwapMax=0",
+        "--property=TasksMax=32",
+        "python3",
+        "-I",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_local/tobymao__sqlglot-4415/attempt_1/resources.json",
+        "--speed",
+        "50",
+        "--base-memory-mb",
+        "100",
+        "--cgroup",
+        "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-stable.service",
+        "--name",
+        "stable",
+        "--output",
+        "/workspace/projects/agent-resource-sandbox/experiments/agentcgroup-local-analysis-20261128/native-mix-stable-1100-systemd/stable.json"
+      ],
+      "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-stable.service",
+      "systemd_result": "Result=oom-kill\nExecMainStatus=9\nControlGroup=\n",
+      "result_exists": false
+    },
+    {
+      "role": "bursty",
+      "unit": "arsb-agentcg-native-be7a46e3740d-bursty.service",
+      "launch_offset_s": 0.3445222359732725,
+      "launch_rc": 0,
+      "argv": [
+        "sudo",
+        "-n",
+        "systemd-run",
+        "--quiet",
+        "--unit=arsb-agentcg-native-be7a46e3740d-bursty.service",
+        "--slice=arsb-agentcg-native-be7a46e3740d.slice",
+        "--property=CPUQuota=100%",
+        "--property=MemoryMax=1300M",
+        "--property=MemorySwapMax=0",
+        "--property=TasksMax=32",
+        "python3",
+        "-I",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/empirical_study_20260305_full/runs/study_pytorch_ignite_20260305_170357_retry/swebench/resources.json",
+        "--speed",
+        "50",
+        "--base-memory-mb",
+        "100",
+        "--cgroup",
+        "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-bursty.service",
+        "--name",
+        "bursty",
+        "--output",
+        "/workspace/projects/agent-resource-sandbox/experiments/agentcgroup-local-analysis-20261128/native-mix-stable-1100-systemd/bursty.json"
+      ],
+      "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-bursty.service",
+      "systemd_result": "Result=oom-kill\nExecMainStatus=9\nControlGroup=\n",
+      "result_exists": false
+    },
+    {
+      "role": "mixed",
+      "unit": "arsb-agentcg-native-be7a46e3740d-mixed.service",
+      "launch_offset_s": 0.3717747610062361,
+      "launch_rc": 0,
+      "argv": [
+        "sudo",
+        "-n",
+        "systemd-run",
+        "--quiet",
+        "--unit=arsb-agentcg-native-be7a46e3740d-mixed.service",
+        "--slice=arsb-agentcg-native-be7a46e3740d.slice",
+        "--property=CPUQuota=100%",
+        "--property=MemoryMax=1300M",
+        "--property=MemorySwapMax=0",
+        "--property=TasksMax=32",
+        "python3",
+        "-I",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/tobymao__sqlglot-4014/attempt_1/resources.json",
+        "--speed",
+        "50",
+        "--base-memory-mb",
+        "100",
+        "--cgroup",
+        "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+        "--name",
+        "mixed",
+        "--output",
+        "/workspace/projects/agent-resource-sandbox/experiments/agentcgroup-local-analysis-20261128/native-mix-stable-1100-systemd/mixed.json"
+      ],
+      "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-native.slice/arsb-agentcg-native-be7a46e3740d.slice/arsb-agentcg-native-be7a46e3740d-mixed.service",
+      "systemd_result": "Result=oom-kill\nExecMainStatus=9\nControlGroup=\n",
+      "result_exists": false
+    }
+  ],
+  "makespan_seconds": 1.995384931564331,
+  "successes": 0
+}

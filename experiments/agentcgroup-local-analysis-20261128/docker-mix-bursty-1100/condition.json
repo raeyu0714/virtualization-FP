@@ -1,0 +1,22 @@
+{
+  "parent_mib": 1100,
+  "worker_mib": 1300,
+  "speed": 50,
+  "base_mib": 100,
+  "base_is_synthetic": true,
+  "mix": "bursty-mixed",
+  "swap_max": 0,
+  "paper_swap": "unspecified",
+  "cpu_quota": "200% parent, 200% total child shares; per-worker 100%",
+  "pids_parent": 96,
+  "pids_worker": 32,
+  "timeout_seconds": 120,
+  "systemd_properties": "ControlGroup=/arsb.slice/arsb-agentcg.slice/arsb-agentcg-d8b7cd8f9115.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=1153433600\nMemorySwapMax=0\nTasksMax=96\n",
+  "image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+  "traces": {
+    "stable": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_local/tobymao__sqlglot-4415/attempt_1/resources.json",
+    "bursty": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/empirical_study_20260305_full/runs/study_pytorch_ignite_20260305_170357_retry/swebench/resources.json",
+    "github3": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_local/sigmavirus24__github3.py-673/attempt_1/resources.json"
+  },
+  "replay": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py"
+}

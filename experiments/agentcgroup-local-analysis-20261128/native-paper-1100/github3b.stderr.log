@@ -1,0 +1,11 @@
+[github3b] Joined cgroup: /sys/fs/cgroup/arsb.slice/arsb-native-0ef578110972/worker-2
+[github3b] Loading trace from tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json
+[github3b] Trace: 100 samples, 103s, avg=211MB, max=306MB
+[github3b] Allocating 100MB base memory...
+[github3b] Base memory allocated
+[github3b] Starting trace replay (100 samples, 50.0x speed)
+[github3b] Progress: 10%, mem=294.5MB
+[github3b] Progress: 20%, mem=264.5MB
+[github3b] Progress: 30%, mem=268.6MB
+[github3b] Progress: 40%, mem=345.8MB
+[github3b] Progress: 50%, mem=304.5MB

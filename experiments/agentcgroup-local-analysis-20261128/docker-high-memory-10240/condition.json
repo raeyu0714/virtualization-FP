@@ -1,0 +1,21 @@
+{
+  "parent_mib": 10240,
+  "worker_mib": 6144,
+  "speed": 50,
+  "base_mib": 100,
+  "mix": "high-memory-mixed",
+  "swap_max": 0,
+  "cpu_quota": "200% parent, 100% worker",
+  "pids_parent": 96,
+  "pids_worker": 32,
+  "initial_mem_available": 25677991936,
+  "reserve_bytes": 8589934592,
+  "systemd_properties": "ControlGroup=/arsb.slice/arsb-agentcg.slice/arsb-agentcg-6044e5561f6f.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=10737418240\nMemorySwapMax=0\nTasksMax=96\n",
+  "image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+  "traces": {
+    "stable": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_local/tobymao__sqlglot-4415/attempt_1/resources.json",
+    "bursty": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/empirical_study_20260305_full/runs/study_pytorch_ignite_20260305_170357_retry/swebench/resources.json",
+    "high_memory": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/batch_swebench_18tasks/Medical_Bio_Hard/attempt_1/resources.json"
+  },
+  "replay": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py"
+}

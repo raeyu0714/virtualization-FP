@@ -1,0 +1,89 @@
+{
+  "files": 227,
+  "valid": 227,
+  "invalid": 0,
+  "terminal_zero": 56,
+  "unique_hashes": 227,
+  "duplicate_groups": {},
+  "categories": {
+    "all_images_haiku": 55,
+    "all_images_local": 113,
+    "batch_swebench_18tasks": 23,
+    "branchfs_motivation": 18,
+    "empirical_study_20260305_full": 4,
+    "replays": 13,
+    "sweb.eval.x86_64.encode_1776_starlette-1147_20260204_031139": 1
+  },
+  "distributions": {
+    "all": {
+      "sample_count": 70245,
+      "weighted_mean_bytes": 217337073.07708734,
+      "p50_bytes": 215000000.0,
+      "p90_bytes": 262700000.0,
+      "p99_bytes": 476400000.0,
+      "max_bytes": 4059999999.9999995
+    },
+    "all_images_haiku": {
+      "sample_count": 6404,
+      "weighted_mean_bytes": 216117958.93191755,
+      "p50_bytes": 197200000.0,
+      "p90_bytes": 273200000.0,
+      "p99_bytes": 475300000.0,
+      "max_bytes": 2076000000.0
+    },
+    "all_images_local": {
+      "sample_count": 51080,
+      "weighted_mean_bytes": 217623456.08848864,
+      "p50_bytes": 216500000.0,
+      "p90_bytes": 233700000.0,
+      "p99_bytes": 428300000.0,
+      "max_bytes": 2041000000.0
+    },
+    "batch_swebench_18tasks": {
+      "sample_count": 7619,
+      "weighted_mean_bytes": 247431759.679748,
+      "p50_bytes": 234400000.0,
+      "p90_bytes": 298800000.0,
+      "p99_bytes": 529799999.99999994,
+      "max_bytes": 4059999999.9999995
+    },
+    "branchfs_motivation": {
+      "sample_count": 833,
+      "weighted_mean_bytes": 320822655.8223289,
+      "p50_bytes": 323800000.0,
+      "p90_bytes": 357800000.0,
+      "p99_bytes": 398500000.0,
+      "max_bytes": 739800000.0
+    },
+    "empirical_study_20260305_full": {
+      "sample_count": 1374,
+      "weighted_mean_bytes": 392457445.77874815,
+      "p50_bytes": 333100000.0,
+      "p90_bytes": 656100000.0,
+      "p99_bytes": 770100000.0,
+      "max_bytes": 853900000.0
+    },
+    "replays": {
+      "sample_count": 2762,
+      "weighted_mean_bytes": 12276270.999275887,
+      "p50_bytes": 118800.0,
+      "p90_bytes": 67060000.0,
+      "p99_bytes": 96620000.0,
+      "max_bytes": 192100000.0
+    },
+    "sweb.eval.x86_64.encode_1776_starlette-1147_20260204_031139": {
+      "sample_count": 173,
+      "weighted_mean_bytes": 237258450.86705202,
+      "p50_bytes": 245800000.0,
+      "p90_bytes": 257200000.0,
+      "p99_bytes": 292800000.0,
+      "max_bytes": 300100000.0
+    }
+  },
+  "representative_paths": {
+    "stable": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/replays/DevOps_Build_Easy/resources.json",
+    "bursty": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/branchfs_motivation/smoke_new_20260304_223156/swebench/resources.json",
+    "high_memory": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/batch_swebench_18tasks/Medical_Bio_Hard/attempt_1/resources.json",
+    "mixed": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/batch_swebench_18tasks/Medical_Bio_Hard/attempt_1/resources.json"
+  }
+}

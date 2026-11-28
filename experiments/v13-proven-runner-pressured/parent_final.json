@@ -1,0 +1,25 @@
+{
+  "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-91529b858abb.slice",
+  "memory_current": 290816,
+  "memory_peak": 1363148800,
+  "memory_max": "1363148800",
+  "memory_swap_current": 0,
+  "memory_swap_peak": 0,
+  "memory_swap_max": "0",
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 55,
+    "oom": 2,
+    "oom_kill": 2,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  },
+  "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1662\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1662",
+  "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1085\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1085",
+  "cpu_stat": "usage_usec 1407318\nuser_usec 390410\nsystem_usec 1016907\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 247\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+  "pids_current": "0",
+  "pids_peak": 8,
+  "cpu_max": "200000 100000",
+  "pids_max": "96"
+}

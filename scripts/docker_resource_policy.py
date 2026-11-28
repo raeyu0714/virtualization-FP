@@ -49,7 +49,7 @@ def create_parent_envelope(run_id, budget_mb, concurrency, pids_per_container):
     memory_max = budget_mb * 1024 * 1024
     cpu_quota_usec = max(1, concurrency * 50) * 10000
     content = ("[Unit]\nDescription=ARSB bounded experiment envelope\n\n[Slice]\n"
-               f"MemoryMax={memory_max}\nCPUQuota={max(1, concurrency * 50)}%\n"
+               f"MemoryMax={memory_max}\nMemorySwapMax=0\nCPUQuota={max(1, concurrency * 50)}%\n"
                f"TasksMax={tasks_max}\n")
     installed = subprocess.run(["sudo", "-n", "tee", str(unit_path)], input=content,
                                capture_output=True, text=True, timeout=20, check=False)
@@ -65,7 +65,7 @@ def create_parent_envelope(run_id, budget_mb, concurrency, pids_per_container):
     started = _systemctl("start", unit)
     if started.returncode:
         raise RuntimeError(f"start parent slice failed: {started.stderr.strip()}")
-    show = _systemctl("show", unit, "--property=ControlGroup,MemoryMax,CPUQuotaPerSecUSec,TasksMax", "--no-pager")
+    show = _systemctl("show", unit, "--property=ControlGroup,MemoryMax,MemorySwapMax,CPUQuotaPerSecUSec,TasksMax", "--no-pager")
     if show.returncode:
         raise RuntimeError(f"inspect parent slice failed: {show.stderr.strip()}")
     return {"unit": unit, "unit_path": str(unit_path), "properties": show.stdout}
@@ -88,8 +88,8 @@ def admission(tasks, budget, concurrency):
     if budget <= 0 or concurrency <= 0:
         raise ValueError("budget and concurrency must be positive")
     result = list(tasks)
-    if any(len(task) != 3 or task[2] <= 0 for task in result):
-        raise ValueError("tasks must have positive memory requests")
+    if any(len(task) < 3 or task[2] <= 0 for task in result):
+        raise ValueError("tasks must have at least (id, seconds, memory) and positive memory requests")
     oversized = [task[0] for task in result if task[2] > budget]
     if oversized:
         raise ValueError(f"task memory request exceeds budget: {oversized}")
@@ -97,11 +97,31 @@ def admission(tasks, budget, concurrency):
 
 
 def docker_argv(name, task, arm, limits):
-    _, seconds, memory = task
+    _, seconds, memory = task[:3]
     if limits.get("trace_replay"):
-        cmd = ["python3", "-I", "/replay/trace_replay.py", "/trace/resources.json",
+        trace = task[3] if len(task) > 3 else limits["trace_path"]
+        role = task[4] if len(task) > 4 else limits.get("trace_role", "trace")
+        output_name = f"{role}.json"
+        cmd = ["python3", "-I", "/replay/trace_replay.py", f"/trace/{Path(trace).name}",
                "--speed", str(limits["trace_speed"]), "--base-memory-mb", str(limits["trace_base_mb"]),
-               "--name", limits.get("trace_role", "trace"), "--output", "/tmp/replay.json"]
+               "--name", role, "--output", f"/out/{output_name}"]
+    elif limits.get("workload", "cpu") in {"real_repo", "mixed_real", "mixed_pressure"}:
+        code = ('DEPS=/shared-cache; test -d "$DEPS" || DEPS=/wheelhouse; '
+                'PRIVATE_DEPS=/tmp/private-wheelhouse; mkdir -p "$PRIVATE_DEPS"; '
+                'python3 -m pip install --no-index --find-links="$DEPS" pytest==8.3.4; '
+                'gcc -O2 -Wall /agentcgroup/agentcg/scheduler/eval/workload/latency_test.c -o /tmp/latency_test; '
+                'git -c safe.directory=/work -C /work status --short >/dev/null; '
+                'find /work -maxdepth 2 -type f | head -n 1 >/dev/null; '
+                'if [ "${ARSB_PRESSURE_MB:-0}" -gt 0 ]; then '
+                'pressure_started_unix=$(date +%s.%N); '
+                'dd if=/dev/zero of=/tmp/pressure bs=1048576 count="$ARSB_PRESSURE_MB" status=none; '
+                'sleep "${ARSB_PRESSURE_HOLD_SECONDS:-1}"; rm -f /tmp/pressure; '
+                'pressure_released_unix=$(date +%s.%N); fi; '
+                'printf "__ARSB_METRICS__ cpu_usec=%s memory_peak_bytes=%s pids_peak=%s\\n" '
+                '"$(cat /sys/fs/cgroup/cpu.stat 2>/dev/null | awk \'$1=="usage_usec"{print $2; exit}\')" '
+                '"$(cat /sys/fs/cgroup/memory.peak 2>/dev/null || printf 0)" '
+                '"$(cat /sys/fs/cgroup/pids.peak 2>/dev/null || printf 0)"')
+        cmd = ["sh", "-c", code]
     elif limits.get("workload", "cpu") == "memory":
         amount = max(1, memory - 24)
         code = (f"dd if=/dev/zero of=/tmp/working-set bs=1048576 count={amount} status=none && "
@@ -126,15 +146,18 @@ def docker_argv(name, task, arm, limits):
     if limits.get("parent_slice"):
         args += ["--cgroup-parent", limits["parent_slice"]]
     if limits.get("trace_replay"):
-        args += ["--mount", f"type=bind,src={limits['trace_mount']},dst=/trace,readonly",
+        trace_file = Path(task[3] if len(task) > 3 else limits["trace_path"]).resolve()
+        role = task[4] if len(task) > 4 else limits.get("trace_role", "trace")
+        args += ["--mount", f"type=bind,src={trace_file},dst=/trace/{trace_file.name},readonly",
                  "--mount", f"type=bind,src={limits['replay_mount']},dst=/replay,readonly",
-                 "--mount", f"type=bind,src={limits['trace_output_mount']},dst=/out",
-                 "--tmpfs", "/tmp:rw,exec,nosuid,nodev,size=160m,mode=1777"]
+                 "--mount", f"type=bind,src={limits['trace_output_mount']},dst=/out"]
     elif limits.get("workload") in {"real_repo", "mixed_real", "mixed_pressure"}:
         args += ["--mount", f"type=bind,src={limits['repo_mount']},dst=/work,readonly",
                  "--tmpfs", "/tmp:rw,exec,nosuid,nodev,size=160m,mode=1777",
                  "--mount", f"type=bind,src={limits['pytest_mount']},dst=/opt/pytest,readonly"]
         if limits.get("workload") in {"mixed_real", "mixed_pressure"}:
+            if limits.get("mixed_pressure"):
+                args += ["-e", f"ARSB_PRESSURE_MB={limits.get('pressure_mb', 40)}", "-e", f"ARSB_PRESSURE_HOLD_SECONDS={limits.get('pressure_hold_seconds', 1)}"]
             args += ["--mount", f"type=bind,src={limits['wheelhouse_mount']},dst=/wheelhouse,readonly",
                      "--mount", f"type=bind,src={limits['pip_mount']},dst=/bootstrap/pip,readonly",
                      "--mount", f"type=bind,src={limits['c_source_mount']},dst=/agentcgroup/agentcg/scheduler/eval/workload/latency_test.c,readonly"]
@@ -242,6 +265,110 @@ def _wait_live_snapshot(name, timeout=0.5, interval=0.05, sampler=None, limits=N
         time.sleep(interval)
 
 
+def _host_mem_available_bytes():
+    try:
+        values = dict(line.split(":", 1) for line in Path("/proc/meminfo").read_text().splitlines() if ":" in line)
+        return int(values["MemAvailable"].split()[0]) * 1024
+    except (OSError, KeyError, ValueError):
+        return None
+
+
+def _container_running(name):
+    state = subprocess.run(["sudo", "-n", "docker", "inspect", "--format", "{{.State.Running}}", name],
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=5, check=False)
+    return state.returncode == 0 and state.stdout.strip() == "true"
+
+
+def _record_trace_sample(limits, name, task, trace_samples):
+    available = _host_mem_available_bytes()
+    parent_sample = _parent_snapshot(limits)
+    child = _container_cgroup(name)
+    # Docker's PID/cgroup becomes visible just after `run -d`; tolerate only
+    # that bounded startup race, while still failing closed for a live worker.
+    if child is None and _container_running(name):
+        deadline = time.monotonic() + limits.get("cgroup_startup_timeout", 0.5)
+        while child is None and time.monotonic() < deadline:
+            time.sleep(0.05)
+            child = _container_cgroup(name)
+    child_sample = None
+    verification = None
+    if child is not None:
+        try:
+            child_sample = _CGROUP.snapshot(child)
+            child_sample["cpu_max"] = (child / "cpu.max").read_text().strip()
+            if limits.get("parent_cgroup"):
+                verification = _verify_container_limits(name, Path(limits["parent_cgroup"]), task[2])
+        except (OSError, ValueError):
+            pass
+    sample = {"sampled_at_unix": time.time(), "host_mem_available_bytes": available,
+              "parent": parent_sample, "worker": child_sample,
+              "container_limits": verification, "psi_is_diagnostic": True}
+    trace_samples.append(sample)
+    reserve = limits.get("host_reserve_bytes", 8 * 1024**3)
+    if available is None or available < reserve:
+        return True, "host MemAvailable unavailable or below reserve", available
+    expected_parent = limits.get("expected_parent_limits")
+    if limits.get("parent_cgroup") and not parent_sample.get("available"):
+        return True, f"parent cgroup snapshot unavailable: {parent_sample.get('reason')}", available
+    if expected_parent:
+        actual_parent = {key: parent_sample.get(key) for key in expected_parent}
+        if actual_parent != expected_parent:
+            return True, f"parent cgroup limits mismatch: expected={expected_parent}, actual={actual_parent}", available
+    if parent_sample.get("available") and (
+            parent_sample.get("memory_events", {}).get("oom", 0) > 0 or
+            parent_sample.get("memory_events", {}).get("oom_kill", 0) > 0):
+        return True, "parent cgroup OOM event", available
+    if _container_running(name) and (child is None or (limits.get("parent_cgroup") and
+                         (verification is None or not verification.get("verified")))):
+        return True, f"worker cgroup ancestry/limits unverifiable: {verification}", available
+    return False, None, available
+
+
+def _container_cgroup(name):
+    inspected = subprocess.run(["sudo", "-n", "docker", "inspect", "--format", "{{.State.Pid}}", name],
+                               stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=5, check=False)
+    if inspected.returncode or not inspected.stdout.strip().isdigit():
+        return None
+    try:
+        rows = Path(f"/proc/{inspected.stdout.strip()}/cgroup").read_text().splitlines()
+        relative = next(row.split(":", 2)[2].lstrip("/") for row in rows if row.startswith("0::"))
+        path = (Path("/sys/fs/cgroup") / relative).resolve(strict=True)
+        root = Path("/sys/fs/cgroup").resolve(strict=True)
+        return path if path != root and root in path.parents else None
+    except (OSError, StopIteration):
+        return None
+
+
+def _verify_container_limits(name, parent, memory_mb, cpus="100000 100000", pids="32"):
+    child = _container_cgroup(name)
+    if child is None or parent not in child.parents:
+        return {"verified": False, "reason": "container cgroup escaped or unavailable", "cgroup": str(child) if child else None}
+    try:
+        snapshot = _CGROUP.snapshot(child)
+        snapshot["cpu_max"] = (child / "cpu.max").read_text().strip()
+    except (OSError, ValueError) as exc:
+        return {"verified": False, "reason": str(exc), "cgroup": str(child)}
+    expected = {"memory_max_bytes": memory_mb * 1024 * 1024,
+                "memory_swap_max_bytes": 0, "cpu_max": cpus, "pids_max": int(pids)}
+    actual = {key: snapshot.get(key) for key in expected}
+    ok = actual == expected
+    return {"verified": ok, "cgroup": str(child), "expected": expected, "actual": actual}
+
+
+def _safety_abort(limits, name, trace_samples):
+    runtime = limits.get("runtime", {})
+    available = _host_mem_available_bytes()
+    reserve = limits.get("host_reserve_bytes", 8 * 1024**3)
+    breach = available is None or available < reserve
+    trace_samples.append({"sampled_at_unix": time.time(), "host_mem_available_bytes": available,
+                          "psi_is_diagnostic": True})
+    if breach:
+        runtime.setdefault("abort_event", threading.Event()).set()
+        subprocess.run(["sudo", "-n", "docker", "kill", name], stdin=subprocess.DEVNULL,
+                       capture_output=True, text=True, timeout=5, check=False)
+    return breach, available, {}
+
+
 def _run_one(rep, task, arm, limits):
     name = f"{PROJECT}-{limits['run_id']}-{rep}-{task[0]}"
     gate = Path(limits["gate"]) if limits.get("gate") else None
@@ -251,6 +378,12 @@ def _run_one(rep, task, arm, limits):
     runtime = limits.get("runtime")
     if runtime is not None:
         with runtime["lock"]:
+            if runtime["abort_event"].is_set():
+                return {"run_id": limits["run_id"], "arm": arm, "repeat": rep, "task": task[0],
+                        "task_id": f"r{rep}-t{task[0]}", "memory_request_mb": task[2],
+                        "reservation_mb": task[2], "exit_code": -1, "error": "safety abort before launch",
+                        "started_at_unix": time.time(), "ended_at_unix": time.time(), "queue_seconds": 0.0,
+                        "elapsed_seconds": 0.0, "trace_cgroup_samples": []}
             runtime["active"] += 1
             runtime["reserved_mb"] += task[2]
             runtime["peak_active"] = max(runtime["peak_active"], runtime["active"])
@@ -303,16 +436,23 @@ def _run_one(rep, task, arm, limits):
                                                   logs.stdout, logs.stderr)
         else:
             if limits.get("trace_replay"):
-                launched = subprocess.run(["sudo", "-n", "docker", "run", "-d", *cmd[2:cmd.index(IMAGE)], IMAGE, *cmd[cmd.index(IMAGE) + 1:]],
-                                          stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10, check=False)
+                image_index = cmd.index(IMAGE)
+                docker_cmd = ["sudo", "-n", "docker", "run", *cmd[2:image_index], "-d", IMAGE, *cmd[image_index + 1:]]
+                launched = subprocess.run(docker_cmd, stdin=subprocess.DEVNULL,
+                                          capture_output=True, text=True, timeout=10, check=False)
                 if launched.returncode:
                     run = launched
                 else:
                     deadline = time.monotonic() + limits.get("task_timeout", 120)
                     trace_dir = Path(limits["trace_output_mount"])
                     while time.monotonic() < deadline:
-                        snap = _sample_live(name, limits)
-                        trace_samples.append({"sampled_at_unix": time.time(), **snap})
+                        breached, breach_reason, available = _record_trace_sample(limits, name, task, trace_samples)
+                        if breached:
+                            runtime["abort_event"].set()
+                            subprocess.run(["sudo", "-n", "docker", "kill", name], stdin=subprocess.DEVNULL,
+                                           capture_output=True, text=True, timeout=5, check=False)
+                            error = f"safety abort: {breach_reason}; host_mem_available={available}"
+                            break
                         state = subprocess.run(["sudo", "-n", "docker", "inspect", "--format", "{{.State.Running}}", name],
                                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=5, check=False)
                         if state.returncode or state.stdout.strip() != "true":
@@ -327,9 +467,12 @@ def _run_one(rep, task, arm, limits):
                     logs = subprocess.run(["sudo", "-n", "docker", "logs", name], stdin=subprocess.DEVNULL,
                                           capture_output=True, text=True, timeout=10, check=False)
                     if limits.get("trace_replay"):
-                        subprocess.run(["sudo", "-n", "docker", "cp", f"{name}:/tmp/replay.json",
-                                        str(Path(limits["trace_output_mount"]) / "replay.json")],
-                                       stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10, check=False)
+                        trace = task[3] if len(task) > 3 else limits["trace_path"]
+                        role = task[4] if len(task) > 4 else limits.get("trace_role", "trace")
+                        destination = Path(limits["trace_output_mount"]) / f"{role}.json"
+                        output_file = destination.resolve()
+                        if not output_file.is_file() or output_file.stat().st_size == 0:
+                            error = f"replay output missing or empty: {output_file}"
                     run = subprocess.CompletedProcess(docker_cmd, int(wait.stdout.strip()) if wait.returncode == 0 and wait.stdout.strip().isdigit() else -1,
                                                       logs.stdout, logs.stderr)
             else:
@@ -370,7 +513,9 @@ def _run_one(rep, task, arm, limits):
             "task_id": f"r{rep}-t{task[0]}", "memory_request_mb": task[2],
             "configured_cap_mb": task[2] if arm != "linux_default" else None,
             "configured_swap_mb": task[2] if arm != "linux_default" else None,
-            "budget_mb": limits.get("budget_mb"), "reservation_mb": task[2],
+            "parent_cgroup": limits.get("parent_cgroup"),
+            "reservation_semantics": "fixed-concurrency-overcommit" if arm == "fixed_concurrency" else "hard-container-cap-budget",
+            "host_reserve_bytes": limits.get("host_reserve_bytes"),
             "limits": {"memory_mb": task[2] if arm != "linux_default" else None,
                        "swap_mb": task[2] if arm != "linux_default" else None,
                        "cpus": limits["cpus"] if arm != "linux_default" else None,
@@ -413,12 +558,28 @@ def dispatch(tasks, repeats, arm, concurrency, budget, limits):
     runtime = {"lock": threading.Lock(), "active": 0, "reserved_mb": 0,
                "peak_active": 0, "peak_reserved_mb": 0, "decisions": [],
                "feedback_paused": False, "last_feedback_unix": 0.0,
-               "parent_current_high_seen": False}
+               "parent_current_high_seen": False, "abort_event": threading.Event()}
     limits = dict(limits, budget_mb=budget, runtime=runtime,
-                  live_feedback=(arm in {"feedback", "adaptive_feedback"}), sample_interval=0.25)
+                  live_feedback=(arm in {"feedback", "adaptive_feedback"}), sample_interval=0.25,
+                  host_reserve_bytes=limits.get("host_reserve_bytes", 8 * 1024**3))
+    aborted = False
+    abort_reason = None
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=policy_concurrency)
     try:
         while pending or active:
+            if runtime["abort_event"].is_set() and not aborted:
+                aborted = True
+                pending.sort(key=lambda item: (item[0], item[1][0]))
+                abort_reason = "safety abort before launch"
+                for rep, task in pending:
+                    records.append({"run_id": limits["run_id"], "arm": arm, "repeat": rep,
+                                    "task": task[0], "task_id": f"r{rep}-t{task[0]}",
+                                    "memory_request_mb": task[2], "reservation_mb": task[2],
+                                    "exit_code": -1, "error": abort_reason,
+                                    "started_at_unix": time.time(), "ended_at_unix": time.time(),
+                                    "queue_seconds": max(0.0, time.time() - pending_since[(rep, task[0])]),
+                                    "elapsed_seconds": 0.0, "trace_cgroup_samples": []})
+                pending.clear()
             launched = True
             while pending and len(active) < policy_concurrency and launched:
                 launched = False
@@ -480,13 +641,19 @@ def dispatch(tasks, repeats, arm, concurrency, budget, limits):
                         launched = False
                         break
                 for pos, (rep, task) in enumerate(pending):
+                    if runtime["abort_event"].is_set():
+                        launched = False
+                        break
                     declared = task[2]
                     # Hard-budget mode reserves the full Docker memory cap.  Feedback
                     # measurements are diagnostic only: using a smaller observed peak
                     # could admit overlapping containers whose configured caps exceed
                     # the budget (the failure captured in feedback-cap-invariant-v1).
                     need = declared
-                    if not active or active_memory + need <= budget:
+                    if runtime["abort_event"].is_set():
+                        launched = False
+                        break
+                    if arm == "fixed_concurrency" or not active or active_memory + need <= budget:
                         pending.pop(pos)
                         task_limits = dict(limits)
                         task_limits.pop("gate", None)
@@ -509,6 +676,10 @@ def dispatch(tasks, repeats, arm, concurrency, budget, limits):
                         active_memory += need
                         launched = True
                         break
+            if pending and runtime["abort_event"].is_set():
+                # Re-enter the outer loop to materialize pending tasks as aborted
+                # before waiting on active workers; do not busy-spin on an event.
+                continue
             if active:
                 poll_interval = limits.get("sample_interval", 0.25) if pending and arm in {"feedback", "adaptive_feedback"} else None
                 done, _ = concurrent.futures.wait(
@@ -574,6 +745,8 @@ def main(argv=None):
     p.add_argument("--shared-cache", type=Path, default=ROOT / "experiments" / "mixed-shared-wheelhouse",
                    help="prepared read-only shared wheelhouse path for shared mode")
     p.add_argument("--trace", type=Path)
+    p.add_argument("--trace-manifest", type=Path, help="JSON list of {role,trace,memory_mb} entries for multitrace scheduling")
+    p.add_argument("--parent-swap-max", type=int, default=0, choices=(0,), help="parent swap limit; only zero swap is supported for bounded trace replay")
     p.add_argument("--replay", type=Path, default=ROOT / "tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py")
     p.add_argument("--trace-role", default="trace")
     p.add_argument("--trace-speed", type=float, default=10.0)
@@ -582,8 +755,10 @@ def main(argv=None):
                    help="prepare shared wheelhouse inside output and record its cost")
     a = p.parse_args(argv)
     if not 5 <= a.repeats <= 20 and not a.trace: p.error("repeats must be 5..20")
+    if a.trace and a.trace_manifest:
+        p.error("use only one of --trace or --trace-manifest")
     if a.trace and (a.agents not in (None, 1) or a.concurrency != 1):
-        p.error("trace fidelity pilot requires exactly one worker and concurrency 1")
+        p.error("single-trace fidelity pilot requires one worker and concurrency 1")
     if a.trace and a.budget_mb < max(512, int(a.trace_base_mb + 384)):
         p.error("trace fidelity pilot budget is below declared worker reservation")
     if not (64 <= a.budget_mb <= 8192 or a.workload in {"real_repo", "mixed_real", "mixed_pressure"}) or not 1 <= a.concurrency <= 16 or not 1 <= a.pressure_mb <= 96 or not 0.1 <= a.pressure_hold_seconds <= 10: p.error("budget, pressure, hold, or concurrency outside safe bounds")
@@ -600,10 +775,44 @@ def main(argv=None):
               "budget_mb": a.budget_mb, "pressure_mb": a.pressure_mb,
               "pressure_hold_seconds": a.pressure_hold_seconds,
               "workload": "mixed_real" if a.workload == "mixed_pressure" else a.workload}
-    if a.trace:
+    if a.trace_manifest and not a.replay.is_file():
+        p.error("--replay must be an existing file")
+    if a.trace_manifest:
+        try:
+            entries = json.loads(a.trace_manifest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            p.error(f"cannot read --trace-manifest: {exc}")
+        if not isinstance(entries, list) or len(entries) < 2:
+            p.error("--trace-manifest must contain at least two trace entries")
+        tasks = []
+        roles = set()
+        for index, entry in enumerate(entries):
+            if not isinstance(entry, dict) or not all(k in entry for k in ("role", "trace", "memory_mb")):
+                p.error("each trace manifest entry requires role, trace, and memory_mb")
+            role = entry["role"]
+            if not isinstance(role, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", role) or role in roles:
+                p.error("manifest roles must be unique safe identifiers")
+            roles.add(role)
+            try:
+                memory_mb = int(entry["memory_mb"])
+            except (TypeError, ValueError):
+                p.error("manifest memory_mb values must be positive integers")
+            trace = Path(entry["trace"]).resolve()
+            if not trace.is_file():
+                p.error(f"trace not found: {trace}")
+            tasks.append((index, 1, memory_mb, str(trace), role))
+        if len({task[2] for task in tasks}) != 1:
+            p.error("multitrace policy runs require a common per-worker cap")
+        if any(task[2] <= 0 or task[2] > a.budget_mb for task in tasks):
+            p.error("each per-worker cap must be positive and <= parent budget")
+        limits.update(trace_replay=True, trace_manifest=str(a.trace_manifest.resolve()), trace_path=str(tasks[0][3]),
+                      replay_mount=str(a.replay.resolve().parent), trace_speed=a.trace_speed,
+                      trace_base_mb=a.trace_base_mb, workload="trace", trace_output_mount=str(out.resolve()))
+        a.repeats = 1
+    elif a.trace:
         if not a.trace.is_file() or not a.replay.is_file():
             p.error("--trace and --replay must be existing files")
-        limits.update(trace_replay=True, trace_mount=str(a.trace.resolve().parent),
+        limits.update(trace_mount=str(a.trace.resolve().parent), trace_path=str(a.trace.resolve()),
                       replay_mount=str(a.replay.resolve().parent), trace_speed=a.trace_speed,
                       trace_base_mb=a.trace_base_mb, trace_role=a.trace_role, workload="trace",
                       trace_output_mount=str(out.resolve()))
@@ -643,11 +852,29 @@ def main(argv=None):
             for path in (limits["wheelhouse_mount"], limits["pip_mount"], limits["c_source_mount"]):
                 if not Path(path).exists():
                     p.error(f"mixed workload input unavailable: {path}")
-    tasks = ([(0, 1, max(512, int(a.trace_base_mb + 384)))] if a.trace else
+    if a.trace_manifest and not a.replay.is_file():
+        p.error("--replay must be an existing file")
+    tasks = tasks if a.trace_manifest else ([(0, 1, max(512, int(a.trace_base_mb + 384)))] if a.trace else
              MIXED_PRESSURE_TASKS if a.workload == "mixed_pressure" else MIXED_REAL_TASKS if a.workload == "mixed_real" else REAL_REPO_TASKS if a.workload == "real_repo" else TASKS)
-    if a.trace:
-        a.repeats = 1
-        limits.update(task_timeout=120, trace_replay=True)
+    if a.trace or a.trace_manifest:
+        limits.update(task_timeout=180, trace_replay=True)
+        if not a.trace_manifest and a.budget_mb < tasks[0][2]:
+            p.error("budget must reserve the single trace container cap")
+        if len({task[2] for task in tasks}) != 1:
+            p.error("matched trace policy comparisons require one common per-worker cap")
+        limits["memory"] = tasks[0][2]
+        limits["pids"] = 32
+        limits["cpus"] = 1.0
+    if a.trace_manifest:
+        if any(task[2] > a.budget_mb for task in tasks):
+            p.error("each per-worker cap must be <= parent budget")
+        if len({task[2] for task in tasks}) != 1:
+            p.error("multitrace policy runs require a common per-worker cap")
+    if a.trace or a.trace_manifest:
+        limits["trace_memory"] = tasks[0][2]
+        limits["memory"] = tasks[0][2]
+        limits["pids"] = 32
+        limits["cpus"] = 1.0
     if a.agents is not None:
         if a.workload not in {"mixed_real", "mixed_pressure", "memory"} and not a.trace:
             p.error("--agents scaling is restricted to mixed_real, mixed_pressure, or memory")
@@ -661,12 +888,49 @@ def main(argv=None):
         p.error("total scheduled tasks must be <= 320")
     schedule = admission(tasks, a.budget_mb, a.concurrency)
     print(json.dumps({"mode": "run" if a.run else "dry-run", "arm": a.arm,
-                      "workload": a.workload, "reservation_semantics": "hard-container-cap-budget",
+                      "workload": a.workload,
+                      "reservation_semantics": ("fixed-concurrency-overcommit"
+                                                 if a.arm == "fixed_concurrency"
+                                                 else "hard-container-cap-budget"),
                       "tasks": len(schedule) * a.repeats, "repeats": a.repeats,
                       "planned_concurrency": a.concurrency, "budget_mb": a.budget_mb,
                       "image": IMAGE}))
     if not a.run:
         return 0
+    if a.trace or a.trace_manifest:
+        available = _host_mem_available_bytes()
+        reserve = 8 * 1024**3
+        if available is None or available < a.budget_mb * 1024 * 1024 + reserve:
+            print(f"host headroom insufficient: available={available}, required={a.budget_mb * 1024 * 1024 + reserve}", file=sys.stderr)
+            return 2
+    if a.trace or a.trace_manifest:
+        for path, permission in ((ROOT, "--x"), (ROOT / "experiments", "--x"), (out, "rwx")):
+            acl_out = subprocess.run(["sudo", "-n", "setfacl", "-m", f"u:65534:{permission}", str(path)],
+                                     stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10, check=False)
+            if acl_out.returncode:
+                raise RuntimeError(f"grant dedicated output access to container uid failed for {path}: {acl_out.stderr.strip()}")
+    limits["host_mem_available_initial_bytes"] = available if a.trace or a.trace_manifest else None
+    limits["host_reserve_bytes"] = 8 * 1024**3
+    (out / "condition.json").write_text(json.dumps({
+        "run_id": run_id, "arm": a.arm, "reservation_semantics": (
+            "fixed-concurrency-overcommit" if a.arm == "fixed_concurrency" else "hard-container-cap-budget"),
+        "tasks": [{"task": task[0], "arrival_index": index,
+                   "trace": task[3] if len(task) > 3 else None,
+                   "role": task[4] if len(task) > 4 else None,
+                   "memory_cap_mb": task[2]} for index, task in enumerate(tasks)],
+        "replay": str(a.replay.resolve()) if a.trace or a.trace_manifest else None,
+        "trace_speed": a.trace_speed if a.trace or a.trace_manifest else None,
+        "trace_base_mb": a.trace_base_mb if a.trace or a.trace_manifest else None,
+        "parent_budget_mb": a.budget_mb, "parent_swap_max": a.parent_swap_max,
+        "parent_cpu_quota": f"{max(1, a.concurrency * 50)}%",
+        "parent_tasks_max": max(64, a.concurrency * limits["pids"] + 16),
+        "worker_memory_mb": tasks[0][2] if a.trace or a.trace_manifest else None,
+        "worker_swap_mb": tasks[0][2] if a.trace or a.trace_manifest else None,
+        "worker_cpu_quota": limits["cpus"], "worker_pids_max": limits["pids"],
+        "host_reserve_bytes": limits["host_reserve_bytes"],
+        "host_mem_available_initial_bytes": limits.get("host_mem_available_initial_bytes"),
+        "output_directory": str(out.resolve()),
+    }, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
     if os.geteuid() != 0 and subprocess.run(["sudo", "-n", "true"], stdin=subprocess.DEVNULL,
                                             capture_output=True).returncode != 0:
         print("Docker execution requires sudo -n; no password prompt will be attempted", file=sys.stderr)
@@ -674,9 +938,19 @@ def main(argv=None):
     parent = None
     try:
         parent = create_parent_envelope(run_id, a.budget_mb, a.concurrency, limits["pids"])
+        parent_cgroup = _parent_control_group(parent["properties"])
+        live_parent = _parent_snapshot({"parent_cgroup": parent_cgroup})
+        if not live_parent.get("available"):
+            raise RuntimeError(f"parent cgroup unavailable for fail-closed policy: {live_parent}")
+        limits["parent_cgroup"] = parent_cgroup
         limits["parent_slice"] = parent["unit"]
-        limits["parent_cgroup"] = _parent_control_group(parent["properties"])
-        (out / "parent_envelope.json").write_text(json.dumps(parent, sort_keys=True) + "\n", encoding="utf-8")
+        limits["parent_limits_snapshot"] = live_parent
+        limits["expected_parent_limits"] = {
+            "memory_max_bytes": a.budget_mb * 1024 * 1024,
+            "memory_swap_max_bytes": 0,
+            "pids_max": max(64, a.concurrency * limits["pids"] + 16),
+        }
+        (out / "parent_envelope.json").write_text(json.dumps({**parent, "live_snapshot": live_parent}, sort_keys=True) + "\n", encoding="utf-8")
         records = dispatch(schedule, a.repeats, a.arm, a.concurrency, a.budget_mb, limits)
         decisions = records[0].get("scheduler_decisions", []) if records else []
         with (out / "schedule.jsonl").open("x", encoding="utf-8") as f:
@@ -690,6 +964,10 @@ def main(argv=None):
         print(f"experiment interrupted: {exc}", file=sys.stderr)
         return 1
     finally:
+        if a.trace or a.trace_manifest:
+            for path in (out, ROOT / "experiments", ROOT):
+                subprocess.run(["sudo", "-n", "setfacl", "-x", "u:65534", str(path)],
+                               stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10, check=False)
         if parent:
             try:
                 remove_parent_envelope(parent)

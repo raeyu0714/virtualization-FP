@@ -1,0 +1,35 @@
+{
+  "arm": "fixed_concurrency",
+  "host_mem_available_initial_bytes": 25360789504,
+  "host_reserve_bytes": 8589934592,
+  "output_directory": "/workspace/projects/agent-resource-sandbox/experiments/v13-multitrace-fixed-512-repaired",
+  "parent_budget_mb": 768,
+  "parent_cpu_quota": "100%",
+  "parent_swap_max": 0,
+  "parent_tasks_max": 80,
+  "replay": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+  "reservation_semantics": "fixed-concurrency-overcommit",
+  "run_id": "873a09473d87",
+  "tasks": [
+    {
+      "arrival_index": 0,
+      "memory_cap_mb": 512,
+      "role": "dask",
+      "task": 0,
+      "trace": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1/resources.json"
+    },
+    {
+      "arrival_index": 1,
+      "memory_cap_mb": 512,
+      "role": "github3",
+      "task": 1,
+      "trace": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json"
+    }
+  ],
+  "trace_base_mb": 100.0,
+  "trace_speed": 50.0,
+  "worker_cpu_quota": 1.0,
+  "worker_memory_mb": 512,
+  "worker_pids_max": 32,
+  "worker_swap_mb": 512
+}\n

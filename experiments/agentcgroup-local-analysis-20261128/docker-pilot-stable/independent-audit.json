@@ -1,0 +1,19 @@
+{
+  "audit_time_utc": "2026-11-28T13:04:54.022173+00:00",
+  "scope": "docker-pilot-stable only; not a formal baseline",
+  "docker_process_exit": 0,
+  "docker_oom_killed": false,
+  "trace_reported_samples": 2440,
+  "result_copy_rc": 1,
+  "result_copy_error": "Error response from daemon: Could not find the file /tmp/replay.json in container arsb-native-docker-b0a9e4f452cf\n",
+  "replay_json_present": false,
+  "requested_parent_memory_mb": 768,
+  "systemd_readback": "ControlGroup=/arsb.slice/arsb-native.slice/arsb-native-docker.slice/arsb-native-docker-b0a9e4f452cf.slice\nCPUQuotaPerSecUSec=infinity\nMemoryMax=infinity\nMemorySwapMax=infinity\nTasksMax=infinity\n",
+  "parent_limit_verified": false,
+  "issues": [
+    "Required replay result was written to container tmpfs and absent at docker cp after process exit; latency JSON is not retained.",
+    "Recorded systemd parent MemoryMax/MemorySwapMax/CPUQuota/TasksMax are infinity; requested 768M cap and swap zero not verified and must not be used as a controlled parent.",
+    "No child live cgroup samples are present in pilot result; container settings are not a live ancestry readback."
+  ],
+  "interpretation": "Preserve as invalid pilot; process exit 0 is not formal acceptance. Repair parent unit file naming and verify exact cgroup values while live; retain output in writable persistent mount or copy before tmpfs unmount. Do not rerun single-trace workloads merely to fill missing metrics."
+}

@@ -1,0 +1,14 @@
+{
+  "label": "stable-corrected",
+  "arm": "bounded",
+  "image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+  "trace": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_local/tobymao__sqlglot-4415/attempt_1/resources.json",
+  "replay": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py",
+  "speed": 50.0,
+  "base_memory_mb": 100,
+  "budget_mb": 768,
+  "worker_memory_mb": 640,
+  "swap_limit": 0,
+  "swap_note": "explicitly disabled for controlled run; paper does not specify swap",
+  "systemd_properties": "ControlGroup=/arsb.slice/arsb-native.slice/arsb-native-docker.slice/arsb-native-docker-0cef06dc827a.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=805306368\nMemorySwapMax=0\nTasksMax=96\n"
+}

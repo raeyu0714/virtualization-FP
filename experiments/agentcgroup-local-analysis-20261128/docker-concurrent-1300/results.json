@@ -1,0 +1,1474 @@
+{
+  "condition": {
+    "parent_mib": 1300,
+    "worker_mib": 1300,
+    "speed": 50,
+    "base_mib": 100,
+    "base_is_synthetic": true,
+    "swap_max": 0,
+    "paper_swap": "unspecified",
+    "cpu_quota": "200% parent, 100% each worker",
+    "pids_parent": 96,
+    "pids_worker": 32,
+    "timeout_seconds": 120,
+    "systemd_properties": "ControlGroup=/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice\nCPUQuotaPerSecUSec=2s\nMemoryMax=1363148800\nMemorySwapMax=0\nTasksMax=96\n",
+    "image": "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+    "traces": {
+      "dask": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1/resources.json",
+      "github3a": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json",
+      "github3b": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1/resources.json"
+    },
+    "replay": "/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test/trace_replay.py"
+  },
+  "workers": [
+    {
+      "role": "dask",
+      "name": "arsb-agentcg-66e3ac7c4b73-dask",
+      "argv": [
+        "sudo",
+        "-n",
+        "docker",
+        "run",
+        "--pull=never",
+        "--name",
+        "arsb-agentcg-66e3ac7c4b73-dask",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user",
+        "65534:65534",
+        "--cgroup-parent",
+        "arsb-agentcg-66e3ac7c4b73.slice",
+        "--mount",
+        "type=bind,src=/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/dask__dask-11628/attempt_1,dst=/trace,readonly",
+        "--mount",
+        "type=bind,src=/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test,dst=/replay,readonly",
+        "--mount",
+        "type=bind,src=/workspace/projects/agent-resource-sandbox/experiments/agentcgroup-local-analysis-20261128/docker-concurrent-1300,dst=/out",
+        "--tmpfs",
+        "/tmp:rw,exec,nosuid,nodev,size=160m,mode=1777",
+        "--memory",
+        "1300m",
+        "--memory-swap",
+        "1300m",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "32",
+        "-d",
+        "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+        "python3",
+        "-I",
+        "/replay/trace_replay.py",
+        "/trace/resources.json",
+        "--speed",
+        "50",
+        "--base-memory-mb",
+        "100",
+        "--name",
+        "dask",
+        "--output",
+        "/out/dask.json"
+      ],
+      "launch_at": 1795872787.6619434,
+      "launch_rc": 0,
+      "launch_err": "",
+      "exit_code": 0,
+      "wait_error": "",
+      "stdout": "",
+      "stderr": "[dask] Loading trace from /trace/resources.json\n[dask] Trace: 95 samples, 98s, avg=198MB, max=321MB\n[dask] Allocating 100MB base memory...\n[dask] Base memory allocated\n[dask] Starting trace replay (95 samples, 50.0x speed)\n[dask] Progress: 9%, mem=240.0MB\n[dask] Progress: 18%, mem=263.0MB\n[dask] Progress: 28%, mem=298.2MB\n[dask] Progress: 37%, mem=290.1MB\n[dask] Progress: 47%, mem=383.1MB\n[dask] Progress: 56%, mem=295.6MB\n[dask] Progress: 66%, mem=296.9MB\n[dask] Progress: 75%, mem=302.2MB\n[dask] Progress: 85%, mem=302.3MB\n[dask] Progress: 94%, mem=309.1MB\n[dask] Completed in 2.02s, peak=421MB, OOM=0\n[dask] Results saved to /out/dask.json\n",
+      "timed_out": false,
+      "result_exists": true
+    },
+    {
+      "role": "github3a",
+      "name": "arsb-agentcg-66e3ac7c4b73-github3a",
+      "argv": [
+        "sudo",
+        "-n",
+        "docker",
+        "run",
+        "--pull=never",
+        "--name",
+        "arsb-agentcg-66e3ac7c4b73-github3a",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user",
+        "65534:65534",
+        "--cgroup-parent",
+        "arsb-agentcg-66e3ac7c4b73.slice",
+        "--mount",
+        "type=bind,src=/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1,dst=/trace,readonly",
+        "--mount",
+        "type=bind,src=/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test,dst=/replay,readonly",
+        "--mount",
+        "type=bind,src=/workspace/projects/agent-resource-sandbox/experiments/agentcgroup-local-analysis-20261128/docker-concurrent-1300,dst=/out",
+        "--tmpfs",
+        "/tmp:rw,exec,nosuid,nodev,size=160m,mode=1777",
+        "--memory",
+        "1300m",
+        "--memory-swap",
+        "1300m",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "32",
+        "-d",
+        "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+        "python3",
+        "-I",
+        "/replay/trace_replay.py",
+        "/trace/resources.json",
+        "--speed",
+        "50",
+        "--base-memory-mb",
+        "100",
+        "--name",
+        "github3a",
+        "--output",
+        "/out/github3a.json"
+      ],
+      "launch_at": 1795872787.6620288,
+      "launch_rc": 0,
+      "launch_err": "",
+      "exit_code": 0,
+      "wait_error": "",
+      "stdout": "",
+      "stderr": "[github3a] Loading trace from /trace/resources.json\n[github3a] Trace: 100 samples, 103s, avg=211MB, max=306MB\n[github3a] Allocating 100MB base memory...\n[github3a] Base memory allocated\n[github3a] Starting trace replay (100 samples, 50.0x speed)\n[github3a] Progress: 10%, mem=294.5MB\n[github3a] Progress: 20%, mem=264.5MB\n[github3a] Progress: 30%, mem=268.6MB\n[github3a] Progress: 40%, mem=345.8MB\n[github3a] Progress: 50%, mem=304.5MB\n[github3a] Progress: 60%, mem=398.7MB\n[github3a] Progress: 70%, mem=306.8MB\n[github3a] Progress: 80%, mem=405.5MB\n[github3a] Progress: 90%, mem=308.3MB\n[github3a] Completed in 2.11s, peak=406MB, OOM=0\n[github3a] Results saved to /out/github3a.json\n",
+      "timed_out": false,
+      "result_exists": true
+    },
+    {
+      "role": "github3b",
+      "name": "arsb-agentcg-66e3ac7c4b73-github3b",
+      "argv": [
+        "sudo",
+        "-n",
+        "docker",
+        "run",
+        "--pull=never",
+        "--name",
+        "arsb-agentcg-66e3ac7c4b73-github3b",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user",
+        "65534:65534",
+        "--cgroup-parent",
+        "arsb-agentcg-66e3ac7c4b73.slice",
+        "--mount",
+        "type=bind,src=/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/experiments/all_images_haiku/sigmavirus24__github3.py-673/attempt_1,dst=/trace,readonly",
+        "--mount",
+        "type=bind,src=/workspace/projects/agent-resource-sandbox/tools/third_party/agentcgroup/agentcg/memcg/multi_tenant_test,dst=/replay,readonly",
+        "--mount",
+        "type=bind,src=/workspace/projects/agent-resource-sandbox/experiments/agentcgroup-local-analysis-20261128/docker-concurrent-1300,dst=/out",
+        "--tmpfs",
+        "/tmp:rw,exec,nosuid,nodev,size=160m,mode=1777",
+        "--memory",
+        "1300m",
+        "--memory-swap",
+        "1300m",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "32",
+        "-d",
+        "rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0",
+        "python3",
+        "-I",
+        "/replay/trace_replay.py",
+        "/trace/resources.json",
+        "--speed",
+        "50",
+        "--base-memory-mb",
+        "100",
+        "--name",
+        "github3b",
+        "--output",
+        "/out/github3b.json"
+      ],
+      "launch_at": 1795872787.6620853,
+      "launch_rc": 0,
+      "launch_err": "",
+      "exit_code": 0,
+      "wait_error": "",
+      "stdout": "",
+      "stderr": "[github3b] Loading trace from /trace/resources.json\n[github3b] Trace: 100 samples, 103s, avg=211MB, max=306MB\n[github3b] Allocating 100MB base memory...\n[github3b] Base memory allocated\n[github3b] Starting trace replay (100 samples, 50.0x speed)\n[github3b] Progress: 10%, mem=294.5MB\n[github3b] Progress: 20%, mem=264.5MB\n[github3b] Progress: 30%, mem=268.6MB\n[github3b] Progress: 40%, mem=345.8MB\n[github3b] Progress: 50%, mem=304.5MB\n[github3b] Progress: 60%, mem=398.7MB\n[github3b] Progress: 70%, mem=306.8MB\n[github3b] Progress: 80%, mem=405.5MB\n[github3b] Progress: 90%, mem=308.3MB\n[github3b] Completed in 2.11s, peak=406MB, OOM=0\n[github3b] Results saved to /out/github3b.json\n",
+      "timed_out": false,
+      "result_exists": true
+    }
+  ],
+  "samples": [
+    {
+      "at": 1795872788.115081,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 918077440,
+        "memory_peak": 918077440,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=432\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=432",
+        "cpu_stat": "usage_usec 432217\nuser_usec 124350\nsystem_usec 307867\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 4\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 281788416,
+            "memory_peak": 350564352,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=179\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=179",
+            "cpu_stat": "usage_usec 161440\nuser_usec 46259\nsystem_usec 115180\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 3\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 315695104,
+            "memory_peak": 318431232,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=12\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=12",
+            "cpu_stat": "usage_usec 137666\nuser_usec 41502\nsystem_usec 96164\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 317902848,
+            "memory_peak": 317902848,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=156\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=156",
+            "cpu_stat": "usage_usec 132134\nuser_usec 37320\nsystem_usec 94814\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872788.2963543,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 897773568,
+        "memory_peak": 926511104,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=462\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=462",
+        "cpu_stat": "usage_usec 453097\nuser_usec 125581\nsystem_usec 327515\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 6\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 286818304,
+            "memory_peak": 350564352,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=199\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=199",
+            "cpu_stat": "usage_usec 165657\nuser_usec 46259\nsystem_usec 119397\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 5\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 282820608,
+            "memory_peak": 319102976,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=24\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=24",
+            "cpu_stat": "usage_usec 149255\nuser_usec 42203\nsystem_usec 107051\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 4\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 319115264,
+            "memory_peak": 319115264,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=177\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=177",
+            "cpu_stat": "usage_usec 134111\nuser_usec 38031\nsystem_usec 96079\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 4\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872788.4749923,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 890941440,
+        "memory_peak": 926511104,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=499\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=499",
+        "cpu_stat": "usage_usec 482379\nuser_usec 130644\nsystem_usec 351735\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 8\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 301023232,
+            "memory_peak": 350564352,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=221\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=221",
+            "cpu_stat": "usage_usec 179947\nuser_usec 48447\nsystem_usec 131500\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 6\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 293117952,
+            "memory_peak": 319102976,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=53\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=53",
+            "cpu_stat": "usage_usec 153767\nuser_usec 42311\nsystem_usec 111455\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 6\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 287256576,
+            "memory_peak": 319377408,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=197\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=197",
+            "cpu_stat": "usage_usec 144831\nuser_usec 38954\nsystem_usec 105876\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 5\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872788.6591623,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 951214080,
+        "memory_peak": 1016016896,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=525\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=525",
+        "cpu_stat": "usage_usec 551340\nuser_usec 148630\nsystem_usec 402709\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 10\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 331431936,
+            "memory_peak": 350564352,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=235\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=235",
+            "cpu_stat": "usage_usec 191646\nuser_usec 49649\nsystem_usec 141997\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 8\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 297697280,
+            "memory_peak": 357867520,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=65\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=65",
+            "cpu_stat": "usage_usec 180025\nuser_usec 47052\nsystem_usec 132973\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 8\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 293457920,
+            "memory_peak": 319377408,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=208\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=208",
+            "cpu_stat": "usage_usec 147419\nuser_usec 39843\nsystem_usec 107576\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 7\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872788.8419523,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 976830464,
+        "memory_peak": 1110175744,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=558\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=558",
+        "cpu_stat": "usage_usec 668828\nuser_usec 175479\nsystem_usec 493349\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 12\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 353710080,
+            "memory_peak": 460718080,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=257\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=257",
+            "cpu_stat": "usage_usec 280665\nuser_usec 70663\nsystem_usec 210001\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 10\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 311103488,
+            "memory_peak": 374505472,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=91\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=91",
+            "cpu_stat": "usage_usec 208274\nuser_usec 57910\nsystem_usec 150364\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 10\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 311078912,
+            "memory_peak": 358207488,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=216\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=216",
+            "cpu_stat": "usage_usec 179055\nuser_usec 46753\nsystem_usec 132302\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 9\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872789.0245311,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 1102909440,
+        "memory_peak": 1110175744,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=595\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=595",
+        "cpu_stat": "usage_usec 734989\nuser_usec 190256\nsystem_usec 544732\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 13\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 353271808,
+            "memory_peak": 460718080,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=257\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=257",
+            "cpu_stat": "usage_usec 281258\nuser_usec 70813\nsystem_usec 210445\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 12\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 373055488,
+            "memory_peak": 374505472,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=123\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=123",
+            "cpu_stat": "usage_usec 228735\nuser_usec 62012\nsystem_usec 166723\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 11\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 322473984,
+            "memory_peak": 374779904,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=234\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=234",
+            "cpu_stat": "usage_usec 206900\nuser_usec 50730\nsystem_usec 156170\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 11\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872789.2024648,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 1210601472,
+        "memory_peak": 1210601472,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=632\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=632",
+        "cpu_stat": "usage_usec 769904\nuser_usec 199234\nsystem_usec 570670\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 15\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 353271808,
+            "memory_peak": 460718080,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=257\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=257",
+            "cpu_stat": "usage_usec 281909\nuser_usec 71464\nsystem_usec 210445\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 12\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 430170112,
+            "memory_peak": 430170112,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=165\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=165",
+            "cpu_stat": "usage_usec 248077\nuser_usec 68119\nsystem_usec 179957\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 13\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 427053056,
+            "memory_peak": 427053056,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=263\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=263",
+            "cpu_stat": "usage_usec 239822\nuser_usec 58711\nsystem_usec 181111\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 13\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872789.380449,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 1021480960,
+        "memory_peak": 1210601472,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=670\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=670",
+        "cpu_stat": "usage_usec 780520\nuser_usec 200390\nsystem_usec 580130\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 17\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 353271808,
+            "memory_peak": 460718080,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=257\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=257",
+            "cpu_stat": "usage_usec 282247\nuser_usec 71802\nsystem_usec 210445\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 12\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 334061568,
+            "memory_peak": 430170112,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=190\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=190",
+            "cpu_stat": "usage_usec 252411\nuser_usec 68191\nsystem_usec 184219\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 15\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 334094336,
+            "memory_peak": 429936640,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=288\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=288",
+            "cpu_stat": "usage_usec 245632\nuser_usec 59667\nsystem_usec 185964\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 14\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872789.5609553,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 1189777408,
+        "memory_peak": 1210601472,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=693\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=693",
+        "cpu_stat": "usage_usec 835529\nuser_usec 209634\nsystem_usec 625894\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 19\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 353218560,
+            "memory_peak": 460718080,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=257\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=257",
+            "cpu_stat": "usage_usec 282983\nuser_usec 72538\nsystem_usec 210445\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 13\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 435249152,
+            "memory_peak": 435249152,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=204\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=204",
+            "cpu_stat": "usage_usec 284661\nuser_usec 72182\nsystem_usec 212479\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 17\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 400416768,
+            "memory_peak": 429936640,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=310\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=310",
+            "cpu_stat": "usage_usec 267537\nuser_usec 64646\nsystem_usec 202891\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 16\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872789.7400403,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 1089183744,
+        "memory_peak": 1224118272,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=733\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=733",
+        "cpu_stat": "usage_usec 855232\nuser_usec 213054\nsystem_usec 642177\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 21\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "3",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-0a52d6d9cdd09d1d0db28e6f35050bf6ef354508658688bda028c664d0d4e2ec.scope",
+            "memory_current": 353218560,
+            "memory_peak": 460718080,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=257\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=257",
+            "cpu_stat": "usage_usec 283672\nuser_usec 72915\nsystem_usec 210756\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 15\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 334184448,
+            "memory_peak": 435511296,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=239\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=239",
+            "cpu_stat": "usage_usec 289679\nuser_usec 72182\nsystem_usec 217497\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 19\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 401674240,
+            "memory_peak": 435544064,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=329\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=329",
+            "cpu_stat": "usage_usec 281223\nuser_usec 67812\nsystem_usec 213411\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 18\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872789.922661,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 675106816,
+        "memory_peak": 1224118272,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=747\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=747",
+        "cpu_stat": "usage_usec 882921\nuser_usec 216963\nsystem_usec 665957\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 22\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "2",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": null,
+          "snapshot": null,
+          "running": false
+        },
+        "github3a": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-64f10441b96107b986d166ec4a8221a038ca55ff1890ae5c530a0792585bd85d.scope",
+            "memory_current": 339644416,
+            "memory_peak": 435511296,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=283",
+            "cpu_stat": "usage_usec 292232\nuser_usec 73058\nsystem_usec 219174\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 20\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        },
+        "github3b": {
+          "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+          "snapshot": {
+            "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice/docker-77cbf4ceaeedae2ccad409053c5bbf5bf325feee6e55e26cd2bfb012da2a2661.scope",
+            "memory_current": 333570048,
+            "memory_peak": 435544064,
+            "memory_max": "1363148800",
+            "memory_swap_current": 0,
+            "memory_swap_peak": 0,
+            "memory_swap_max": "0",
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0,
+              "sock_throttled": 0
+            },
+            "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+            "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=345\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=345",
+            "cpu_stat": "usage_usec 285110\nuser_usec 68545\nsystem_usec 216564\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 20\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "pids_current": "1",
+            "pids_peak": 6
+          },
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872790.1055076,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 1507328,
+        "memory_peak": 1224118272,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=791\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=791",
+        "cpu_stat": "usage_usec 931607\nuser_usec 225113\nsystem_usec 706493\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 24\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "0",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": null,
+          "snapshot": null,
+          "running": false
+        },
+        "github3a": {
+          "cgroup": null,
+          "snapshot": null,
+          "running": false
+        },
+        "github3b": {
+          "cgroup": null,
+          "snapshot": null,
+          "running": true
+        }
+      }
+    },
+    {
+      "at": 1795872790.2863152,
+      "parent": {
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-agentcg.slice/arsb-agentcg-66e3ac7c4b73.slice",
+        "memory_current": 577536,
+        "memory_peak": 1224118272,
+        "memory_max": "1363148800",
+        "memory_swap_current": 0,
+        "memory_swap_peak": 0,
+        "memory_swap_max": "0",
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=791\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=791",
+        "cpu_stat": "usage_usec 931607\nuser_usec 225113\nsystem_usec 706493\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 26\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids_current": "0",
+        "pids_peak": 8
+      },
+      "workers": {
+        "dask": {
+          "cgroup": null,
+          "snapshot": null,
+          "running": false
+        },
+        "github3a": {
+          "cgroup": null,
+          "snapshot": null,
+          "running": false
+        },
+        "github3b": {
+          "cgroup": null,
+          "snapshot": null,
+          "running": false
+        }
+      }
+    }
+  ],
+  "timeout_roles": [],
+  "makespan_s": 2.962709903717041,
+  "success_count": 3,
+  "throughput_success_s": 1.0125850972150456
+}
