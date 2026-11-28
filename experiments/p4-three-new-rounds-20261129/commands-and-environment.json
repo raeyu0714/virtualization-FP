@@ -1,0 +1,34 @@
+{
+  "build_argv": [
+    "sh",
+    "-ceu",
+    "cmake -S /src -B /work/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_TESTING=ON -DENABLE_BENCHMARKS=OFF -DDEPS=LOCAL -DCCACHE_DEV_MODE=OFF -DWARNINGS_AS_ERRORS=OFF -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache && cmake --build /work/build --parallel 4"
+  ],
+  "test_argv": [
+    "ctest",
+    "--test-dir",
+    "/work/build",
+    "--output-on-failure"
+  ],
+  "environment": [
+    "CCACHE_DIR=/cache",
+    "CCACHE_BASEDIR=/src",
+    "CCACHE_NODIRECT=1",
+    "CCACHE_TEMPDIR=/tmp",
+    "CCACHE_STATSLOG=/work/ccache-stats.log"
+  ],
+  "stats_argv": [
+    "ccache",
+    "--show-stats",
+    "--show-log-stats"
+  ],
+  "docker_limits": [
+    "--cpus=4",
+    "--memory=4g",
+    "--memory-swap=4g",
+    "--pids-limit=512"
+  ],
+  "image": "sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff",
+  "source_revision": "14cda36b68ca5df18f78837e2f0a771009bdbb53",
+  "seed_cache_path": "/workspace/projects/agent-resource-sandbox/experiments/p4-shared-cache-minimal-20261129/attempt-20261129T022202/seed-cache"
+}

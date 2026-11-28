@@ -1,0 +1,607 @@
+[
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o CMakeFiles/ccache.dir/src/ccache/main.cpp.o -c /src/src/ccache/main.cpp",
+  "file": "/src/src/ccache/main.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -O3 -DNDEBUG -std=c++20 -o src/third_party/cxxurl/CMakeFiles/dep_cxxurl.dir/cxxurl/url.cpp.o -c /src/src/third_party/cxxurl/cxxurl/url.cpp",
+  "file": "/src/src/third_party/cxxurl/cxxurl/url.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/cc -O3 -DNDEBUG -std=c99 -o src/third_party/win32-compat/CMakeFiles/win32_compat.dir/win32/mktemp.c.o -c /src/src/third_party/win32-compat/win32/mktemp.c",
+  "file": "/src/src/third_party/win32-compat/win32/mktemp.c"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/cc -O3 -DNDEBUG -include /work/build/config.h -std=c99 -o src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3.c.o -c /src/src/third_party/blake3/blake3/blake3.c",
+  "file": "/src/src/third_party/blake3/blake3/blake3.c"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/cc -O3 -DNDEBUG -include /work/build/config.h -std=c99 -o src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_dispatch.c.o -c /src/src/third_party/blake3/blake3/blake3_dispatch.c",
+  "file": "/src/src/third_party/blake3/blake3/blake3_dispatch.c"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/cc -O3 -DNDEBUG -include /work/build/config.h -std=c99 -o src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_portable.c.o -c /src/src/third_party/blake3/blake3/blake3_portable.c",
+  "file": "/src/src/third_party/blake3/blake3/blake3_portable.c"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/cc -O3 -DNDEBUG -msse2 -o src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_sse2_x86-64_unix.S.o -c /src/src/third_party/blake3/blake3/blake3_sse2_x86-64_unix.S",
+  "file": "/src/src/third_party/blake3/blake3/blake3_sse2_x86-64_unix.S"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/cc -O3 -DNDEBUG -msse4.1 -o src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_sse41_x86-64_unix.S.o -c /src/src/third_party/blake3/blake3/blake3_sse41_x86-64_unix.S",
+  "file": "/src/src/third_party/blake3/blake3/blake3_sse41_x86-64_unix.S"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/cc -O3 -DNDEBUG -mavx2 -o src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_avx2_x86-64_unix.S.o -c /src/src/third_party/blake3/blake3/blake3_avx2_x86-64_unix.S",
+  "file": "/src/src/third_party/blake3/blake3/blake3_avx2_x86-64_unix.S"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/cc -O3 -DNDEBUG -mavx512f -mavx512vl -o src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_avx512_x86-64_unix.S.o -c /src/src/third_party/blake3/blake3/blake3_avx512_x86-64_unix.S",
+  "file": "/src/src/third_party/blake3/blake3/blake3_avx512_x86-64_unix.S"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -isystem /src/src/third_party/fmt -O3 -DNDEBUG -include /work/build/config.h -std=c++20 -o src/third_party/fmt/CMakeFiles/dep_fmt.dir/fmt/format.cc.o -c /src/src/third_party/fmt/fmt/format.cc",
+  "file": "/src/src/third_party/fmt/fmt/format.cc"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/argprocessing.cpp.o -c /src/src/ccache/argprocessing.cpp",
+  "file": "/src/src/ccache/argprocessing.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/ccache.cpp.o -c /src/src/ccache/ccache.cpp",
+  "file": "/src/src/ccache/ccache.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/compopt.cpp.o -c /src/src/ccache/compopt.cpp",
+  "file": "/src/src/ccache/compopt.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/config.cpp.o -c /src/src/ccache/config.cpp",
+  "file": "/src/src/ccache/config.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/context.cpp.o -c /src/src/ccache/context.cpp",
+  "file": "/src/src/ccache/context.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/depfile.cpp.o -c /src/src/ccache/depfile.cpp",
+  "file": "/src/src/ccache/depfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/execute.cpp.o -c /src/src/ccache/execute.cpp",
+  "file": "/src/src/ccache/execute.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/hash.cpp.o -c /src/src/ccache/hash.cpp",
+  "file": "/src/src/ccache/hash.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/hashutil.cpp.o -c /src/src/ccache/hashutil.cpp",
+  "file": "/src/src/ccache/hashutil.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/language.cpp.o -c /src/src/ccache/language.cpp",
+  "file": "/src/src/ccache/language.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/progressbar.cpp.o -c /src/src/ccache/progressbar.cpp",
+  "file": "/src/src/ccache/progressbar.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/version.cpp.o -c /work/build/src/ccache/version.cpp",
+  "file": "/work/build/src/ccache/version.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/inodecache.cpp.o -c /src/src/ccache/inodecache.cpp",
+  "file": "/src/src/ccache/inodecache.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/signalhandler.cpp.o -c /src/src/ccache/signalhandler.cpp",
+  "file": "/src/src/ccache/signalhandler.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/compiler/clang.cpp.o -c /src/src/ccache/compiler/clang.cpp",
+  "file": "/src/src/ccache/compiler/clang.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/compiler/msvc.cpp.o -c /src/src/ccache/compiler/msvc.cpp",
+  "file": "/src/src/ccache/compiler/msvc.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/atomicfile.cpp.o -c /src/src/ccache/core/atomicfile.cpp",
+  "file": "/src/src/ccache/core/atomicfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/cacheentry.cpp.o -c /src/src/ccache/core/cacheentry.cpp",
+  "file": "/src/src/ccache/core/cacheentry.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/common.cpp.o -c /src/src/ccache/core/common.cpp",
+  "file": "/src/src/ccache/core/common.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/filerecompressor.cpp.o -c /src/src/ccache/core/filerecompressor.cpp",
+  "file": "/src/src/ccache/core/filerecompressor.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/mainoptions.cpp.o -c /src/src/ccache/core/mainoptions.cpp",
+  "file": "/src/src/ccache/core/mainoptions.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/manifest.cpp.o -c /src/src/ccache/core/manifest.cpp",
+  "file": "/src/src/ccache/core/manifest.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/result.cpp.o -c /src/src/ccache/core/result.cpp",
+  "file": "/src/src/ccache/core/result.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/resultextractor.cpp.o -c /src/src/ccache/core/resultextractor.cpp",
+  "file": "/src/src/ccache/core/resultextractor.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/resultinspector.cpp.o -c /src/src/ccache/core/resultinspector.cpp",
+  "file": "/src/src/ccache/core/resultinspector.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/resultretriever.cpp.o -c /src/src/ccache/core/resultretriever.cpp",
+  "file": "/src/src/ccache/core/resultretriever.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/statistics.cpp.o -c /src/src/ccache/core/statistics.cpp",
+  "file": "/src/src/ccache/core/statistics.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/statisticscounters.cpp.o -c /src/src/ccache/core/statisticscounters.cpp",
+  "file": "/src/src/ccache/core/statisticscounters.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/statslog.cpp.o -c /src/src/ccache/core/statslog.cpp",
+  "file": "/src/src/ccache/core/statslog.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/core/types.cpp.o -c /src/src/ccache/core/types.cpp",
+  "file": "/src/src/ccache/core/types.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/storage/local/localstorage.cpp.o -c /src/src/ccache/storage/local/localstorage.cpp",
+  "file": "/src/src/ccache/storage/local/localstorage.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/storage/local/statsfile.cpp.o -c /src/src/ccache/storage/local/statsfile.cpp",
+  "file": "/src/src/ccache/storage/local/statsfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/storage/local/util.cpp.o -c /src/src/ccache/storage/local/util.cpp",
+  "file": "/src/src/ccache/storage/local/util.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/storage/remote/client.cpp.o -c /src/src/ccache/storage/remote/client.cpp",
+  "file": "/src/src/ccache/storage/remote/client.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/storage/remote/filestorage.cpp.o -c /src/src/ccache/storage/remote/filestorage.cpp",
+  "file": "/src/src/ccache/storage/remote/filestorage.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/storage/remote/helper.cpp.o -c /src/src/ccache/storage/remote/helper.cpp",
+  "file": "/src/src/ccache/storage/remote/helper.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/storage/remote/remotestorage.cpp.o -c /src/src/ccache/storage/remote/remotestorage.cpp",
+  "file": "/src/src/ccache/storage/remote/remotestorage.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/storage/storage.cpp.o -c /src/src/ccache/storage/storage.cpp",
+  "file": "/src/src/ccache/storage/storage.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/args.cpp.o -c /src/src/ccache/util/args.cpp",
+  "file": "/src/src/ccache/util/args.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/assertions.cpp.o -c /src/src/ccache/util/assertions.cpp",
+  "file": "/src/src/ccache/util/assertions.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/bytes.cpp.o -c /src/src/ccache/util/bytes.cpp",
+  "file": "/src/src/ccache/util/bytes.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/configreader.cpp.o -c /src/src/ccache/util/configreader.cpp",
+  "file": "/src/src/ccache/util/configreader.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/cpu.cpp.o -c /src/src/ccache/util/cpu.cpp",
+  "file": "/src/src/ccache/util/cpu.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/direntry.cpp.o -c /src/src/ccache/util/direntry.cpp",
+  "file": "/src/src/ccache/util/direntry.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/environment.cpp.o -c /src/src/ccache/util/environment.cpp",
+  "file": "/src/src/ccache/util/environment.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/error.cpp.o -c /src/src/ccache/util/error.cpp",
+  "file": "/src/src/ccache/util/error.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/exec.cpp.o -c /src/src/ccache/util/exec.cpp",
+  "file": "/src/src/ccache/util/exec.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/file.cpp.o -c /src/src/ccache/util/file.cpp",
+  "file": "/src/src/ccache/util/file.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/filelock.cpp.o -c /src/src/ccache/util/filelock.cpp",
+  "file": "/src/src/ccache/util/filelock.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/filesystem.cpp.o -c /src/src/ccache/util/filesystem.cpp",
+  "file": "/src/src/ccache/util/filesystem.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/lockfile.cpp.o -c /src/src/ccache/util/lockfile.cpp",
+  "file": "/src/src/ccache/util/lockfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/logging.cpp.o -c /src/src/ccache/util/logging.cpp",
+  "file": "/src/src/ccache/util/logging.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/longlivedlockfilemanager.cpp.o -c /src/src/ccache/util/longlivedlockfilemanager.cpp",
+  "file": "/src/src/ccache/util/longlivedlockfilemanager.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/memorymap.cpp.o -c /src/src/ccache/util/memorymap.cpp",
+  "file": "/src/src/ccache/util/memorymap.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/path.cpp.o -c /src/src/ccache/util/path.cpp",
+  "file": "/src/src/ccache/util/path.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/process.cpp.o -c /src/src/ccache/util/process.cpp",
+  "file": "/src/src/ccache/util/process.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/string.cpp.o -c /src/src/ccache/util/string.cpp",
+  "file": "/src/src/ccache/util/string.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/temporaryfile.cpp.o -c /src/src/ccache/util/temporaryfile.cpp",
+  "file": "/src/src/ccache/util/temporaryfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/texttable.cpp.o -c /src/src/ccache/util/texttable.cpp",
+  "file": "/src/src/ccache/util/texttable.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/threadpool.cpp.o -c /src/src/ccache/util/threadpool.cpp",
+  "file": "/src/src/ccache/util/threadpool.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/time.cpp.o -c /src/src/ccache/util/time.cpp",
+  "file": "/src/src/ccache/util/time.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/tokenizer.cpp.o -c /src/src/ccache/util/tokenizer.cpp",
+  "file": "/src/src/ccache/util/tokenizer.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/umaskscope.cpp.o -c /src/src/ccache/util/umaskscope.cpp",
+  "file": "/src/src/ccache/util/umaskscope.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/zstd.cpp.o -c /src/src/ccache/util/zstd.cpp",
+  "file": "/src/src/ccache/util/zstd.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/ccache_framework.dir/util/unixsocketclient.cpp.o -c /src/src/ccache/util/unixsocketclient.cpp",
+  "file": "/src/src/ccache/util/unixsocketclient.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o src/ccache/CMakeFiles/test-lockfile.dir/test_lockfile.cpp.o -c /src/src/ccache/test_lockfile.cpp",
+  "file": "/src/src/ccache/test_lockfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/main.cpp.o -c /src/unittest/main.cpp",
+  "file": "/src/unittest/main.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_argprocessing.cpp.o -c /src/unittest/test_argprocessing.cpp",
+  "file": "/src/unittest/test_argprocessing.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_ccache.cpp.o -c /src/unittest/test_ccache.cpp",
+  "file": "/src/unittest/test_ccache.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_compiler_clang.cpp.o -c /src/unittest/test_compiler_clang.cpp",
+  "file": "/src/unittest/test_compiler_clang.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_compiler_msvc.cpp.o -c /src/unittest/test_compiler_msvc.cpp",
+  "file": "/src/unittest/test_compiler_msvc.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_compopt.cpp.o -c /src/unittest/test_compopt.cpp",
+  "file": "/src/unittest/test_compopt.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_compression_types.cpp.o -c /src/unittest/test_compression_types.cpp",
+  "file": "/src/unittest/test_compression_types.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_config.cpp.o -c /src/unittest/test_config.cpp",
+  "file": "/src/unittest/test_config.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_core_atomicfile.cpp.o -c /src/unittest/test_core_atomicfile.cpp",
+  "file": "/src/unittest/test_core_atomicfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_core_cacheentry.cpp.o -c /src/unittest/test_core_cacheentry.cpp",
+  "file": "/src/unittest/test_core_cacheentry.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_core_common.cpp.o -c /src/unittest/test_core_common.cpp",
+  "file": "/src/unittest/test_core_common.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_core_statistics.cpp.o -c /src/unittest/test_core_statistics.cpp",
+  "file": "/src/unittest/test_core_statistics.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_core_statisticscounters.cpp.o -c /src/unittest/test_core_statisticscounters.cpp",
+  "file": "/src/unittest/test_core_statisticscounters.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_core_statslog.cpp.o -c /src/unittest/test_core_statslog.cpp",
+  "file": "/src/unittest/test_core_statslog.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_depfile.cpp.o -c /src/unittest/test_depfile.cpp",
+  "file": "/src/unittest/test_depfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_hash.cpp.o -c /src/unittest/test_hash.cpp",
+  "file": "/src/unittest/test_hash.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_hashutil.cpp.o -c /src/unittest/test_hashutil.cpp",
+  "file": "/src/unittest/test_hashutil.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_storage_local_statsfile.cpp.o -c /src/unittest/test_storage_local_statsfile.cpp",
+  "file": "/src/unittest/test_storage_local_statsfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_storage_local_util.cpp.o -c /src/unittest/test_storage_local_util.cpp",
+  "file": "/src/unittest/test_storage_local_util.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_args.cpp.o -c /src/unittest/test_util_args.cpp",
+  "file": "/src/unittest/test_util_args.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_bitset.cpp.o -c /src/unittest/test_util_bitset.cpp",
+  "file": "/src/unittest/test_util_bitset.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_bytes.cpp.o -c /src/unittest/test_util_bytes.cpp",
+  "file": "/src/unittest/test_util_bytes.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_configreader.cpp.o -c /src/unittest/test_util_configreader.cpp",
+  "file": "/src/unittest/test_util_configreader.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_conversion.cpp.o -c /src/unittest/test_util_conversion.cpp",
+  "file": "/src/unittest/test_util_conversion.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_direntry.cpp.o -c /src/unittest/test_util_direntry.cpp",
+  "file": "/src/unittest/test_util_direntry.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_environment.cpp.o -c /src/unittest/test_util_environment.cpp",
+  "file": "/src/unittest/test_util_environment.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_exec.cpp.o -c /src/unittest/test_util_exec.cpp",
+  "file": "/src/unittest/test_util_exec.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_expected.cpp.o -c /src/unittest/test_util_expected.cpp",
+  "file": "/src/unittest/test_util_expected.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_file.cpp.o -c /src/unittest/test_util_file.cpp",
+  "file": "/src/unittest/test_util_file.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_filesystem.cpp.o -c /src/unittest/test_util_filesystem.cpp",
+  "file": "/src/unittest/test_util_filesystem.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_lockfile.cpp.o -c /src/unittest/test_util_lockfile.cpp",
+  "file": "/src/unittest/test_util_lockfile.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_path.cpp.o -c /src/unittest/test_util_path.cpp",
+  "file": "/src/unittest/test_util_path.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_string.cpp.o -c /src/unittest/test_util_string.cpp",
+  "file": "/src/unittest/test_util_string.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_texttable.cpp.o -c /src/unittest/test_util_texttable.cpp",
+  "file": "/src/unittest/test_util_texttable.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_threadpool.cpp.o -c /src/unittest/test_util_threadpool.cpp",
+  "file": "/src/unittest/test_util_threadpool.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_tokenizer.cpp.o -c /src/unittest/test_util_tokenizer.cpp",
+  "file": "/src/unittest/test_util_tokenizer.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_xxh3_128.cpp.o -c /src/unittest/test_util_xxh3_128.cpp",
+  "file": "/src/unittest/test_util_xxh3_128.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_xxh3_64.cpp.o -c /src/unittest/test_util_xxh3_64.cpp",
+  "file": "/src/unittest/test_util_xxh3_64.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_util_zstd.cpp.o -c /src/unittest/test_util_zstd.cpp",
+  "file": "/src/unittest/test_util_zstd.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/testutil.cpp.o -c /src/unittest/testutil.cpp",
+  "file": "/src/unittest/testutil.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_inodecache.cpp.o -c /src/unittest/test_inodecache.cpp",
+  "file": "/src/unittest/test_inodecache.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/unittest -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -o unittest/CMakeFiles/unittest.dir/test_storage_remote_helper.cpp.o -c /src/unittest/test_storage_remote_helper.cpp",
+  "file": "/src/unittest/test_storage_remote_helper.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -std=c++20 -o test/storage/client/CMakeFiles/storage-test-client.dir/main.cpp.o -c /src/test/storage/client/main.cpp",
+  "file": "/src/test/storage/client/main.cpp"
+},
+{
+  "directory": "/work/build",
+  "command": "/usr/bin/c++ -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -std=c++20 -o test/storage/helper/CMakeFiles/ccache-storage-test.dir/main.cpp.o -c /src/test/storage/helper/main.cpp",
+  "file": "/src/test/storage/helper/main.cpp"
+}
+]
