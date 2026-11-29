@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""P4.3.0 real C++ build adapter for docker_resource_policy.dispatch."""
+import json, os, pathlib, re, shutil, subprocess, sys, time, uuid
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+import docker_resource_policy as policy
+OUT=ROOT/'experiments/p430-admission-repair-20261129'
+RUN_ID=time.strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:8]
+BASE=ROOT/'tools/third_party/ccache'
+SEED=ROOT/'experiments/p4-shared-cache-minimal-20261129/attempt-20261129T022202/seed-cache'
+PATCHDIR=ROOT/'experiments/p4-partial-cache-pilots-20261129'
+IMAGE='sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff'
+REV='14cda36b68ca5df18f78837e2f0a771009bdbb53'
+FLAGS='-G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_TESTING=ON -DENABLE_BENCHMARKS=OFF -DDEPS=LOCAL -DCCACHE_DEV_MODE=OFF -DWARNINGS_AS_ERRORS=OFF -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache'
+PATCHES={'A':'A-localized-cpp.patch','B':'B-shared-header.patch'}
+def run(argv, timeout=15): return subprocess.run(argv,stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=timeout,check=False)
+def write(p,x): p.write_text(json.dumps(x,sort_keys=True,indent=2)+'\n')
+def worker(rep,task,arm,lim):
+ role=task[3]; batch=lim['batch']; base=OUT/RUN_ID/batch/role
+ src=base/'src'; work=base/'work'; logs=base/'logs'
+ src.mkdir(parents=True); work.mkdir(); logs.mkdir()
+ work.chmod(0o777)
+ # Apply previously audited patch in reverse to a private source tree.
+ ar=subprocess.Popen(['git','-C',str(BASE),'archive',REV],stdout=subprocess.PIPE)
+ ex=subprocess.run(['tar','-x','-C',str(src)],stdin=ar.stdout,capture_output=True); ar.wait()
+ if ar.returncode or ex.returncode: raise RuntimeError('source extraction failed')
+ patch=PATCHDIR/PATCHES[role]
+ check=run(['git','-C',str(src),'apply','--reverse','--check',str(patch)])
+ if check.returncode: raise RuntimeError(f'{role} reverse patch preflight failed: {check.stderr}')
+ applied=run(['git','-C',str(src),'apply','--reverse',str(patch)])
+ if applied.returncode: raise RuntimeError(f'{role} reverse patch failed: {applied.stderr}')
+ name=f'arsb-p43-{RUN_ID}-{batch}-{role}-{uuid.uuid4().hex[:8]}'
+ cmd=['sudo','-n','docker','run','-d','--pull=never','--name',name,'--network=none','--cpus=4','--memory=4g','--memory-swap=4g','--pids-limit=512','--cgroup-parent',lim['parent_slice'],'--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--tmpfs','/tmp:rw,exec,nosuid,nodev,size=3g,mode=1777','--mount',f'type=bind,src={src},dst=/src,readonly','--mount',f'type=bind,src={work},dst=/work','--mount',f'type=bind,src={SEED},dst=/cache,readonly','--env','CCACHE_DIR=/cache','--env','CCACHE_BASEDIR=/src','--env','CCACHE_NODIRECT=1','--env','CCACHE_READONLY=true','--env','CCACHE_TEMPDIR=/tmp','--env','CCACHE_STATSLOG=/work/ccache-stats.log',IMAGE,'sh','-ceu','sleep 210']
+ t0=time.monotonic(); q=lim.get('queued_at_unix',time.time()); started=time.time(); result={'batch':batch,'worker':role,'arm':arm,'container':name,'queued_at_unix':q,'launch_started_unix':started,'queue_seconds':max(0,started-q),'argv':cmd}
+ cp=run(cmd,20)
+ if cp.returncode: result.update(exit_code=cp.returncode,error=cp.stderr); return result
+ try:
+  cg=policy._container_cgroup(name)
+  verify=policy._verify_container_limits(name, pathlib.Path(lim['parent_cgroup']),4096,cpus='400000 100000',pids='512')
+  if not verify.get('verified') or not cg or pathlib.Path(lim['parent_cgroup']) not in cg.parents: raise RuntimeError(f'cgroup isolation verification failed: {verify}')
+  result['limit_verification']=verify; result['cgroup']=str(cg)
+  deadline=lim['deadline_monotonic']; phases=[]
+  for phase,argv in [('build',['sh','-ceu',f'cmake -S /src -B /work/build {FLAGS} && cmake --build /work/build --parallel 4']),('stats',['sh','-ceu','date -Ins; ccache --show-log-stats | tee /work/ccache-log-stats.txt; date -Ins; ccache --show-stats; cat /work/ccache-stats.log']),('ctest',['ctest','--test-dir','/work/build','--output-on-failure'])]:
+   if time.monotonic()>=deadline: raise TimeoutError('240-second group deadline reached')
+   before=policy._CGROUP.snapshot(cg); begin=time.monotonic(); log=logs/f'{phase}.log'
+   proc=subprocess.Popen(['sudo','-n','docker','exec',name,*argv],stdout=log.open('wb'),stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL)
+   while proc.poll() is None:
+    avail=policy._host_mem_available_bytes()
+    subprocess.run(['sudo','-n','docker','kill',name],capture_output=True,text=True,timeout=10)
+    proc.wait(timeout=10)
+    raise RuntimeError(f'{phase} failed due to cancellation/host reserve breach')
+   if time.monotonic()>=deadline:
+    subprocess.run(['sudo','-n','docker','kill',name],capture_output=True,text=True,timeout=10)
+    proc.wait(timeout=10)
+    raise TimeoutError('240-second group deadline reached')
+   time.sleep(.5)
+   after=policy._CGROUP.snapshot(cg); row={'phase':phase,'rc':proc.returncode,'elapsed_seconds':time.monotonic()-begin,'cgroup_before':before,'cgroup_after':after,'cgroup_delta':policy._CGROUP.delta(before,after),'log':str(log)}; phases.append(row)
+   if phase=='build':
+    statslog=logs/'ccache-log-stats.log'; statslog.write_text(f'{time.strftime("%Y-%m-%dT%H:%M:%S%z")} build-finished-before-stats\n')
+    statproc=subprocess.run(['sudo','-n','docker','exec',name,'sh','-ceu','date -Ins; ccache --show-log-stats; date -Ins'],capture_output=True,text=True,timeout=20)
+    with statslog.open('a') as sf: sf.write(statproc.stdout); sf.write(statproc.stderr)
+    result['build_stats_rc']=statproc.returncode; result['build_stats_log']=str(statslog)
+    if statproc.returncode: raise RuntimeError(f'ccache log stats failed rc={statproc.returncode}')
+   if proc.returncode: raise RuntimeError(f'{phase} failed rc={proc.returncode}')
+  stats=(logs/'stats.log').read_text(errors='replace')
+  result.update(phases=phases,stats_log=str(work/'ccache-stats.log'),stats_summary=stats,ctest_passed='100% tests passed' in (logs/'ctest.log').read_text(errors='replace'),exit_code=0)
+ except Exception as exc: result.update(exit_code=1,error=repr(exc))
+ finally:
+  result['finished_unix']=time.time(); result['elapsed_seconds']=time.monotonic()-t0
+  result['cleanup']=run(['sudo','-n','docker','rm','-f',name]).returncode
+  write(base/'result.json',result)
+ return result
+def main():
+ OUT.mkdir(parents=True,exist_ok=True,mode=0o700)
+ run_dir=OUT/RUN_ID
+ run_dir.mkdir(mode=0o700)
+ assert BASE.is_dir() and SEED.is_dir() and all((PATCHDIR/v).is_file() for v in PATCHES.values())
+ assert subprocess.check_output(['git','-C',str(BASE),'rev-parse','HEAD'],text=True).strip()==REV
+ assert run(['sudo','-n','docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip()==IMAGE
+ assert policy._host_mem_available_bytes()>=8*1024**3
+ seed_hash=__import__('hashlib').sha256(b''.join(p.name.encode()+p.read_bytes() for p in sorted(SEED.rglob('*')) if p.is_file())).hexdigest()
+ arm='memory_admission'; batch=arm; begin=time.monotonic(); deadline=begin+240; runid='p43'+uuid.uuid4().hex[:8]
+ parent=policy.create_parent_envelope(runid,4096,2,512,cpu_quota_percent=400)
+ manifest={'run_id':RUN_ID,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'groups':[]}
+ try:
+  props=dict(x.split('=',1) for x in parent['properties'].splitlines() if '=' in x); pcg=(pathlib.Path('/sys/fs/cgroup')/props['ControlGroup'].lstrip('/')).resolve(strict=True)
+  snap=policy._CGROUP.snapshot(pcg); cpu_max=(pcg/'cpu.max').read_text().strip()
+  if snap.get('memory_swap_max_bytes')!=0 or snap.get('memory_max_bytes')!=4096*1024**2 or cpu_max!='400000 100000' or props.get('CPUQuotaPerSecUSec')!='4s': raise RuntimeError(f'parent isolation mismatch snapshot={snap} cpu.max={cpu_max} properties={props}')
+  limits={'run_id':runid,'memory':4096,'swap':4096,'cpus':4,'pids':512,'parent_slice':parent['unit'],'parent_cgroup':str(pcg),'batch':batch,'deadline_monotonic':deadline,'worker_runner':worker,'task_timeout':240}
+  rows=policy.dispatch([(0,1,4096,'A'),(1,1,4096,'B')],1,arm,2,4096,limits)
+  group={'arm':arm,'parent':parent,'parent_snapshot_before':snap,'parent_cpu_max':cpu_max,'deadline_seconds':240,'elapsed_seconds':time.monotonic()-begin,'dispatch_records':rows,'parent_snapshot_after':policy._CGROUP.snapshot(pcg)}
+  group['valid']=len(rows)==2 and all(r.get('exit_code')==0 and r.get('cleanup')==0 and r.get('ctest_passed') for r in rows) and any(r.get('queue_seconds',0)>0 for r in rows)
+  manifest['groups'].append(group)
+ finally:
+  policy.remove_parent_envelope(parent)
+  manifest['seed_sha256_after']=__import__('hashlib').sha256(b''.join(p.name.encode()+p.read_bytes() for p in sorted(SEED.rglob('*')) if p.is_file())).hexdigest()
+  manifest['finished_unix']=time.time(); write(run_dir/'manifest.json',manifest)
+if __name__=='__main__': main()
