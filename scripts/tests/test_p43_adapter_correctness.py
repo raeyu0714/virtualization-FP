@@ -74,8 +74,8 @@ def test_worker_timeout_before_start_does_not_kill(adapter):
 
 def test_worker_timeout_during_execution_kills_container(adapter):
     a, _, m, t = adapter; worker_setup(a,m,t); kills=[]
-    clock=iter([0,0,0,0,2,2,2,2,2,2,2,2,2,2])
-    m.setattr(a.time,"monotonic",lambda: next(clock,2))
+    clock_state={"exec_started":False}
+    m.setattr(a.time,"monotonic",lambda: 2 if clock_state["exec_started"] else 0)
     class Proc:
         stdout=None
         returncode=None
@@ -83,6 +83,7 @@ def test_worker_timeout_during_execution_kills_container(adapter):
         def wait(self, **kw): self.returncode=-9; return -9
     def popen(argv,**kwargs):
         if 'archive' in argv: return SimpleNamespace(stdout=None,returncode=0,wait=lambda **kw:0)
+        clock_state["exec_started"]=True
         return Proc()
     m.setattr(a.subprocess,"Popen",popen)
     m.setattr(a.subprocess,"run",lambda argv,*args,**kwargs: (kills.append(argv) if "kill" in argv else None) or subprocess.CompletedProcess(argv,0,"", ""))

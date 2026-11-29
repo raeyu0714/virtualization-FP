@@ -1,0 +1,9 @@
+..F............                                                          [100%]
+=================================== FAILURES ===================================
+_____________ test_worker_timeout_during_execution_kills_container _____________
+scripts/tests/test_p43_adapter_correctness.py:91: in test_worker_timeout_during_execution_kills_container
+    assert kills and result["exit_code"] != 0 and event.is_set()
+E   assert ([])
+=========================== short test summary info ============================
+FAILED scripts/tests/test_p43_adapter_correctness.py::test_worker_timeout_during_execution_kills_container
+1 failed, 14 passed in 0.53s

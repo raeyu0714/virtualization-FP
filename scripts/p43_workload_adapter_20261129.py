@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """P4.3.0 real C++ build adapter for docker_resource_policy.dispatch."""
-import json, os, pathlib, re, shutil, subprocess, sys, time, uuid
+import argparse, json, os, pathlib, re, shutil, subprocess, sys, time, uuid
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import docker_resource_policy as policy
@@ -53,11 +53,11 @@ def container_absent_result(inspect):
  return bool(re.search(r"(?:error:\s*)?no such (?:object|container):",stderr))
 
 def worker(rep,task,arm,lim):
- role=task[3]; batch=lim['batch']; base=OUT/RUN_ID/batch/role
+ role=task[3]; worker_id=task[4] if len(task)>4 else role; batch=lim['batch']; base=OUT/RUN_ID/batch/worker_id
  src=base/'src'; work=base/'work'; logs=base/'logs'
- name=f'arsb-p43-{RUN_ID}-{batch}-{role}-{uuid.uuid4().hex[:8]}'
+ name=f'arsb-p43-{RUN_ID}-{batch}-{worker_id}-{uuid.uuid4().hex[:8]}'
  t0=time.monotonic(); q=lim.get('queued_at_unix',time.time()); started=time.time()
- result={'batch':batch,'worker':role,'arm':arm,'container':name,'queued_at_unix':q,'launch_started_unix':started,'queue_seconds':max(0,started-q)}
+ result={'batch':batch,'worker':worker_id,'patch':role,'arm':arm,'container':name,'queued_at_unix':q,'launch_started_unix':started,'queue_seconds':max(0,started-q)}
  try:
   prelaunch(lim)
   src.mkdir(parents=True); work.mkdir(); logs.mkdir(); work.chmod(0o777)
@@ -69,13 +69,17 @@ def worker(rep,task,arm,lim):
   if check.returncode: raise RuntimeError(f'{role} reverse patch preflight failed: {check.stderr}')
   applied=run(['git','-C',str(src),'apply','--reverse',str(patch)])
   if applied.returncode: raise RuntimeError(f'{role} reverse patch failed: {applied.stderr}')
-  cmd=['sudo','-n','docker','run','-d','--pull=never','--name',name,'--network=none','--cpus=4','--memory=4g','--memory-swap=4g','--pids-limit=512','--cgroup-parent',lim['parent_slice'],'--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--tmpfs','/tmp:rw,exec,nosuid,nodev,size=3g,mode=1777','--mount',f'type=bind,src={src},dst=/src,readonly','--mount',f'type=bind,src={work},dst=/work','--mount',f'type=bind,src={SEED},dst=/cache,readonly','--env','CCACHE_DIR=/cache','--env','CCACHE_BASEDIR=/src','--env','CCACHE_NODIRECT=1','--env','CCACHE_READONLY=true','--env','CCACHE_TEMPDIR=/tmp','--env','CCACHE_STATSLOG=/work/ccache-stats.log',IMAGE,'sh','-ceu','sleep 210']
+  cache=SEED; cachemode=lim.get('cache_mode','shared_readonly'); prep_start=time.monotonic()
+  if cachemode=='private_warm':
+   cache=base/'private-cache'; shutil.copytree(SEED,cache,symlinks=True); result['cache_copy_bytes']=sum(p.stat().st_size for p in cache.rglob('*') if p.is_file())
+  result['cache_prep_seconds']=time.monotonic()-prep_start; result['cache_mode']=cachemode
+  cmd=['sudo','-n','docker','run','-d','--pull=never','--name',name,'--network=none',f"--cpus={lim.get('child_cpus',4)}",f"--memory={lim.get('child_mb',4096)}m",f"--memory-swap={lim.get('child_mb',4096)}m",'--pids-limit=512','--cgroup-parent',lim['parent_slice'],'--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--tmpfs','/tmp:rw,exec,nosuid,nodev,size=3g,mode=1777','--mount',f'type=bind,src={src},dst=/src,readonly','--mount',f'type=bind,src={work},dst=/work','--mount',f'type=bind,src={cache},dst=/cache'+(',readonly' if cachemode=='shared_readonly' else ''),'--env','CCACHE_DIR=/cache','--env','CCACHE_BASEDIR=/src','--env','CCACHE_NODIRECT=1','--env','CCACHE_READONLY='+('true' if cachemode=='shared_readonly' else 'false'),'--env','CCACHE_TEMPDIR=/tmp','--env','CCACHE_STATSLOG=/work/ccache-stats.log',IMAGE,'sh','-ceu','sleep 210']
   prelaunch(lim)
   cp=run(cmd,20)
   if cp.returncode: raise RuntimeError(cp.stderr or f'docker launch rc={cp.returncode}')
   result['container_started']=True
   cg=policy._container_cgroup(name)
-  verify=policy._verify_container_limits(name,pathlib.Path(lim['parent_cgroup']),4096,cpus='400000 100000',pids='512')
+  verify=policy._verify_container_limits(name,pathlib.Path(lim['parent_cgroup']),lim.get('child_mb',4096),cpus=f"{int(lim.get('child_cpus',4)*100000)} 100000",pids='512')
   if not verify.get('verified') or not cg or pathlib.Path(lim['parent_cgroup']) not in cg.parents: raise RuntimeError(f'cgroup isolation verification failed: {verify}')
   result['limit_verification']=verify; result['cgroup']=str(cg)
   deadline=lim['deadline_monotonic']; phases=[]
@@ -123,16 +127,23 @@ def worker(rep,task,arm,lim):
    if not result['container_absent']: result['cleanup_error']='container absence unverified: '+inspect.stderr
   except Exception as exc: result['container_absent']=False;result['cleanup_error']=repr(exc)
   try:
-   for directory in (src,work):
+   for directory in (src,work,base/'private-cache'):
     if directory.exists():
      if directory.is_symlink() or directory.resolve().parent != base.resolve(): raise RuntimeError('unsafe workspace path')
      result.setdefault('workspace_cleanup_rc',[]).append(run(['sudo','-n','rm','-rf','--one-file-system','--',str(directory)]).returncode)
-   result['workspace_removed']=not src.exists() and not work.exists()
+   result['workspace_removed']=not src.exists() and not work.exists() and not (base/'private-cache').exists()
   except Exception as cleanup_error: result['workspace_removed']=False; result['workspace_cleanup_error']=repr(cleanup_error)
   base.mkdir(parents=True,exist_ok=True); write(base/'result.json',result)
  return result
 
+def task_config(arm,cache_mode,child_mb):
+ if arm not in ('fixed_concurrency','memory_admission') or cache_mode not in ('private_warm','shared_readonly') or child_mb<=0: raise ValueError('invalid configuration')
+ return [(0,1,child_mb,'A','A1'),(1,1,child_mb,'A','A2'),(2,1,child_mb,'B','B1'),(3,1,child_mb,'B','B2')]
+
 def main():
+ ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=['fixed_concurrency','memory_admission'],required=True); ap.add_argument('--cache-mode',choices=['private_warm','shared_readonly'],required=True); ap.add_argument('--parent-cpu',type=int,default=400);ap.add_argument('--parent-mb',type=int,default=8192);ap.add_argument('--child-mb',type=int,default=4096);ap.add_argument('--child-cpus',type=float,default=4);ap.add_argument('--concurrency',type=int,default=4);ap.add_argument('--deadline',type=int,default=240);args=ap.parse_args()
+ tasks=task_config(args.arm,args.cache_mode,args.child_mb)
+ if min(args.parent_cpu,args.parent_mb,args.child_cpus,args.concurrency,args.deadline)<=0 or args.child_mb>args.parent_mb: raise ValueError('invalid limits')
  OUT.mkdir(parents=True,exist_ok=True,mode=0o700)
  run_dir=OUT/RUN_ID
  run_dir.mkdir(mode=0o700)
@@ -141,19 +152,19 @@ def main():
  assert run(['sudo','-n','docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip()==IMAGE
  assert policy._host_mem_available_bytes()>=8*1024**3
  seed_hash=tree_hash(SEED)
- arm='memory_admission'; batch=arm; begin=time.monotonic(); deadline=begin+240; runid='p43'+uuid.uuid4().hex[:8]
+ arm=args.arm; batch=arm+'-'+args.cache_mode; begin=time.monotonic(); deadline=begin+args.deadline; runid='p43'+uuid.uuid4().hex[:8]
  unit=f'arsb-{runid}.slice'
  parent={'unit':unit,'unit_path':str(pathlib.Path('/run/systemd/system')/unit)}
  manifest={'run_id':RUN_ID,'parent_unit':unit,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'groups':[]}
  pcg=None
  try:
-  parent=policy.create_parent_envelope(runid,4096,2,512,cpu_quota_percent=400)
+  parent=policy.create_parent_envelope(runid,args.parent_mb,args.concurrency,512,cpu_quota_percent=args.parent_cpu)
   props=dict(x.split('=',1) for x in parent['properties'].splitlines() if '=' in x); pcg=(pathlib.Path('/sys/fs/cgroup')/props['ControlGroup'].lstrip('/')).resolve(strict=True)
   snap=policy._CGROUP.snapshot(pcg); cpu_max=(pcg/'cpu.max').read_text().strip()
-  if snap.get('memory_swap_max_bytes')!=0 or snap.get('memory_max_bytes')!=4096*1024**2 or cpu_max!='400000 100000' or props.get('CPUQuotaPerSecUSec')!='4s': raise RuntimeError(f'parent isolation mismatch snapshot={snap} cpu.max={cpu_max} properties={props}')
-  limits={'run_id':runid,'memory':4096,'swap':4096,'cpus':4,'pids':512,'parent_slice':parent['unit'],'parent_cgroup':str(pcg),'batch':batch,'deadline_monotonic':deadline,'worker_runner':worker,'task_timeout':240}
-  rows=policy.dispatch([(0,1,4096,'A'),(1,1,4096,'B')],1,arm,2,4096,limits)
-  group={'arm':arm,'parent':parent,'parent_snapshot_before':snap,'parent_cpu_max':cpu_max,'deadline_seconds':240,'elapsed_seconds':time.monotonic()-begin,'dispatch_records':rows,'parent_snapshot_after':policy._CGROUP.snapshot(pcg)}
+  if snap.get('memory_swap_max_bytes')!=0 or snap.get('memory_max_bytes')!=args.parent_mb*1024**2 or cpu_max!=f'{args.parent_cpu*1000} 100000': raise RuntimeError(f'parent isolation mismatch snapshot={snap} cpu.max={cpu_max} properties={props}')
+  limits={'run_id':runid,'memory':4096,'swap':4096,'cpus':4,'pids':512,'parent_slice':parent['unit'],'parent_cgroup':str(pcg),'batch':batch,'deadline_monotonic':deadline,'worker_runner':worker,'task_timeout':args.deadline,'cache_mode':args.cache_mode,'child_mb':args.child_mb,'child_cpus':args.child_cpus}
+  rows=policy.dispatch(tasks,1,arm,args.concurrency,args.parent_mb,limits)
+  group={'arm':arm,'parent':parent,'parent_snapshot_before':snap,'parent_cpu_max':cpu_max,'deadline_seconds':args.deadline,'elapsed_seconds':time.monotonic()-begin,'dispatch_records':rows,'parent_snapshot_after':policy._CGROUP.snapshot(pcg)}
   group['valid']=False
   manifest['groups'].append(group)
  except Exception as exc:
@@ -169,7 +180,7 @@ def main():
   manifest['seed_sha256_after']=tree_hash(SEED)
   if manifest['groups']:
    group=manifest['groups'][-1]
-   group['valid']=admission_valid(group['dispatch_records'],seed_hash,manifest['seed_sha256_after'],manifest['parent_removed'])
+   group['valid']=False  # four-worker acceptance requires independently verified intervals and parent telemetry
   manifest['finished_unix']=time.time(); write(run_dir/'manifest.json',manifest)
  if manifest.get('parent_or_batch_error') or not manifest['groups'] or not manifest['groups'][-1].get('valid'): return 1
  return 0
