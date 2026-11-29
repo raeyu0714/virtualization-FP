@@ -1,0 +1,1 @@
+runuser -u raeyu -- timeout --signal=TERM --kill-after=5s 295s python3 -I experiments/p431-g123-db857f8-stage/scripts/p43_workload_adapter_20261129.py --arm memory_admission --cache-mode private_warm --parent-cpu 400 --parent-mb 2432 --child-mb 2048 --child-cpus 4 --concurrency 4 --deadline 280
