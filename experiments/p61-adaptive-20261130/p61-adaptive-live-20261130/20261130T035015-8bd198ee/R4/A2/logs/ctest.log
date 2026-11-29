@@ -1,0 +1,135 @@
+Internal ctest changing into directory: /work/build
+Test project /work/build
+      Start  1: unittest
+ 1/53 Test  #1: unittest ..........................   Passed    0.15 sec
+      Start  2: test.base
+ 2/53 Test  #2: test.base .........................   Passed    6.07 sec
+      Start  3: test.basedir
+ 3/53 Test  #3: test.basedir ......................   Passed    1.65 sec
+      Start  4: test.cache_levels
+ 4/53 Test  #4: test.cache_levels .................   Passed    0.51 sec
+      Start  5: test.clang_cu
+ 5/53 Test  #5: test.clang_cu .....................***Skipped   0.05 sec
+      Start  6: test.clang_cu_alias
+ 6/53 Test  #6: test.clang_cu_alias ...............***Skipped   0.05 sec
+      Start  7: test.clang_cu_direct
+ 7/53 Test  #7: test.clang_cu_direct ..............***Skipped   0.05 sec
+      Start  8: test.cleanup
+ 8/53 Test  #8: test.cleanup ......................   Passed    3.31 sec
+      Start  9: test.color_diagnostics
+ 9/53 Test  #9: test.color_diagnostics ............   Passed    2.59 sec
+      Start 10: test.config
+10/53 Test #10: test.config .......................   Passed    0.17 sec
+      Start 11: test.coverage_compilation_dir
+11/53 Test #11: test.coverage_compilation_dir .....***Skipped   0.06 sec
+      Start 12: test.coverage_prefix_map
+12/53 Test #12: test.coverage_prefix_map ..........***Skipped   0.06 sec
+      Start 13: test.debug_compilation_dir
+13/53 Test #13: test.debug_compilation_dir ........***Skipped   0.06 sec
+      Start 14: test.debug_prefix_map
+14/53 Test #14: test.debug_prefix_map .............   Passed    0.19 sec
+      Start 15: test.depend
+15/53 Test #15: test.depend .......................   Passed    0.87 sec
+      Start 16: test.direct
+16/53 Test #16: test.direct .......................   Passed    7.25 sec
+      Start 17: test.distributed_thinlto_clang
+17/53 Test #17: test.distributed_thinlto_clang ....***Skipped   0.05 sec
+      Start 18: test.fdiagnostics_addset_output
+18/53 Test #18: test.fdiagnostics_addset_output ...***Skipped   0.05 sec
+      Start 19: test.fdiagnostics_format
+19/53 Test #19: test.fdiagnostics_format ..........   Passed    0.13 sec
+      Start 20: test.fileclone
+20/53 Test #20: test.fileclone ....................***Skipped   0.05 sec
+      Start 21: test.fmodule_file
+21/53 Test #21: test.fmodule_file .................***Skipped   0.05 sec
+      Start 22: test.fprebuilt_module_path
+22/53 Test #22: test.fprebuilt_module_path ........***Skipped   0.05 sec
+      Start 23: test.hardlink
+23/53 Test #23: test.hardlink .....................   Passed    0.39 sec
+      Start 24: test.inode_cache
+24/53 Test #24: test.inode_cache ..................   Passed    0.28 sec
+      Start 25: test.input_charset
+25/53 Test #25: test.input_charset ................   Passed    0.10 sec
+      Start 26: test.ivfsoverlay
+26/53 Test #26: test.ivfsoverlay ..................***Skipped   0.05 sec
+      Start 27: test.masquerading
+27/53 Test #27: test.masquerading .................   Passed    0.23 sec
+      Start 28: test.modules
+28/53 Test #28: test.modules ......................***Skipped   0.05 sec
+      Start 29: test.multi_arch
+29/53 Test #29: test.multi_arch ...................***Skipped   0.05 sec
+      Start 30: test.namespace
+30/53 Test #30: test.namespace ....................   Passed    0.40 sec
+      Start 31: test.no_compression
+31/53 Test #31: test.no_compression ...............   Passed    0.27 sec
+      Start 32: test.nvcc
+32/53 Test #32: test.nvcc .........................***Skipped   0.05 sec
+      Start 33: test.nvcc_direct
+33/53 Test #33: test.nvcc_direct ..................***Skipped   0.05 sec
+      Start 34: test.nvcc_ldir
+34/53 Test #34: test.nvcc_ldir ....................***Skipped   0.05 sec
+      Start 35: test.pch
+35/53 Test #35: test.pch ..........................   Passed    4.58 sec
+      Start 36: test.profiling
+36/53 Test #36: test.profiling ....................   Passed    1.17 sec
+      Start 37: test.profiling_clang
+37/53 Test #37: test.profiling_clang ..............***Skipped   0.05 sec
+      Start 38: test.profiling_gcc
+38/53 Test #38: test.profiling_gcc ................   Passed    0.72 sec
+      Start 39: test.profiling_gcc_10+
+39/53 Test #39: test.profiling_gcc_10+ ............   Passed    0.50 sec
+      Start 40: test.profiling_hip_clang
+40/53 Test #40: test.profiling_hip_clang ..........***Skipped   0.05 sec
+      Start 41: test.readonly
+41/53 Test #41: test.readonly .....................   Passed    0.18 sec
+      Start 42: test.readonly_direct
+42/53 Test #42: test.readonly_direct ..............   Passed    0.17 sec
+      Start 43: test.remote_file
+43/53 Test #43: test.remote_file ..................   Passed    2.31 sec
+      Start 44: test.remote_helper
+44/53 Test #44: test.remote_helper ................   Passed    0.50 sec
+      Start 45: test.remote_only
+45/53 Test #45: test.remote_only ..................   Passed    0.16 sec
+      Start 46: test.remote_url
+46/53 Test #46: test.remote_url ...................   Passed    0.08 sec
+      Start 47: test.sanitize_ignorelist
+47/53 Test #47: test.sanitize_ignorelist ..........***Skipped   0.06 sec
+      Start 48: test.serialize_diagnostics
+48/53 Test #48: test.serialize_diagnostics ........***Skipped   0.06 sec
+      Start 49: test.source_date_epoch
+49/53 Test #49: test.source_date_epoch ............   Passed    0.30 sec
+      Start 50: test.split_dwarf
+50/53 Test #50: test.split_dwarf ..................   Passed    0.50 sec
+      Start 51: test.stats_log
+51/53 Test #51: test.stats_log ....................   Passed    0.10 sec
+      Start 52: test.trim_dir
+52/53 Test #52: test.trim_dir .....................   Passed    0.26 sec
+      Start 53: test.upgrade
+53/53 Test #53: test.upgrade ......................   Passed    0.09 sec
+
+100% tests passed, 0 tests failed out of 53
+
+Total Test time (real) =  37.25 sec
+
+The following tests did not run:
+	  5 - test.clang_cu (Skipped)
+	  6 - test.clang_cu_alias (Skipped)
+	  7 - test.clang_cu_direct (Skipped)
+	 11 - test.coverage_compilation_dir (Skipped)
+	 12 - test.coverage_prefix_map (Skipped)
+	 13 - test.debug_compilation_dir (Skipped)
+	 17 - test.distributed_thinlto_clang (Skipped)
+	 18 - test.fdiagnostics_addset_output (Skipped)
+	 20 - test.fileclone (Skipped)
+	 21 - test.fmodule_file (Skipped)
+	 22 - test.fprebuilt_module_path (Skipped)
+	 26 - test.ivfsoverlay (Skipped)
+	 28 - test.modules (Skipped)
+	 29 - test.multi_arch (Skipped)
+	 32 - test.nvcc (Skipped)
+	 33 - test.nvcc_direct (Skipped)
+	 34 - test.nvcc_ldir (Skipped)
+	 37 - test.profiling_clang (Skipped)
+	 40 - test.profiling_hip_clang (Skipped)
+	 47 - test.sanitize_ignorelist (Skipped)
+	 48 - test.serialize_diagnostics (Skipped)

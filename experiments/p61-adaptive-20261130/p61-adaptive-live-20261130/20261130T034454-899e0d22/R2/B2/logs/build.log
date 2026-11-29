@@ -1,0 +1,149 @@
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Ccache version: 14cda36b
+-- Ccache dev mode: OFF
+-- Performing Test std_atomic_without_libatomic
+-- Performing Test std_atomic_without_libatomic - Success
+-- Looking for cpuid.h
+-- Looking for cpuid.h - found
+-- Looking for dirent.h
+-- Looking for dirent.h - found
+-- Looking for linux/fs.h
+-- Looking for linux/fs.h - found
+-- Looking for pwd.h
+-- Looking for pwd.h - found
+-- Looking for sys/clonefile.h
+-- Looking for sys/clonefile.h - not found
+-- Looking for sys/file.h
+-- Looking for sys/file.h - found
+-- Looking for sys/ioctl.h
+-- Looking for sys/ioctl.h - found
+-- Looking for sys/mman.h
+-- Looking for sys/mman.h - found
+-- Looking for sys/sendfile.h
+-- Looking for sys/sendfile.h - found
+-- Looking for sys/utime.h
+-- Looking for sys/utime.h - not found
+-- Looking for sys/wait.h
+-- Looking for sys/wait.h - found
+-- Looking for syslog.h
+-- Looking for syslog.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for utime.h
+-- Looking for utime.h - found
+-- Looking for copy_file_range
+-- Looking for copy_file_range - found
+-- Looking for getopt_long
+-- Looking for getopt_long - found
+-- Looking for getpwuid
+-- Looking for getpwuid - found
+-- Looking for gmtime_r
+-- Looking for gmtime_r - found
+-- Looking for localtime_r
+-- Looking for localtime_r - found
+-- Looking for posix_fallocate
+-- Looking for posix_fallocate - found
+-- Looking for setenv
+-- Looking for setenv - found
+-- Looking for syslog
+-- Looking for syslog - found
+-- Looking for unsetenv
+-- Looking for unsetenv - found
+-- Looking for utimensat
+-- Looking for utimensat - found
+-- Looking for utimes
+-- Looking for utimes - found
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIM
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIM - Success
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIMENSEC
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIMENSEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIMESPEC
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIMESPEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIM
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIM - Success
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIMENSEC
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIMENSEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIMESPEC
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIMESPEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIM
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIM - Success
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIMENSEC
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIMENSEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIMESPEC
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIMESPEC - Failed
+-- Performing Test HAVE_STRUCT_STATFS_F_FSTYPENAME
+-- Performing Test HAVE_STRUCT_STATFS_F_FSTYPENAME - Failed
+-- Performing Test HAVE_AVX2
+-- Performing Test HAVE_AVX2 - Success
+-- Using bundled Blake3 since Blake3>=1.4.0 was not found locally
+-- Using bundled Fmt since Fmt>=8.0.0 was not found locally
+-- Using bundled TlExpected since TlExpected>=1.1.0 was not found locally
+-- Using system Xxhash (/usr/lib/x86_64-linux-gnu/libxxhash.so)
+-- Using system Zstd (/usr/lib/x86_64-linux-gnu/libzstd.so)
+-- Using system doctest (/usr/include/doctest/doctest.h)
+-- Performing Test HAVE_ASM_SSE2
+-- Performing Test HAVE_ASM_SSE2 - Success
+-- Performing Test HAVE_ASM_SSE41
+-- Performing Test HAVE_ASM_SSE41 - Success
+-- Performing Test HAVE_ASM_AVX2
+-- Performing Test HAVE_ASM_AVX2 - Success
+-- Performing Test HAVE_ASM_AVX512
+-- Performing Test HAVE_ASM_AVX512 - Success
+-- Performing Test HAVE_NEON
+-- Performing Test HAVE_NEON - Failed
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+CMake Warning at doc/CMakeLists.txt:8 (message):
+  Could not find asciidoctor; documentation will not be generated
+
+
+-- 
+-- Configuration summary:
+--   Dependencies:
+--     Blake3     1.8.7  BUNDLED
+--     Doctest    2.4.9  SYSTEM (/usr/include/doctest/doctest.h)
+--     Fmt        12.0.0 BUNDLED
+--     TlExpected 1.1.0  BUNDLED
+--     Xxhash     0.8.1  SYSTEM (/usr/lib/x86_64-linux-gnu/libxxhash.so)
+--     Zstd       1.5.4  SYSTEM (/usr/lib/x86_64-linux-gnu/libzstd.so)
+-- 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build
+[1/129] Building CXX object CMakeFiles/ccache.dir/src/ccache/main.cpp.o
+[2/129] Building C object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3.c.o
+[3/129] Building C object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_portable.c.o
+[4/129] Building ASM object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_sse2_x86-64_unix.S.o
+[5/129] Building ASM object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_sse41_x86-64_unix.S.o
+[6/129] Building ASM object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_avx2_x86-64_unix.S.o
+[7/129] Building ASM object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_avx512_x86-64_unix.S.o
+[8/129] Building C object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_dispatch.c.o
+[9/129] Building CXX object src/third_party/cxxurl/CMakeFiles/dep_cxxurl.dir/cxxurl/url.cpp.o
+[10/129] Linking C static library src/third_party/blake3/libdep_blake3.a
+[11/129] Linking CXX static library src/third_party/cxxurl/libdep_cxxurl.a
+[12/129] Building CXX object src/third_party/fmt/CMakeFiles/dep_fmt.dir/fmt/format.cc.o
+[13/129] Linking CXX static library src/third_party/fmt/libdep_fmt.a
+[14/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/compopt.cpp.o
+[15/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/argprocessing.cpp.o
+FAILED: src/ccache/CMakeFiles/ccache_framework.dir/argprocessing.cpp.o 
+ccache /usr/bin/c++  -I/work/build -I/src/src -I/src/src/third_party/blake3/blake3 -isystem /src/src/third_party/cxxurl -isystem /src/src/third_party/fmt -isystem /src/src/third_party/tl-expected -O3 -DNDEBUG -include /work/build/config.h -Wall -std=c++20 -MD -MT src/ccache/CMakeFiles/ccache_framework.dir/argprocessing.cpp.o -MF src/ccache/CMakeFiles/ccache_framework.dir/argprocessing.cpp.o.d -o src/ccache/CMakeFiles/ccache_framework.dir/argprocessing.cpp.o -c /src/src/ccache/argprocessing.cpp
+c++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+[16/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/context.cpp.o
+[17/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/config.cpp.o
+[18/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/ccache.cpp.o
+ninja: build stopped: subcommand failed.
