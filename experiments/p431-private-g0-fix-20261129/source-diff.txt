@@ -1,0 +1,13 @@
+# Exact source diff and runner provenance
+
+The official dispatch implementation was not modified. `scripts/docker_resource_policy.py` and `scripts/cgroup_metrics.py` are byte-identical copies of `experiments/p431-g2-stage/scripts/` (SHA-256 respectively `6d6f04b5ad283320acc6f5143516c8c3aca196077c92553674fea180ac8acd0d` and `d3e29fab6735d02f02c5157f71a8bfca499d124c5fc1782015a25ec2509e8647`).
+
+Only `scripts/p43_workload_adapter_20261129.py` changed. Relative to the copied adapter in `experiments/p431-g2-stage/scripts/`, the exact change:
+- changes `OUT` to `experiments/p431-private-g0-fix-20261129` so output is isolated;
+- sets only the per-worker copied private cache ownership to image default UID:GID `65534:65534`;
+- replaces the host-root cache-root `test -w` check with worker-UID create/delete probes in nested populated directories and cache root;
+- only sets `CCACHE_READONLY=true` for shared-readonly, omitting it for private-warm;
+- snapshots Docker state and child cgroup metrics before cleanup on errors to retain positive OOM evidence;
+- uses equivalent assignment formatting for successful result fields (no protocol change).
+
+No project source, seed contents, existing runner, or shared cache was modified. The private cache copy is the only cache path whose ownership was adjusted.
