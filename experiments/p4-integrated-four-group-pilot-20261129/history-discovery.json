@@ -1,0 +1,65 @@
+{
+  "captured_at": "2026-11-29T16:36:03.193573+08:00",
+  "baseline": "14cda36b68ca5df18f78837e2f0a771009bdbb53",
+  "results": {
+    "baseline_revision": {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache",
+        "rev-parse",
+        "HEAD"
+      ],
+      "rc": 0,
+      "stdout": "14cda36b68ca5df18f78837e2f0a771009bdbb53\n"
+    },
+    "is_shallow": {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache",
+        "rev-parse",
+        "--is-shallow-repository"
+      ],
+      "rc": 0,
+      "stdout": "true\n"
+    },
+    "branches": {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache",
+        "branch",
+        "-a"
+      ],
+      "rc": 0,
+      "stdout": "* master\n  remotes/origin/HEAD -> origin/master\n  remotes/origin/master\n"
+    },
+    "available_history": {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache",
+        "log",
+        "--all",
+        "--oneline",
+        "--decorate",
+        "--max-count=100"
+      ],
+      "rc": 0,
+      "stdout": "14cda36 (grafted, HEAD -> master, origin/master, origin/HEAD) fix: Don't free an uninitialized pointer in win32_error_message (#1866)\n"
+    },
+    "status": {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/projects/agent-resource-sandbox/tools/third_party/ccache",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "rc": 0,
+      "stdout": "## master...origin/master\n"
+    }
+  }
+}

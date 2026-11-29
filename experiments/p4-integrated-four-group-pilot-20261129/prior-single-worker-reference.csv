@@ -1,0 +1,5 @@
+record_index,patch,cache_mode,workers,status,valid,build_rc,ctest_rc,ctest_passed,round_seconds,build_elapsed_s,build_sampled_peak_bytes,build_cpu_usec,raw_evidence
+0,A-localized-cpp,warm,1,valid_single_worker,true,0,0,True,43.76523542404175,6.363127867982257,408940544,17686278,experiments/p4-partial-cache-pilots-20261129/A-localized-cpp-warm-20261129T164158-3c01
+1,A-localized-cpp,shared-readonly,1,valid_single_worker,true,0,0,True,44.20294427871704,6.358886133006308,396541952,17865232,experiments/p4-partial-cache-pilots-20261129/A-localized-cpp-shared-readonly-20261129T164242-d995
+2,B-shared-header,warm,1,valid_single_worker,true,0,0,True,54.34173393249512,16.957051752950065,1185513472,58363703,experiments/p4-partial-cache-pilots-20261129/B-shared-header-warm-20261129T164326-d82e
+3,B-shared-header,shared-readonly,1,incomplete_single_worker,false,0,,,,16.96719643799588,1152643072,58424975,experiments/p4-partial-cache-pilots-20261129/B-shared-header-shared-readonly-20261129T164421-2b57

@@ -1,0 +1,11 @@
+# P4.3 integrated four-group pilot — no groups executed
+
+G0–G3 were not run. `comparison.csv` marks all four as not run; there are no measured four-worker concurrency, admission, queue, throughput, parent pressure, OOM or build/CTest outcomes for P4.3.
+
+The existing C++ pilot `runner-snapshot.py` executes serial single-worker build/CTest; the existing `scripts/docker_resource_policy.py` has a real `memory_admission` dispatcher but its `_run_one` / `docker_argv` workload is not the required C++ build. Its `docker_limits` branch explicitly forces concurrency to 1; it is therefore not an acceptable G0/G2 direct-submit implementation. `fixed_concurrency` has a non-reservation-limited path, but reusing its dispatch safely for this particular workload requires a validated adapter, actual build-stage evidence persistence, containment, timeout and scoped cleanup. No such adapter was completed and exercised in this attempt. No user workload or P4.3 container was launched; do not infer a pilot result from the presence of files here.
+
+The first coding session exited without performing a pilot. A resumed session was terminated after more than six minutes without an output artifact or pilot container; its exact remote PID was confirmed exited. The subsequent independent session also reported it could not implement and safely validate the adapter in its available time. Image, seed and authentic A/B patch files had been independently verified present, and host available memory was about 24 GiB. The project directory being outside a Git checkout was not a blocker because delivery uses an authorized separate checkout.
+
+The copied original manifest's three valid single-worker records and one interrupted record are historical P4.2.1 only, preserved as `prior-single-worker-reference.csv`, not P4.3. Its older B/shared record is incomplete. A later successful B/shared closeout separately exists in `../p4-patchb-permissions-20261129/`; neither is a four-worker P4.3 run. No inference from their individual results establishes shared-parent budget safety or concurrency.
+
+At handoff, `docker ps -a` listed only the unrelated `multivibe-desktop`; no experiment container remained. The project writer sessions exited. No new scheduler, image, seed or P0–P4.2.2 workload was run. Four-group completion and required runner fixes remain open.

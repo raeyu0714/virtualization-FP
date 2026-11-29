@@ -1,0 +1,48 @@
+diff --git a/src/ccache/ccache.cpp b/src/ccache/ccache.cpp
+index 5fb30b5..7694d3b 100644
+--- a/src/ccache/ccache.cpp
++++ b/src/ccache/ccache.cpp
+@@ -1172,7 +1172,14 @@ write_result(Context& ctx,
+   if (!ctx.config.remote_only()) {
+     const auto& raw_files = serializer.get_raw_files();
+     if (!raw_files.empty()) {
+-      ctx.storage.local.put_raw_files(result_key, raw_files);
++      try {
++        ctx.storage.local.put_raw_files(result_key, raw_files);
++      } catch (const core::Error& e) {
++        // Like other failures to write to the cache, this must not fail the
++        // compilation, so just don't store the result.
++        LOG("Not storing the result: {}", e.what());
++        return true;
++      }
+     }
+   }
+ 
+diff --git a/test/suites/hardlink.bash b/test/suites/hardlink.bash
+index 058c05e..ba453f4 100644
+--- a/test/suites/hardlink.bash
++++ b/test/suites/hardlink.bash
+@@ -150,4 +150,23 @@ if $RUN_WIN_XFAIL; then
+     expect_stat cache_miss 2
+     expect_content test1.d "test1.o: test1.c"
+ fi
++    # -------------------------------------------------------------------------
++    TEST "Failure to store raw file doesn't fail the compilation"
++
++    generate_code 1 test1.c
++
++    CCACHE_HARDLINK=1 $CCACHE_COMPILE -c test1.c
++    expect_stat cache_miss 1
++    expect_stat files_in_cache 2
++
++    # A directory in place of the raw file makes storing it fail. It must not be
++    # empty since an empty directory is removed before the hard link is made.
++    raw_file=$(find $CCACHE_DIR -name '*_[0-9a-f][0-9a-f]')
++    expect_exists "$raw_file"
++    rm -f $raw_file test1.o
++    mkdir -p $raw_file/dir
++
++    CCACHE_HARDLINK=1 CCACHE_RECACHE=1 $CCACHE_COMPILE -c test1.c
++    expect_stat recache 1
++    expect_exists test1.o
+ }
