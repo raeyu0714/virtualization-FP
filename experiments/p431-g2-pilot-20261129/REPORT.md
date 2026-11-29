@@ -1,0 +1,12 @@
+# P4.3.1 G2 — four-worker real calibration pilot
+
+One G2 group only: fixed concurrency, A1/A2/B1/B2, shared readonly ccache seed; 4 GiB parent and four 4 GiB child caps intentionally overcommitted; parent and child CPU 4, zero swap. The isolated adapter/policy copies derive from the formal `bb05a028fa05d16be136575a55be43ebe6f724ee` baseline; formal scripts were not overwritten. Actual source, diffs, 18-test mock output, command, full worker logs/metrics, parent samples and manifest are included. The user-specified 240 s ceiling is enforced by an outer watchdog; the run was given a stricter 230 s internal deadline to reserve cleanup. No G0/G1/G3 and no rerun.
+
+## Results
+
+- Runner exit 0; manifest `protocol_valid=true`, `workload_success=true`, makespan 106.306 s. Four recorded worker launch-to-finish intervals overlap with computed maximum **4**. Queue values are 0.0011–0.0016 s; these are dispatcher worker-start waits, not Docker startup time.
+- All four build and CTest phases exited 0; each original 53-test suite had 21 skipped. A1 and A2 each had **114 hit / 2 miss / 116 calls**, B1 and B2 each **92 hit / 24 miss / 116** from per-build `--show-log-stats`.
+- 396 parent samples; sampling interval min/mean/max 0.251/0.268/0.284 s (target 0.25 s, not an exact periodic guarantee). Highest observed kernel cumulative `memory.peak` 3,187,216,384 bytes. Sampled cgroup CPU usage increased 394.756253 CPU seconds. Parent memory PSI `some.total` increased 4 microseconds; cumulative `memory.events` oom/oom_kill stayed 0 through the final parent snapshot. Raw snapshots provide CPU throttling, PSI and counters.
+- All child limit/ancestry verifications and shared cache negative write probes passed; hash before/after matched `897680c502c11384b295ac9d7e721ceeb11c6ad7a15bae0191722231275d351e`. All recorded containers/workspaces absent and parent removed; post-run Docker readback contained only unrelated `multivibe-desktop`.
+
+This is one integration/calibration pilot, not a comparative efficiency result. Successful execution and no OOM do not establish that every failure/OOM path is correctly classified: the adapter still does not generate `oom_verified` from cgroup OOM counters, so a future OOM is preserved but protocol validity may fail closed. The interval calculation uses worker launch-to-finish timestamps, not sampled simultaneous build processes. All source/evidence is retained without altering prior manifests.
