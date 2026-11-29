@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """P4.3.0 real C++ build adapter for docker_resource_policy.dispatch."""
-import argparse, json, os, pathlib, re, shutil, subprocess, sys, time, uuid
+import argparse, json, os, pathlib, re, shutil, subprocess, sys, time, uuid, threading
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import docker_resource_policy as policy
@@ -40,6 +40,16 @@ def admission_valid(rows,seed_before,seed_after,parent_removed):
           first['launch_started_unix'] < first['finished_unix'] and second['launch_started_unix'] < second['finished_unix'])
  except (KeyError,TypeError): return False
 
+def four_worker_acceptance(rows,seed_before,seed_after,parent_removed,samples):
+ ids={r.get('worker') for r in rows}
+ clean=all(r.get('container_absent') is True and r.get('workspace_removed') is True for r in rows)
+ contained=all(r.get('limit_verification',{}).get('verified') is True for r in rows)
+ intervals=all(isinstance(r.get('launch_started_unix'),(int,float)) and isinstance(r.get('finished_unix'),(int,float)) and r['finished_unix']>r['launch_started_unix'] and isinstance(r.get('queue_seconds'),(int,float)) and r['queue_seconds']>=0 for r in rows)
+ telemetry=bool(samples) and all('snapshot' in s for s in samples)
+ protocol=ids=={'A1','A2','B1','B2'} and len(rows)==4 and bool(seed_before) and seed_before==seed_after and parent_removed is True and clean and contained and intervals and telemetry
+ success=all(r.get('exit_code')==0 and r.get('ctest_passed') is True for r in rows) and len(rows)==4
+ return {'protocol_valid':protocol,'workload_success':success}
+
 def prelaunch(lim):
  event=lim.get('runtime',{}).get('abort_event'); avail=policy._host_mem_available_bytes()
  if (event is not None and event.is_set()) or time.monotonic()>=lim['deadline_monotonic'] or avail is None or avail<8*1024**3:
@@ -73,11 +83,20 @@ def worker(rep,task,arm,lim):
   if cachemode=='private_warm':
    cache=base/'private-cache'; shutil.copytree(SEED,cache,symlinks=True); result['cache_copy_bytes']=sum(p.stat().st_size for p in cache.rglob('*') if p.is_file())
   result['cache_prep_seconds']=time.monotonic()-prep_start; result['cache_mode']=cachemode
-  cmd=['sudo','-n','docker','run','-d','--pull=never','--name',name,'--network=none',f"--cpus={lim.get('child_cpus',4)}",f"--memory={lim.get('child_mb',4096)}m",f"--memory-swap={lim.get('child_mb',4096)}m",'--pids-limit=512','--cgroup-parent',lim['parent_slice'],'--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--tmpfs','/tmp:rw,exec,nosuid,nodev,size=3g,mode=1777','--mount',f'type=bind,src={src},dst=/src,readonly','--mount',f'type=bind,src={work},dst=/work','--mount',f'type=bind,src={cache},dst=/cache'+(',readonly' if cachemode=='shared_readonly' else ''),'--env','CCACHE_DIR=/cache','--env','CCACHE_BASEDIR=/src','--env','CCACHE_NODIRECT=1','--env','CCACHE_READONLY='+('true' if cachemode=='shared_readonly' else 'false'),'--env','CCACHE_TEMPDIR=/tmp','--env','CCACHE_STATSLOG=/work/ccache-stats.log',IMAGE,'sh','-ceu','sleep 210']
+  result['cache_initial_hash']=tree_hash(cache)
+  if result['cache_initial_hash']!=lim.get('seed_sha256',result['cache_initial_hash']): raise RuntimeError('cache seed mismatch')
+  if cachemode=='private_warm':
+   writable=run(['test','-w',str(cache)])
+   if writable.returncode: raise RuntimeError('private cache not writable')
+  cmd=['sudo','-n','docker','run','-d','--pull=never','--name',name,'--network=none',f"--cpus={lim.get('child_cpus',4)}",f"--memory={lim.get('child_mb',4096)}m",f"--memory-swap={lim.get('child_mb',4096)}m",'--pids-limit=512','--cgroup-parent',lim['parent_slice'],'--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--tmpfs','/tmp:rw,exec,nosuid,nodev,size=3g,mode=1777','--mount',f'type=bind,src={src},dst=/src,readonly','--mount',f'type=bind,src={work},dst=/work','--mount',f'type=bind,src={cache},dst=/cache'+(',readonly' if cachemode=='shared_readonly' else ''),'--env','CCACHE_DIR=/cache','--env','CCACHE_BASEDIR=/src','--env','CCACHE_NODIRECT=1','--env','CCACHE_READONLY='+('true' if cachemode=='shared_readonly' else 'false'),'--env','CCACHE_TEMPDIR=/tmp','--env','CCACHE_STATSLOG=/work/ccache-stats.log',IMAGE,'sh','-ceu',f'sleep {int(lim.get("task_timeout",240))+30}']
   prelaunch(lim)
   cp=run(cmd,20)
   if cp.returncode: raise RuntimeError(cp.stderr or f'docker launch rc={cp.returncode}')
   result['container_started']=True
+  if lim.get('verify_cache_mount',False):
+   probe=run(['sudo','-n','docker','exec',name,'sh','-ceu',"if touch /cache/.arsb-probe 2>/dev/null; then rm /cache/.arsb-probe; echo writable; else echo readonly; fi"])
+   result['cache_write_probe']=probe.stdout.strip()
+   if probe.returncode or result['cache_write_probe']!=('writable' if cachemode=='private_warm' else 'readonly'): raise RuntimeError('cache mount write probe failed')
   cg=policy._container_cgroup(name)
   verify=policy._verify_container_limits(name,pathlib.Path(lim['parent_cgroup']),lim.get('child_mb',4096),cpus=f"{int(lim.get('child_cpus',4)*100000)} 100000",pids='512')
   if not verify.get('verified') or not cg or pathlib.Path(lim['parent_cgroup']) not in cg.parents: raise RuntimeError(f'cgroup isolation verification failed: {verify}')
@@ -155,16 +174,25 @@ def main():
  arm=args.arm; batch=arm+'-'+args.cache_mode; begin=time.monotonic(); deadline=begin+args.deadline; runid='p43'+uuid.uuid4().hex[:8]
  unit=f'arsb-{runid}.slice'
  parent={'unit':unit,'unit_path':str(pathlib.Path('/run/systemd/system')/unit)}
- manifest={'run_id':RUN_ID,'parent_unit':unit,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'groups':[]}
+ manifest={'run_id':RUN_ID,'parent_unit':unit,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'cache_mode':args.cache_mode,'resources':{'parent_cpu':args.parent_cpu,'parent_mb':args.parent_mb,'child_cpus':args.child_cpus,'child_mb':args.child_mb,'concurrency':args.concurrency,'deadline':args.deadline,'swap_mb':0,'pids':512},'groups':[]}
  pcg=None
  try:
   parent=policy.create_parent_envelope(runid,args.parent_mb,args.concurrency,512,cpu_quota_percent=args.parent_cpu)
   props=dict(x.split('=',1) for x in parent['properties'].splitlines() if '=' in x); pcg=(pathlib.Path('/sys/fs/cgroup')/props['ControlGroup'].lstrip('/')).resolve(strict=True)
   snap=policy._CGROUP.snapshot(pcg); cpu_max=(pcg/'cpu.max').read_text().strip()
   if snap.get('memory_swap_max_bytes')!=0 or snap.get('memory_max_bytes')!=args.parent_mb*1024**2 or cpu_max!=f'{args.parent_cpu*1000} 100000': raise RuntimeError(f'parent isolation mismatch snapshot={snap} cpu.max={cpu_max} properties={props}')
-  limits={'run_id':runid,'memory':4096,'swap':4096,'cpus':4,'pids':512,'parent_slice':parent['unit'],'parent_cgroup':str(pcg),'batch':batch,'deadline_monotonic':deadline,'worker_runner':worker,'task_timeout':args.deadline,'cache_mode':args.cache_mode,'child_mb':args.child_mb,'child_cpus':args.child_cpus}
-  rows=policy.dispatch(tasks,1,arm,args.concurrency,args.parent_mb,limits)
-  group={'arm':arm,'parent':parent,'parent_snapshot_before':snap,'parent_cpu_max':cpu_max,'deadline_seconds':args.deadline,'elapsed_seconds':time.monotonic()-begin,'dispatch_records':rows,'parent_snapshot_after':policy._CGROUP.snapshot(pcg)}
+  limits={'run_id':runid,'memory':args.child_mb,'swap':args.child_mb,'cpus':args.child_cpus,'pids':512,'parent_slice':parent['unit'],'parent_cgroup':str(pcg),'batch':batch,'deadline_monotonic':deadline,'worker_runner':worker,'task_timeout':args.deadline,'cache_mode':args.cache_mode,'child_mb':args.child_mb,'child_cpus':args.child_cpus,'seed_sha256':seed_hash,'verify_cache_mount':True}
+  stop=threading.Event(); samples=[]
+  def sample_parent():
+   while not stop.is_set():
+    try:
+     snap=policy._CGROUP.snapshot(pcg); samples.append({'unix':time.time(),'monotonic':time.monotonic(),'snapshot':snap}); write(run_dir/'parent-samples.json',samples)
+    except Exception as exc: samples.append({'error':repr(exc),'unix':time.time()}); stop.set()
+    stop.wait(.25)
+  sampler=threading.Thread(target=sample_parent,daemon=True); sampler.start()
+  try: rows=policy.dispatch(tasks,1,arm,args.concurrency,args.parent_mb,limits)
+  finally: stop.set(); sampler.join(timeout=3)
+  group={'arm':arm,'parent':parent,'parent_snapshot_before':snap,'parent_cpu_max':cpu_max,'deadline_seconds':args.deadline,'elapsed_seconds':time.monotonic()-begin,'dispatch_records':rows,'parent_samples':samples,'parent_snapshot_after':policy._CGROUP.snapshot(pcg)}
   group['valid']=False
   manifest['groups'].append(group)
  except Exception as exc:
@@ -180,7 +208,8 @@ def main():
   manifest['seed_sha256_after']=tree_hash(SEED)
   if manifest['groups']:
    group=manifest['groups'][-1]
-   group['valid']=False  # four-worker acceptance requires independently verified intervals and parent telemetry
+   group.update(four_worker_acceptance(group['dispatch_records'],seed_hash,manifest['seed_sha256_after'],manifest['parent_removed'],group['parent_samples']))
+   group['valid']=group['protocol_valid'] and group['workload_success']
   manifest['finished_unix']=time.time(); write(run_dir/'manifest.json',manifest)
  if manifest.get('parent_or_batch_error') or not manifest['groups'] or not manifest['groups'][-1].get('valid'): return 1
  return 0

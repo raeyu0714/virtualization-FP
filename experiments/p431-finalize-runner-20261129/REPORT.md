@@ -1,0 +1,11 @@
+# Four-group runner finalization: incomplete despite passing mocks
+
+Based on formal `scripts/` at `be942db`, not an experiment snapshot. Changes add separate `protocol_valid` and `workload_success` fields, a parent sampling thread at 0.25 s, parent snapshots containing existing cgroup metrics, aligned child configuration fields, extended container sleep, seed hash checks and a cache mount write probe. The dispatcher was not redesigned. The exact source diff and new tests are retained.
+
+Desktop test command: `runuser -u raeyu -- .venv/bin/python -m pytest -p no:cacheprovider -q scripts/tests/test_p43_adapter_correctness.py scripts/tests/test_p43_container_absence.py scripts/tests/test_p431_four_config.py scripts/tests/test_p431_final.py --tb=short`. Result **18 passed in 0.52s**, exit 0, raw output preserved. This includes the prior 15 and three new acceptance tests. No real C++ benchmark or Docker execution was conducted.
+
+## Acceptance gaps — do not use for pilot
+
+The added tests do not verify real four-group Docker argv, cache mount behavior, cleanup, or a sampled cgroup stream's contents. The sampler is not connected to the dispatcher abort event on sample failure, and its file-write failure or late thread exit is not fully managed. `four_worker_acceptance` checks that samples exist but does not require CPU throttling, PSI, OOM events, memory.current, or kernel peak fields. It can mark a failed worker protocol-valid without verifying that failure represents an actual OOM or preserving sufficient per-phase data. Conversely, OOM can cause a missing container snapshot and make a scientifically valid adverse run invalid. Private-cache writable checks only test permissions before mount; the mount probe happens only after launch and mock coverage is absent. Parent resource telemetry and final cleanup need real fault-injection/mock coverage. Parent PID limit/readback and group cancellation around a timed-out launch need further review.
+
+The user required all these tests and consistent real Docker argv verification; 18 passing tests are not enough to claim the requested runner complete. No real experiment has been run or is authorized in this goal. This source is an incomplete development version, not ready for a four-group pilot.
