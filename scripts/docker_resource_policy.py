@@ -41,15 +41,18 @@ def _systemctl(*args, input_text=None, timeout=20):
                           capture_output=True, text=True, timeout=timeout, check=False)
 
 
-def create_parent_envelope(run_id, budget_mb, concurrency, pids_per_container):
+def create_parent_envelope(run_id, budget_mb, concurrency, pids_per_container, cpu_quota_percent=None):
     """Create a project-owned transient systemd slice for every Docker arm."""
     unit = f"arsb-{run_id}.slice"
     unit_path = Path("/run/systemd/system") / unit
     tasks_max = max(64, concurrency * pids_per_container + 16)
     memory_max = budget_mb * 1024 * 1024
-    cpu_quota_usec = max(1, concurrency * 50) * 10000
+    cpu_quota_percent = max(1, concurrency * 50) if cpu_quota_percent is None else cpu_quota_percent
+    if cpu_quota_percent <= 0:
+        raise ValueError("CPU quota must be positive")
+    cpu_quota_usec = cpu_quota_percent * 10000
     content = ("[Unit]\nDescription=ARSB bounded experiment envelope\n\n[Slice]\n"
-               f"MemoryMax={memory_max}\nMemorySwapMax=0\nCPUQuota={max(1, concurrency * 50)}%\n"
+               f"MemoryMax={memory_max}\nMemorySwapMax=0\nCPUQuota={cpu_quota_percent}%\n"
                f"TasksMax={tasks_max}\n")
     installed = subprocess.run(["sudo", "-n", "tee", str(unit_path)], input=content,
                                capture_output=True, text=True, timeout=20, check=False)
@@ -370,6 +373,9 @@ def _safety_abort(limits, name, trace_samples):
 
 
 def _run_one(rep, task, arm, limits):
+    worker = limits.get("worker_runner")
+    if worker is not None:
+        return worker(rep, task, arm, limits)
     name = f"{PROJECT}-{limits['run_id']}-{rep}-{task[0]}"
     gate = Path(limits["gate"]) if limits.get("gate") else None
     cmd = docker_argv(name, task, arm, limits)

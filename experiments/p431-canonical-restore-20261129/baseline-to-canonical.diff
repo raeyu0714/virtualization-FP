@@ -1,0 +1,24 @@
+--- /dev/fd/63	2026-11-29 14:09:19.746064569 +0100
++++ scripts/p43_workload_adapter_20261129.py	2026-11-29 14:09:03.018279540 +0100
+@@ -46,6 +46,12 @@
+   if event is not None: event.set()
+   raise RuntimeError('prelaunch cancellation, deadline or host reserve violation')
+ 
++def container_absent_result(inspect):
++ """Return true only for Docker's explicit missing-container response."""
++ if inspect.returncode == 0: return False
++ stderr=inspect.stderr.strip().lower()
++ return bool(re.search(r"(?:error:\s*)?no such (?:object|container):",stderr))
++
+ def worker(rep,task,arm,lim):
+  role=task[3]; batch=lim['batch']; base=OUT/RUN_ID/batch/role
+  src=base/'src'; work=base/'work'; logs=base/'logs'
+@@ -113,7 +119,7 @@
+     removed=run(['sudo','-n','docker','rm','-f',name]); result['cleanup']=removed.returncode
+     inspect=run(['sudo','-n','docker','inspect',name])
+    else: result['cleanup']=0
+-   result['container_absent']=inspect.returncode!=0 and 'No such' in inspect.stderr
++   result['container_absent']=container_absent_result(inspect)
+    if not result['container_absent']: result['cleanup_error']='container absence unverified: '+inspect.stderr
+   except Exception as exc: result['container_absent']=False;result['cleanup_error']=repr(exc)
+   try:
