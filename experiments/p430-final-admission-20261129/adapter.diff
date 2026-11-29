@@ -1,0 +1,35 @@
+--- experiments/p430-direct-20261129/adapter.py	2026-11-29 13:38:56.509131929 +0100
++++ experiments/p430-final-admission-20261129/adapter.py	2026-11-29 13:46:52.044444948 +0100
+@@ -136,8 +136,9 @@
+  assert policy._host_mem_available_bytes()>=8*1024**3
+  seed_hash=tree_hash(SEED)
+  arm='memory_admission'; batch=arm; begin=time.monotonic(); deadline=begin+240; runid='p43'+uuid.uuid4().hex[:8]
+- parent=None
+- manifest={'run_id':RUN_ID,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'groups':[]}
++ unit=f'arsb-{runid}.slice'
++ parent={'unit':unit,'unit_path':str(pathlib.Path('/run/systemd/system')/unit)}
++ manifest={'run_id':RUN_ID,'parent_unit':unit,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'groups':[]}
+  pcg=None
+  try:
+   parent=policy.create_parent_envelope(runid,4096,2,512,cpu_quota_percent=400)
+@@ -153,13 +154,17 @@
+   manifest['parent_or_batch_error']=repr(exc)
+  finally:
+   try:
+-   if parent is None: raise RuntimeError('parent create failed; absence requires independent verification')
+    policy.remove_parent_envelope(parent)
+-   manifest['parent_removed']=pcg is not None and not pcg.exists()
++   check=run(['sudo','-n','systemctl','show',unit,'--property=ActiveState','--value'])
++   expected=pathlib.Path('/sys/fs/cgroup/arsb.slice')/unit
++   manifest['parent_cleanup_check']={'rc':check.returncode,'state':check.stdout.strip(),'stderr':check.stderr,'unit_file_exists':pathlib.Path(parent['unit_path']).exists(),'cgroup_exists':expected.exists()}
++   manifest['parent_removed']=check.returncode==0 and check.stdout.strip()=='inactive' and not pathlib.Path(parent['unit_path']).exists() and not expected.exists() and (pcg is None or not pcg.exists())
+   except Exception as exc: manifest['parent_removed']=False; manifest['parent_cleanup_error']=repr(exc)
+   manifest['seed_sha256_after']=tree_hash(SEED)
+   if manifest['groups']:
+    group=manifest['groups'][-1]
+    group['valid']=admission_valid(group['dispatch_records'],seed_hash,manifest['seed_sha256_after'],manifest['parent_removed'])
+   manifest['finished_unix']=time.time(); write(run_dir/'manifest.json',manifest)
+-if __name__=='__main__': main()
++ if manifest.get('parent_or_batch_error') or not manifest['groups'] or not manifest['groups'][-1].get('valid'): return 1
++ return 0
++if __name__=='__main__': sys.exit(main())

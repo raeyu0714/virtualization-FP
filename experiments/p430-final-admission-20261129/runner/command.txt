@@ -1,0 +1,1 @@
+runuser -u raeyu -- timeout --signal=TERM --kill-after=10s 240s python3 -I scripts/p430_final_admission_20261129.py
