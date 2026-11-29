@@ -1,0 +1,12 @@
+--- experiments/p5-final-acceptance-20261130/source/e6_parallel_demo.py	2026-11-29 19:25:26.325078421 +0100
++++ experiments/p5-authorized-handoff-20261130/source/e6_parallel_demo.py	2026-11-29 19:46:13.161472023 +0100
+@@ -244,7 +244,8 @@
+ 
+         emit(log, "parallel_overlap", roles=["core_implementer","test_writer"], intervals={r:{k:records[r][k] for k in ("started_at","ended_at")} for r in records})
+         base.host_chown(workspaces["core_implementer"], UIDS["core_implementer"]); base.host_chown(workspaces["test_writer"], UIDS["test_writer"])
+-        implementation_manifest = base.handoff(workspaces['core_implementer'], workspaces['test_writer'], UIDS['core_implementer'], {'src/addpkg/core.py', 'src/addpkg/__init__.py'})
++        from scoped_handoff import transfer, EXACT
++        implementation_manifest = transfer(workspaces['core_implementer'], workspaces['test_writer'], required=EXACT, allowed=EXACT, target_uid=UIDS['test_writer'], target_gid=UIDS['test_writer'])
+         emit(log, 'artifact_handoff', from_role='core_implementer', to_role='test_writer', manifest=implementation_manifest, controlled=True)
+         base.host_chown(workspaces['test_writer'], UIDS['test_writer'])
+         tw = workspaces['test_writer']

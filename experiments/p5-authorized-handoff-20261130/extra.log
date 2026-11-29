@@ -1,0 +1,14 @@
+missing_required PASS source read rejected: Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'core.py'
+
+existing_target_no_overwrite PASS destination write rejected: Traceback (most recent call last):
+  File "<string>", line 12, in <module>
+FileExistsError: [Errno 17] File exists: 'core.py'
+
+absolute PASS unsafe relative path
+dotdot PASS unsafe relative path
+doubleslash PASS unsafe relative path
+nul PASS invalid path
+wrong_uid PASS target must be the non-root test-writer UID/GID
+RESULT [{"name": "missing_required", "status": "PASS"}, {"name": "existing_target_no_overwrite", "status": "PASS"}, {"name": "absolute", "status": "PASS"}, {"name": "dotdot", "status": "PASS"}, {"name": "doubleslash", "status": "PASS"}, {"name": "nul", "status": "PASS"}, {"name": "wrong_uid", "status": "PASS"}]

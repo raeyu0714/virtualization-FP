@@ -1,0 +1,82 @@
+NONROOT_OUTPUT
+{"path": "src/addpkg/__init__.py", "uid": 11003, "gid": 11003, "mode": "0o600", "sha256": "4a6b1c6d2a67d9e2f204bc841f72d6c4d450d591bc22fac9edd3003ebcf8e34a"}
+{"path": "src/addpkg/core.py", "uid": 11003, "gid": 11003, "mode": "0o600", "sha256": "53c1d43dcfd9f26fdf2828f33c09dabaca3693ab10b363efe6c4292efa7ddbac"}
+{"path": "tests/test_add.py", "uid": 11003, "gid": 11003, "mode": "0o644", "sha256": "e7d1c024141fcb1afb7ef72cc474051106ecc0187501e98be27d2f68cb114efc"}
+Looking in links: /wheelhouse
+Processing /wheelhouse/pytest-8.3.4-py3-none-any.whl
+Processing /wheelhouse/iniconfig-2.3.1-py3-none-any.whl (from pytest==8.3.4)
+Processing /wheelhouse/packaging-26.4-py3-none-any.whl (from pytest==8.3.4)
+Processing /wheelhouse/pluggy-1.7.0-py3-none-any.whl (from pytest==8.3.4)
+Installing collected packages: pluggy, packaging, iniconfig, pytest
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-8.3.4
+..............                                                           [100%]
+14 passed in 0.01s
+
+path_traversal PASS unsafe relative path
+expanded_allowlist PASS handoff must use exactly the authorized required and allowed paths
+source_file_symlink PASS source read rejected: Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+OSError: [Errno 40] Too many levels of symbolic links: 'core.py'
+
+source_dir_symlink PASS source read rejected: Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+NotADirectoryError: [Errno 20] Not a directory: 'addpkg'
+
+destination_file_symlink PASS destination write rejected: Traceback (most recent call last):
+  File "<string>", line 12, in <module>
+FileExistsError: [Errno 17] File exists: 'core.py'
+
+destination_dir_symlink PASS destination write rejected: Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+NotADirectoryError: [Errno 20] Not a directory: 'addpkg'
+
+RESULT [
+  {
+    "name": "real_prior_artifacts_and_nonroot_pytest",
+    "status": "PASS",
+    "manifest": [
+      {
+        "path": "src/addpkg/__init__.py",
+        "sha256": "4a6b1c6d2a67d9e2f204bc841f72d6c4d450d591bc22fac9edd3003ebcf8e34a",
+        "size": 74
+      },
+      {
+        "path": "src/addpkg/core.py",
+        "sha256": "53c1d43dcfd9f26fdf2828f33c09dabaca3693ab10b363efe6c4292efa7ddbac",
+        "size": 105
+      }
+    ],
+    "pytest": "14 passed",
+    "test_sha256": "e7d1c024141fcb1afb7ef72cc474051106ecc0187501e98be27d2f68cb114efc"
+  },
+  {
+    "name": "path_traversal",
+    "status": "PASS",
+    "exception": "unsafe relative path"
+  },
+  {
+    "name": "expanded_allowlist",
+    "status": "PASS",
+    "exception": "handoff must use exactly the authorized required and allowed paths"
+  },
+  {
+    "name": "source_file_symlink",
+    "status": "PASS",
+    "exception": "source read rejected: Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nOSError: [Errno 40] Too many levels of symbolic links: 'core.py'\n"
+  },
+  {
+    "name": "source_dir_symlink",
+    "status": "PASS",
+    "exception": "source read rejected: Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nNotADirectoryError: [Errno 20] Not a directory: 'addpkg'\n"
+  },
+  {
+    "name": "destination_file_symlink",
+    "status": "PASS",
+    "exception": "destination write rejected: Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nFileExistsError: [Errno 17] File exists: 'core.py'\n"
+  },
+  {
+    "name": "destination_dir_symlink",
+    "status": "PASS",
+    "exception": "destination write rejected: Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nNotADirectoryError: [Errno 20] Not a directory: 'addpkg'\n"
+  }
+]
