@@ -1,0 +1,20 @@
+{
+  "mode": "private",
+  "prep_seconds": 0.6178211309597827,
+  "pytest_wall_seconds": 0.4010506640188396,
+  "end_to_end_seconds": 1.4447342819767073,
+  "cpu_before": "usage_usec 28993\nuser_usec 17181\nsystem_usec 11812\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+  "cpu_after": "usage_usec 376111\nuser_usec 335777\nsystem_usec 40333\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 5\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+  "memory_peak_bytes": 26001408,
+  "sampled_peak_bytes": 24510464,
+  "pytest_exit_code": 0,
+  "dependency_disk_allocated_bytes": 448225280,
+  "dependency_apparent_bytes": 417697170,
+  "extra_disk_bytes": 448225280,
+  "limits": {
+    "memory.max": "4294967296",
+    "memory.swap.max": "0",
+    "cpu.max": "400000 100000",
+    "pids.max": "512"
+  }
+}

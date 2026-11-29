@@ -1,0 +1,17 @@
+[
+  "sudo",
+  "-n",
+  "docker",
+  "exec",
+  "p4py-private-20261129",
+  "python",
+  "-m",
+  "pytest",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "--basetemp=/tmp/pytest-tmp",
+  "scripts/tests/test_codex_round_boundary.py",
+  "scripts/tests/test_merge_round_traces.py",
+  "scripts/tests/test_codex_prompt_0147.py"
+]

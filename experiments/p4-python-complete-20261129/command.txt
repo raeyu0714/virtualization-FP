@@ -1,0 +1,1 @@
+runuser -u raeyu -- timeout --signal=TERM --kill-after=5s 360s python3 /var/lib/python_pilot_hermes.py
