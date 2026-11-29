@@ -1,0 +1,7 @@
+# P4.2.1 partial-cache pilot: blocked by Desktop connectivity
+
+The requested four pilot executions are **not verified**. Baseline `14cda36b68ca5df18f78837e2f0a771009bdbb53` and the existing seed cache were present on Desktop at preflight. An initial exploration reported insufficient accessible post-baseline patch candidates, but a later independent `git log` read showed multiple ancestor commits were available. Reverse application of authentic ancestor diffs was identified as a potential route; no clean-apply check, suitable header patch, or pilot result was independently verified.
+
+The subsequent SSH continuation exited 255 with `Timeout, server 100.65.86.62 not responding`. A separate retry at 2026-11-29 09:45 CET also returned `ssh: connect to host 100.65.86.62 port 22: Connection timed out`. The exact remote process/container status after that network failure is **UNKNOWN**; do not relaunch or assume cleanup. The original experiment cutoff is 2026-11-29 16:46:36 Desktop time, with final deadline 16:49:36; a continuation must not reset the timer. No hit/miss, CPU, memory, test or integrity result is claimed.
+
+The previous P4.2 0% and 100% endpoint observations remain available in `experiments/p4-three-new-rounds-20261129/` and were not rerun. When connectivity returns, reconcile the exact remote session and project container IDs, collect any real logs and scoped cleanup evidence; do not duplicate an unknown workload. No modification or cleanup on the unavailable host is claimed.
