@@ -1,0 +1,23 @@
+check_id,status,evidence,result
+workspace_cross_worker_denial,PASS,workspace-isolation-live.log,Role UID 11001 successfully wrote own UID-owned tmpfs; denied write to UID 11002-owned tmpfs with Permission denied; exit 0.
+nonroot_runtime,PASS,isolation-probe.log,uid/gid 21001 observed
+readonly_root,PASS,isolation-probe.log,write /blocked rejected Read-only file system
+capabilities_dropped,PASS,isolation-probe.log,CapEff all zero
+cpu_memory_pid_swap_cgroup_limits,PASS,cgroup-host-ancestry2-details.log,Host /proc/<pid>/cgroup gives /system.slice/docker-<ID>.scope for parent/children; host cgroup files cpu.max=25000 100000 memory.max=67108864 pids.max=8 memory.swap.max=0.
+shared_cache_readonly,PASS,isolation-probe.log,"readable, write attempt rejected; cache hash before/after identical"
+artifact_broker_authorized_handoff,PASS,broker-probe.log,manifest hash produced and content promoted
+artifact_broker_unauthorized_path,PASS,broker-probe.log,../escape rejected
+artifact_broker_symlink_escape,PASS,broker-probe.log,existing destination symlink rejected; outside file unchanged
+seccomp_runtime_profile,PASS,seccomp-live-probe.log,"Live process Seccomp=2, Seccomp_filters=1; Docker inspect confirms implicit default (not customized) profile. Exact default profile contents/syscall policy not audited."
+network_none,PASS,isolation-probe.log,connect attempt fails ENETUNREACH; real roles configured --network=none
+host_credentials_not_mounted,PASS,four-role-run/events.jsonl,"real demo evidence says host-only broker token redacted; containers mount CLI executable, not host home/settings"
+normal_demo_cleanup,PASS,container-cleanup.log,"real demo exited 0, no e6-labeled containers remain"
+oom_cleanup,PASS,runner-oom.log,"Bounded named container exited 137 and State.OOMKilled=true; inspect captured before explicit docker rm; inspect-after-cleanup reports no such object. This validates Docker OOM termination/cleanup, not resource behavior of native Scheduler."
+timeout_cleanup,PASS,native-timeout-runner.log,Actual src/agent_resource_sandbox.py run returned status timeout/124 after 1s; process group sent TERM; no sleep descendant observed (pgrep only matched harness command). Docker timeout probe separately required manual exact-name cleanup; not automatic runner behavior.
+actual_four_role_demo,FAIL,four-role-run/events.jsonl,"Four-role workflow and final container test pass, BUT test_writer addpkg collection failed ModuleNotFoundError because package absent from its isolated workspace; compatibility requirement considered overall FAIL."
+actual_demo_cross_worker_workspace_denial,NOT TESTED,workspace-isolation.log; INDEPENDENT-AUDIT.md,Real role bind-mount own-write positive control failed; tmpfs test is separate.
+distinct_parent_child_cgroup_resource_envelopes,NOT TESTED,cgroup-host-ancestry2-details.log,"Shows multiple processes in one Docker cgroup, not distinct parent/child envelope limits."
+sandbox_automatic_oom_cleanup,NOT TESTED,runner-oom.log; INDEPENDENT-AUDIT.md,Docker OOM verified but container manually removed; native runner OOM enforcement not established.
+sandbox_docker_timeout_automatic_cleanup,NOT TESTED,runner-timeout.log; INDEPENDENT-AUDIT.md,Docker timeout required explicit cleanup; native process-group timeout is different.
+p5_probe_final_cleanup,FAIL,INDEPENDENT-AUDIT.md,Two exited P5 probe containers remained and required scoped manual removal.
+baseline_demo_source_equivalence,NOT TESTED,executed-script-sha256.txt; INDEPENDENT-AUDIT.md,Actual demo scripts absent from b2d8bb9 Git tree; baseline equivalence cannot be established.

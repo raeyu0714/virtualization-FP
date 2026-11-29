@@ -14,7 +14,7 @@
 
 </div>
 
-> **目前狀態（2026-11-29）**：P0 資源分析、P1 描述性基準、P2 高壓准入及 P3 跨 Sandbox 共享快取已取得有限範圍成果。P4.1 大型 C++ 建置及 P4.2 三組匹配比較已完成可行性驗證（各一輪）；剩餘 P4.3 四組融合與 P5 最終安全/相容性驗收。以 [最新實驗索引](experiments/README.md) 與 [P4.3 最終規格](docs/P4_FINAL_PROTOCOL.md) 為準，不將單輪結果視為統計顯著性。
+> **目前狀態（2026-11-30）**：P4.3 四組各五輪結果已保存：[最終報告](experiments/p431-factorial-final-20261129/REPORT.md)。固定並行組發生真實 OOM；Admission 組在本工作負載完成所有任務但等待更久。P5 已進行實際四角色與安全抽測，**未通過完整驗收**：test-writer 的角色內測試失敗，實際 workspace 邊界、獨立 parent/child cgroup 與 OOM/timeout 自動清理仍有未測項；所執行 demo 腳本與基準 commit 的等價性無法確認。[P5 報告](experiments/p5-security-acceptance-20261130/P5_REPORT.md)與[獨立稽核](experiments/p5-security-acceptance-20261130/INDEPENDENT-AUDIT.md)列出證據與限制。這些測試不證明可完全防止 sandbox escape。
 
 ## 1. 研究背景與目標
 

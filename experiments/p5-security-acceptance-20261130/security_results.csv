@@ -1,0 +1,17 @@
+check_id,status,evidence,result
+workspace_cross_worker_denial,NOT TESTED,workspace-isolation-live.log,Actual demo bind-mount cross-role probe lacked successful own-write positive control; separate tmpfs DAC probe passed.
+nonroot_runtime,PASS,isolation-probe.log,uid/gid 21001 observed
+readonly_root,PASS,isolation-probe.log,write /blocked rejected Read-only file system
+capabilities_dropped,PASS,isolation-probe.log,CapEff all zero
+cpu_memory_pid_swap_cgroup_limits,NOT TESTED,cgroup-host-ancestry2-details.log,Docker child limits observed; separate parent/child cgroup envelopes not verified.
+shared_cache_readonly,PASS,isolation-probe.log,"readable, write attempt rejected; cache hash before/after identical"
+artifact_broker_authorized_handoff,PASS,broker-probe.log,manifest hash produced and content promoted
+artifact_broker_unauthorized_path,PASS,broker-probe.log,../escape rejected
+artifact_broker_symlink_escape,PASS,broker-probe.log,existing destination symlink rejected; outside file unchanged
+seccomp_runtime_profile,PASS,seccomp-live-probe.log,"Live process Seccomp=2, Seccomp_filters=1; Docker inspect confirms implicit default (not customized) profile. Exact default profile contents/syscall policy not audited."
+network_none,PASS,isolation-probe.log,connect attempt fails ENETUNREACH; real roles configured --network=none
+host_credentials_not_mounted,PASS,four-role-run/events.jsonl,"real demo evidence says host-only broker token redacted; containers mount CLI executable, not host home/settings"
+normal_demo_cleanup,PASS,container-cleanup.log,"real demo exited 0, no e6-labeled containers remain"
+oom_cleanup,NOT TESTED,runner-oom.log,"Docker OOMKilled=true observed; probe manually removed, automatic Sandbox OOM cleanup not verified."
+timeout_cleanup,NOT TESTED,native-timeout-runner.log,Native process timeout tested; Docker container timeout needed manual cleanup and does not prove Sandbox container cleanup.
+actual_four_role_demo,FAIL,four-role-run/events.jsonl,"Four-role workflow and final container test pass, BUT test_writer addpkg collection failed ModuleNotFoundError because package absent from its isolated workspace; compatibility requirement considered overall FAIL."

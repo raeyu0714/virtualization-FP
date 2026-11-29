@@ -1,0 +1,6 @@
+authorized_handoff=PASS manifest=[{'path': 'PLAN.md', 'size': 16, 'sha256': '9241296110c03ff930a3c1ec7bda69f0fbc5137205b6d567000ae3407826ff16'}] bytes='authorized-plan\n'
+parent_traversal_rejected=PASS exception=RuntimeError:unsafe artifact path: ../escape
+destination_symlink_rejected=PASS exception=FileExistsError:[Errno 17] File exists: '/workspace/projects/agent-resource-sandbox/experiments/p5-security-acceptance-20261130/tmp_m1x_kyh/escape'
+outside_unchanged=True
+existing_destination_symlink_rejected=PASS exception=RuntimeError:destination symlink rejected: PLAN.md
+outside_unchanged=True

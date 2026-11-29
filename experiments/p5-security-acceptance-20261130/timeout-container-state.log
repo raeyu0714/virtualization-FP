@@ -1,0 +1,6 @@
+
+error: no such object: 33f46ee3735a
+Error response from daemon: No such container: 33f46ee3735a
+[]
+error: no such object: 33f46ee3735a
+inspect_after_cleanup=1

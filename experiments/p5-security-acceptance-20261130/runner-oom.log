@@ -1,0 +1,7 @@
+oom_exit=137
+exited 137 true 0 50331648 8 none
+container_id=3a95f4928f05ec134e332ca0a406ae5f60c74b023d81b5f83126f247dce29a84
+p5-runner-oom-20261130
+[]
+error: no such object: p5-runner-oom-20261130
+inspect_after_cleanup=1

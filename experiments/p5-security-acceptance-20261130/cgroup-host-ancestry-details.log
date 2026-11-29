@@ -1,0 +1,10 @@
+container=76d9ef2c0be8a307e560121e2cee6f1355c6705e0971f45202d65f9a17445ebb initpid=1953104
+0::/system.slice/docker-76d9ef2c0be8a307e560121e2cee6f1355c6705e0971f45202d65f9a17445ebb.scope
+host_cgroup_path=/system.slice/docker-76d9ef2c0be8a307e560121e2cee6f1355c6705e0971f45202d65f9a17445ebb.scope
+cpu.max=25000 100000
+memory.max=67108864
+pids.max=8
+memory.swap.max=0
+cgroup.procs=1953104
+1953117
+docker_exec_host_pid=

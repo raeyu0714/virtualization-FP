@@ -1,0 +1,5 @@
+uid=11001 gid=11001 groups=11001
+drwx------ 2 11001 11001 4096 Nov 29 17:53 /a
+drwx------ 2 11002 11002 4096 Nov 29 17:52 /b
+touch: cannot touch '/a/owned': Permission denied
+workspace_exit=1

@@ -1,0 +1,2 @@
+0f6d1ea89fffa2aa079afa434ae4b7500141322e32e24429536c9fd939c6f076  /workspace/projects/agent-resource-sandbox/experiments/p5-security-acceptance-20261130/four-role-run/summary.json
+f3995ed1a72ac413fd18535ea41810508f7647223614263b6e77de6a9eda6246  /workspace/projects/agent-resource-sandbox/experiments/p5-security-acceptance-20261130/four-role-run/events.jsonl

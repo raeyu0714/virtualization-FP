@@ -1,0 +1,9 @@
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+Seccomp_filters:	1
+0::/
+/sys/fs/cgroup/{cpu.max,memory.max,pids.max,memory.swap.max} cat: /sys/fs/cgroup/{cpu.max,memory.max,pids.max,memory.swap.max}: No such file or directory
+exit=1
+exited 1 [no-new-privileges] [ALL]  67108864 250000000 8 none
+p5-seccomp-check-20261130

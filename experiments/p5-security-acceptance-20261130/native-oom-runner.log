@@ -1,0 +1,2 @@
+{"task_id": "8ac6867202f34b7aaf6781c2372aaedf", "command": ["python3", "-c", "x=bytearray(1024*1024*1024)"], "status": "succeeded", "queued_at": 1795975343.3624902, "started_at": 1795975343.36288, "finished_at": 1795975343.8477747, "exit_code": 0, "peak_rss_kb": 1057860, "cpu_seconds": 0.48165399999999997, "stdout": "", "stderr": ""}
+runner_exit=0

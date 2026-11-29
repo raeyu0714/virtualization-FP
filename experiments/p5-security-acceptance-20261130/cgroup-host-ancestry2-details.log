@@ -1,0 +1,11 @@
+container=08034f5d0378ed741c79463e3f6219cf627850e84f4af1f64c33d6d08dba20f8 initpid=1953347
+0::/system.slice/docker-08034f5d0378ed741c79463e3f6219cf627850e84f4af1f64c33d6d08dba20f8.scope
+host_cgroup_path=/system.slice/docker-08034f5d0378ed741c79463e3f6219cf627850e84f4af1f64c33d6d08dba20f8.scope
+cpu.max=25000 100000
+memory.max=67108864
+pids.max=8
+memory.swap.max=0
+pid=1953347 0::/system.slice/docker-08034f5d0378ed741c79463e3f6219cf627850e84f4af1f64c33d6d08dba20f8.scope
+pid=1953361 0::/system.slice/docker-08034f5d0378ed741c79463e3f6219cf627850e84f4af1f64c33d6d08dba20f8.scope
+pid=1953434 0::/system.slice/docker-08034f5d0378ed741c79463e3f6219cf627850e84f4af1f64c33d6d08dba20f8.scope
+pid=1953440 0::/system.slice/docker-08034f5d0378ed741c79463e3f6219cf627850e84f4af1f64c33d6d08dba20f8.scope

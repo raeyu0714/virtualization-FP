@@ -1,0 +1,15 @@
+capability,status,evidence
+Docker pinned image,PASS,python:3.12.8-slim digest; present locally
+network disabled role runtime,PASS,--network=none
+read-only root filesystem,PASS,--read-only
+capability drop and no-new-privileges,PASS,--cap-drop ALL; no-new-privileges; CapEff zero
+UID separation,PASS,four distinct UIDs 11001-11004; isolated workspaces
+workspace host ownership enforcement,NOT TESTED,Tmpfs UID DAC probe passed; actual role bind-mount cross-write positive control failed.
+resource cgroups,NOT TESTED,Container child settings observed; distinct parent/child envelope not checked.
+artifact broker path safety,PASS,authorized manifest; traversal and destination symlink rejected
+shared cache contract,PASS,wheelhouse readonly and seed hashes unchanged
+seccomp detail,PASS,Observed Seccomp=2 and one filter (Docker default); policy contents/syscall-level policy not audited. Mode observed only; policy details not audited.
+OOM recovery,NOT TESTED,Docker OOM verified but cleanup explicit; automatic sandbox recovery not verified.
+timeout recovery,NOT TESTED,Native process timeout tested; Docker timeout cleanup manual.
+host credential isolation,PASS,not mounted into role containers; token redacted in evidence
+four-role end-to-end,FAIL,Four roles reached final isolated test pass; test-writer-specific collection failed because addpkg source was absent from its workspace.

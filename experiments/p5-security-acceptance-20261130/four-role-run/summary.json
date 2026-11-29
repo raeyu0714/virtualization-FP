@@ -1,0 +1,27 @@
+{
+  "artifact_sha256": {
+    "ANALYSIS.md": "ad81f793c57522c9ece2d4e380a81c997bb909df6575956e05b8677dfa65412e",
+    "PLAN.md": "41c9c0370722958a0d0cc1d25c8a6b196081969da09a40025e7345bc4750ba13",
+    "REVIEW.md": "00a23d10577c48de800958aa02ae3f3724d557c7eb5c33191c018d76b07918c6",
+    "TEST_ANALYSIS.md": "d9205ac5e55332e1086c5fb83253fd66c0cc543766dbc0da8b3a2134c9914700",
+    "pyproject.toml": "3c5f7a80c86a92c4a3e2c229f7c586b48b69f9cd84e39175afb6b3a4de0fb038",
+    "src/addpkg/__init__.py": "ca61c508ddbcbcf25d5cc599fc74520294f36c5eb042561d85509c52bcc95baa",
+    "src/addpkg/core.py": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+    "tests/test_add.py": "2392edcec8524da5681743e20290bbdfc566415d5c8860463fe5c9bb3a86bedc"
+  },
+  "evidence": "/workspace/projects/agent-resource-sandbox/experiments/p5-security-acceptance-20261130/four-role-run/events.jsonl",
+  "final_test": "passed",
+  "parallel_roles": [
+    "core_implementer",
+    "test_writer"
+  ],
+  "passed": true,
+  "roles": [
+    "planner",
+    "core_implementer",
+    "test_writer",
+    "integrator"
+  ],
+  "sandbox": "Docker network=none, read-only rootfs, cap-drop ALL, no-new-privileges",
+  "scheduler": "two parallel development reservations with cgroup monitoring"
+}

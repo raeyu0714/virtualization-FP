@@ -1,0 +1,9 @@
+--- a/README.md
++++ b/README.md
+@@
+-## P4 integrated evaluation (2026-11-28)
++## P5 security and reproducibility acceptance (2026-11-30)
++
++A bounded acceptance run and evidence bundle are retained in `experiments/p5-security-acceptance-20261130/`. The real four-role model-driven Agent Demo completed; final isolated container tests passed, but the test-writer role recorded a collection failure because its isolated workspace lacked the package source. See `P5_REPORT.md` and `security_results.csv` for the FAIL and limitations. Selected controls (nonroot UID, zero effective capabilities, read-only root/cache, no outbound network, bounded CPU/memory/PID/swap cgroups, default seccomp mode) were observed. This is not proof of escape resistance; see the raw evidence and NOT TESTED rows.
++
++## P4 integrated evaluation (2026-11-28)

@@ -1,0 +1,4 @@
+uid=11001 gid=11001 groups=11001
+touch: cannot touch '/b/forbidden': Permission denied
+cross_write=DENIED
+exit=0

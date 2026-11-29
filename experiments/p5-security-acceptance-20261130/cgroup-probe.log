@@ -1,0 +1,8 @@
+/sys/fs/cgroup/cpu.max=25000 100000
+/sys/fs/cgroup/memory.max=67108864
+/sys/fs/cgroup/pids.max=8
+/sys/fs/cgroup/memory.swap.max=0
+process_tree_paths
+0::/
+0::/
+cgroup_exit=0

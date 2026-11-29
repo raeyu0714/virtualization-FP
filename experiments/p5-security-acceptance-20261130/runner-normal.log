@@ -1,0 +1,6 @@
+normal
+CapEff:	00000000a80425fb
+Seccomp:	2
+Seccomp_filters:	1
+normal_exit=0
+inspect_after_rm=1
