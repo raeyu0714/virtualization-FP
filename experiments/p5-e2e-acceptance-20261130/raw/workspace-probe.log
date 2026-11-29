@@ -1,0 +1,4 @@
+uid 11003 gid 11003
+own_read_write PASS
+peer_r_denied PASS
+peer_w_denied PASS

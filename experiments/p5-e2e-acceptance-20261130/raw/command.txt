@@ -1,0 +1,1 @@
+runuser -u raeyu -- timeout --signal=TERM --kill-after=15s 650s python3 .goal/p5-e2e-165f00b/e6_parallel_demo.py --output experiments/p5-e2e-165f00b/demo --timeout 240

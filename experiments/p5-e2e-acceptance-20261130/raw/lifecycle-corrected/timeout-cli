@@ -1,0 +1,2 @@
+#!/usr/local/bin/python3
+import sys,time;sys.stdin.read();time.sleep(30)

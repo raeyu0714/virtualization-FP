@@ -1,0 +1,2 @@
+#!/usr/bin/python3
+import sys,time;sys.stdin.read();a=bytearray(900*1024*1024);time.sleep(2)

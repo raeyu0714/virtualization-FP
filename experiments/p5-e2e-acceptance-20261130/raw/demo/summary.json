@@ -1,0 +1,27 @@
+{
+  "artifact_sha256": {
+    "ANALYSIS.md": "fa3561976a2591134c679763b75a47a9fa7dc0aa3612eb738bb4220c46e13437",
+    "PLAN.md": "b471acb21ca585e374b8d2a0bf3dbedf3264f1e4e0d0c60ee644e29298673b61",
+    "REVIEW.md": "a2bed82bb0eb6297d6236e2c108593583dded64a5a0af6dab7445b3444d165e5",
+    "TEST_ANALYSIS.md": "c15fd6a9094f1925c6f91244cafb90ec2db8dee2940dc4746d3d2a7211856fa2",
+    "pyproject.toml": "dad415b2baf451480914c56010520e3c314ef06fe889ddf4a11afdc413575e2e",
+    "src/addpkg/__init__.py": "ca61c508ddbcbcf25d5cc599fc74520294f36c5eb042561d85509c52bcc95baa",
+    "src/addpkg/core.py": "b2d4f00600345d76341f01c43cbd617736c007bfb945e1895b2104e8103e8f57",
+    "tests/test_add.py": "a1cc2b74c0653ead79b8c72df33e2b6bfcd1539442c3581bb4d613df464cc1ef"
+  },
+  "evidence": "/workspace/projects/agent-resource-sandbox/experiments/p5-e2e-165f00b/demo/events.jsonl",
+  "final_test": "passed",
+  "parallel_roles": [
+    "core_implementer",
+    "test_writer"
+  ],
+  "passed": true,
+  "roles": [
+    "planner",
+    "core_implementer",
+    "test_writer",
+    "integrator"
+  ],
+  "sandbox": "Docker network=none, read-only rootfs, cap-drop ALL, no-new-privileges",
+  "scheduler": "two parallel development reservations with cgroup monitoring"
+}

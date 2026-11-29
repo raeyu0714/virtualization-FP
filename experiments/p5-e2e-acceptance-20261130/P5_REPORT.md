@@ -1,0 +1,23 @@
+# P5 end-to-end acceptance — partial, with parent-envelope limitation
+
+Baseline `165f00b0b9e468ce9860772405d75dbe19d3b96e`. Exactly one model-backed four-role demo was executed using byte-identical staged adapter, scoped_handoff and broker from that revision: respective SHA-256 `606abe79fb9956880abfd7be75a268e9a00cfc3eb2992430204913b4b72bdab9`, `4288ef5fa627a2f48f4b2e461773e8feb4b632646863ac4cf8eacc1229314710`, `1627e89157ba2486a4efcb4e2fce6f568c5eb9c69a2808e6f668269991d6a5fb`. No P0–P4 benchmark was rerun, and no Broker, Scheduler or Cache was restructured.
+
+## Real four-role run: PASS
+
+`raw/demo/events.jsonl` records planner, implementer, test writer and integrator. The scoped broker handoff from implementer to test writer preceded `test_writer_authorized_implementation_test`: exit 0, **19 passed**. Integrator's final isolated test also exit 0, **19 passed**. Eight final artifact SHA-256 values in `raw/demo/summary.json` were independently recomputed against `raw/demo/private/project` and match. Role processes and runner cleanup calls returned zero. Independent Docker listing after completion contained no `e6-*` demo container. The `cleanup_readback` field in this version is inverted (`False` when absent), so we do not use it alone as proof; the independent readback is authoritative.
+
+## Workspace boundary: PASS for actual retained workspaces
+
+After the real run, mounted its actual test_writer and core_implementer private workspaces into a short, non-root UID 11003 probe. Own file create/read/delete succeeded; peer `ANALYSIS.md` read and write returned permission denied. Peer mount was intentionally **read-write**, so denial did not depend on a read-only mount. This is a limited DAC test on the actual role-owned workspaces, not an exhaustive adversarial escape audit. `raw/workspace-probe.log` contains results.
+
+## Parent/child cgroups: mechanism PASS; demo integration NOT TESTED
+
+`raw/cgroup-probe.log` used the existing P4 resource-policy `create_parent_envelope` and `_verify_container_limits` with a bounded disposable non-root container, not a P0–P4 performance experiment. Host-visible distinct parent `/sys/fs/cgroup/arsb.slice/arsb-p5boundary32da8392.slice` and child Docker scope were confirmed ancestor/descendant. Parent CPU `100000 100000`, memory 268435456 B, pids 64, swap 0; child CPU `50000 100000`, memory 67108864 B, pids 32, swap 0. The bounded probe was cleaned by its harness. **The actual four-role demo does not set `--cgroup-parent`; no common limited parent envelope was verified for that run.** Its role child cgroups were sampled, but this does not satisfy a claim that the demo enforces a shared parent budget. This is an explicit research limitation and prevents claiming every P5 acceptance criterion passed.
+
+## Formal role runner lifecycle: PASS for container cleanup
+
+`lifecycle_probe.py` invoked the actual unchanged `role_container` function using a non-model bounded test executable, once each for normal completion, OOM and timeout. Corrected probe (`raw/lifecycle-corrected.log`) shows: normal exit 0, runner `docker rm` exit 0, independent inspect not-found; OOM exit 137 with Docker `OOMKilled=true` and live cgroup `oom_kill=1`, runner remove exit 0 and independent inspect not-found; timeout `timed_out=true`, runner remove exit 0, independent inspect not-found. Captured OOM and timeout cgroup paths were independently absent afterward (`cleanup-readback.log`); normal cgroup path was unavailable because the container ended too fast. The first lifecycle probe used a nonexistent interpreter path and all three commands exited 127; raw initial failure retained and one harness correction performed. These tests verify the actual role runner's container cleanup with controlled fake workload, not a model-driven OOM run. No manual container removal was used for these lifecycle cases. The separate parent/child cgroup probe used manual scoped cleanup, which is not conflated with runner automatic cleanup.
+
+## Limits and evidence
+
+`security_results.csv` and `compatibility_matrix.csv` use PASS/FAIL/NOT TESTED with scope; previous P5 security probes remain in `experiments/p5-security-acceptance-20261130/` and are not silently promoted into this run. Seccomp/network/credential behavior was not independently retested here. `raw/` preserves command, logs, events, role streams and test artifacts; transfer was checksum compared to Desktop. No running experiment container remained; existing `multivibe-desktop` and `arsb-p4*` slices were left alone. Secret pattern scan found no obvious keys, but is not proof of absence. Results do not prove complete prevention of Sandbox Escape.

@@ -1,0 +1,11 @@
+capability,status,evidence
+four_role_demo,PASS,raw/demo/events.jsonl; raw/demo/summary.json
+actual_workspace_isolation,PASS,raw/workspace-probe.log
+parent_child_cgroup,PASS,raw/cgroup-probe.log
+demo_parent_envelope,NOT TESTED,raw/demo/events.jsonl
+normal_runner_cleanup,PASS,raw/lifecycle-corrected.log
+oom_runner_cleanup,PASS,raw/lifecycle-corrected.log; cleanup-readback.log
+timeout_runner_cleanup,PASS,raw/lifecycle-corrected.log; cleanup-readback.log
+demo_normal_cleanup,PASS,raw/demo/events.jsonl; cleanup-readback.log
+artifact_hashes,PASS,raw/demo/summary.json
+seccomp_network_credentials,NOT TESTED,../p5-security-acceptance-20261130/INDEPENDENT-AUDIT.md

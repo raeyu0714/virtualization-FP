@@ -1,0 +1,11 @@
+check_id,status,evidence,result
+four_role_demo,PASS,raw/demo/events.jsonl; raw/demo/summary.json,One model-backed four-role run; Test Writer post-handoff 19 passed; integrator final 19 passed; eight hashes independently match.
+actual_workspace_isolation,PASS,raw/workspace-probe.log,"Actual test_writer/core_implementer workspaces, UID 11003: own R/W succeeds; peer bind writable but read/write denied."
+parent_child_cgroup,PASS,raw/cgroup-probe.log,Bounded existing P4 envelope/verification functions: distinct parent and child host cgroups and CPU/memory/PID/swap limits; not actual demo runner envelope.
+demo_parent_envelope,NOT TESTED,raw/demo/events.jsonl,Demo runner does not configure cgroup-parent; parent resource budget for this demo not established.
+normal_runner_cleanup,PASS,raw/lifecycle-corrected.log,role_container normal exit 0; rm return 0 and independent not-found.
+oom_runner_cleanup,PASS,raw/lifecycle-corrected.log; cleanup-readback.log,"role_container OOMKilled true, sampled child oom_kill=1, rm return 0; container and cgroup absent."
+timeout_runner_cleanup,PASS,raw/lifecycle-corrected.log; cleanup-readback.log,role_container timed_out true; rm return 0; container and cgroup absent.
+demo_normal_cleanup,PASS,raw/demo/events.jsonl; cleanup-readback.log,All role cleanup calls returned zero; independent docker list showed absent.
+artifact_hashes,PASS,raw/demo/summary.json,Eight final project artifact hashes recomputed and match.
+seccomp_network_credentials,NOT TESTED,../p5-security-acceptance-20261130/INDEPENDENT-AUDIT.md,Not reverified in this run; previous findings retained separately.

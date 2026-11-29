@@ -1,0 +1,41 @@
+{
+  "parent_unit": "arsb-p5boundary32da8392.slice",
+  "parent_path": "/sys/fs/cgroup/arsb.slice/arsb-p5boundary32da8392.slice",
+  "parent_properties": "ControlGroup=/arsb.slice/arsb-p5boundary32da8392.slice\nCPUQuotaPerSecUSec=1s\nMemoryMax=268435456\nMemorySwapMax=0\nTasksMax=64\n",
+  "parent_limits": {
+    "cpu.max": "100000 100000",
+    "memory.max": "268435456",
+    "memory.swap.max": "0",
+    "pids.max": "64"
+  },
+  "launch_rc": 0,
+  "launch_err": "",
+  "child_path": "/sys/fs/cgroup/arsb.slice/arsb-p5boundary32da8392.slice/docker-6647355aa33f06e7588cdd15f114ae477292424bfd9e2174d98c71d8a2bd2848.scope",
+  "child_limits": {
+    "cpu.max": "50000 100000",
+    "memory.max": "67108864",
+    "memory.swap.max": "0",
+    "pids.max": "32"
+  },
+  "verify": {
+    "verified": true,
+    "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p5boundary32da8392.slice/docker-6647355aa33f06e7588cdd15f114ae477292424bfd9e2174d98c71d8a2bd2848.scope",
+    "expected": {
+      "memory_max_bytes": 67108864,
+      "memory_swap_max_bytes": 0,
+      "cpu_max": "50000 100000",
+      "pids_max": 32
+    },
+    "actual": {
+      "memory_max_bytes": 67108864,
+      "memory_swap_max_bytes": 0,
+      "cpu_max": "50000 100000",
+      "pids_max": 32
+    }
+  },
+  "ancestry_ok": true,
+  "status": "PASS",
+  "container_rm_rc": 0,
+  "container_absent": true,
+  "parent_absent": true
+}
