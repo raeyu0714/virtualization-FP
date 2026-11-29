@@ -1,0 +1,114 @@
+EEFEE..                                                                  [100%]
+==================================== ERRORS ====================================
+__________ ERROR at setup of test_worker_normal_command_is_not_killed __________
+scripts/tests/test_p43_adapter_correctness.py:24: in adapter
+    policy = load("p43_test_policy", POLICY_PATH)
+scripts/tests/test_p43_adapter_correctness.py:19: in load
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+scripts/docker_resource_policy.py:22: in <module>
+    _CGROUP_SPEC.loader.exec_module(_CGROUP)
+<frozen importlib._bootstrap_external>:991: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1128: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1186: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/scripts/cgroup_metrics.py'
+____________ ERROR at setup of test_worker_timeout_kills_container _____________
+scripts/tests/test_p43_adapter_correctness.py:24: in adapter
+    policy = load("p43_test_policy", POLICY_PATH)
+scripts/tests/test_p43_adapter_correctness.py:19: in load
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+scripts/docker_resource_policy.py:22: in <module>
+    _CGROUP_SPEC.loader.exec_module(_CGROUP)
+<frozen importlib._bootstrap_external>:991: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1128: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1186: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/scripts/cgroup_metrics.py'
+______ ERROR at setup of test_worker_persists_build_metrics_before_ctest _______
+scripts/tests/test_p43_adapter_correctness.py:24: in adapter
+    policy = load("p43_test_policy", POLICY_PATH)
+scripts/tests/test_p43_adapter_correctness.py:19: in load
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+scripts/docker_resource_policy.py:22: in <module>
+    _CGROUP_SPEC.loader.exec_module(_CGROUP)
+<frozen importlib._bootstrap_external>:991: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1128: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1186: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/scripts/cgroup_metrics.py'
+_ ERROR at setup of test_worker_initialization_exception_still_records_and_cleans _
+scripts/tests/test_p43_adapter_correctness.py:24: in adapter
+    policy = load("p43_test_policy", POLICY_PATH)
+scripts/tests/test_p43_adapter_correctness.py:19: in load
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+scripts/docker_resource_policy.py:22: in <module>
+    _CGROUP_SPEC.loader.exec_module(_CGROUP)
+<frozen importlib._bootstrap_external>:991: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1128: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1186: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/scripts/cgroup_metrics.py'
+=================================== FAILURES ===================================
+_____________________ test_dispatch_no_launch_after_cancel _____________________
+scripts/tests/test_p43_adapter_correctness.py:88: in test_dispatch_no_launch_after_cancel
+    policy=load("p43_cancel_policy",POLICY_PATH); launched=[]
+scripts/tests/test_p43_adapter_correctness.py:19: in load
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+scripts/docker_resource_policy.py:22: in <module>
+    _CGROUP_SPEC.loader.exec_module(_CGROUP)
+<frozen importlib._bootstrap_external>:991: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1128: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1186: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/scripts/cgroup_metrics.py'
+=============================== warnings summary ===============================
+../../.venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /workspace/projects/agent-resource-sandbox/.venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/pytest-cache-files-ibo9dfkg'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../../.venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:429
+  /workspace/projects/agent-resource-sandbox/.venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:429: PytestCacheWarning: could not create cache path /workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/.pytest_cache/v/cache/lastfailed: [Errno 13] Permission denied: '/workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/pytest-cache-files-y3r1d1g6'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+../../.venv/lib/python3.12/site-packages/_pytest/stepwise.py:51
+  /workspace/projects/agent-resource-sandbox/.venv/lib/python3.12/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/.pytest_cache/v/cache/stepwise: [Errno 13] Permission denied: '/workspace/projects/agent-resource-sandbox/experiments/p430-targeted-fix-stage/pytest-cache-files-235jnvyy'
+    session.config.cache.set(STEPWISE_CACHE_DIR, [])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED scripts/tests/test_p43_adapter_correctness.py::test_dispatch_no_launch_after_cancel
+ERROR scripts/tests/test_p43_adapter_correctness.py::test_worker_normal_command_is_not_killed
+ERROR scripts/tests/test_p43_adapter_correctness.py::test_worker_timeout_kills_container
+ERROR scripts/tests/test_p43_adapter_correctness.py::test_worker_persists_build_metrics_before_ctest
+ERROR scripts/tests/test_p43_adapter_correctness.py::test_worker_initialization_exception_still_records_and_cleans
+1 failed, 2 passed, 3 warnings, 4 errors in 0.14s

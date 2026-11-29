@@ -1,0 +1,13 @@
+# P4.3.0 targeted adapter repair — mock tests pass, integration not accepted
+
+The staged copy of the adapter changes the `/work/metrics` mapping to copy the three generated files from `work/metrics` to a separate persistent `metrics` directory; it writes `build-metrics.json` before proceeding to stats and CTest. Timeout, host reserve breach and failed isolation set the dispatch runtime `abort_event`. Worker cleanup checks exact workspace paths and attempts scoped deletion, then records container/workspace absence. `admission_valid` is now a production function consuming the worker interval and queue records, seed hashes and cleanup results; its negative cases are called directly by tests. The existing dispatcher snapshot was not changed; `dispatcher.diff` is empty relative to f345da6.
+
+The staged test command was:
+
+`runuser -u raeyu -- /workspace/projects/agent-resource-sandbox/.venv/bin/python -m pytest -p no:cacheprovider -q scripts/tests/test_p43_adapter_correctness.py --tb=short`
+
+Final result: **8 passed in 0.46s**, exit 0 (`test-output-5.txt`); tests use mocked subprocesses and workers. Prior outputs including missing staging dependency and failures are retained. The tests split pre-phase timeout (no kill expected) and in-phase timeout (kill and abort event expected), and test existing dispatch fixed/admission worker overlap. No Docker or real C++ benchmark was run. Git-style `adapter.diff` is relative to f345da6.
+
+## Important limits / unverified requirements
+
+This is **not accepted as a production-ready adapter**. The test called “before start” exercises deadline expiry before the phase but after mocked container startup, not before Docker launch. Its mock clock and result do not establish every deadline/cancellation race. The pre-CTest data-order test emulates container-created files and checks worker success, but does not independently assert a durable on-disk build-metrics timestamp before CTest; `write()` does not fsync. No dedicated isolation-failure/host-reserve abort regression and no real cleanup/seed hash integration test are present. CTest correctness in the adapter is inferred from subprocess rc, not independently verified test summary. Parent cleanup and workspace checks are newly coded but only mocked; parent creation failure and inspection failures need stronger end-to-end handling. Exact maximum concurrency and queue value interpretation depend on timestamp semantics; no real admission run was done. The full cancellation race in the existing dispatcher is unchanged. These are open issues; 8 passing mocks do not establish the complete user acceptance requirements.
