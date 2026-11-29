@@ -1,0 +1,305 @@
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Ccache version: 14cda36b
+-- Ccache dev mode: OFF
+-- Performing Test std_atomic_without_libatomic
+-- Performing Test std_atomic_without_libatomic - Success
+-- Looking for cpuid.h
+-- Looking for cpuid.h - found
+-- Looking for dirent.h
+-- Looking for dirent.h - found
+-- Looking for linux/fs.h
+-- Looking for linux/fs.h - found
+-- Looking for pwd.h
+-- Looking for pwd.h - found
+-- Looking for sys/clonefile.h
+-- Looking for sys/clonefile.h - not found
+-- Looking for sys/file.h
+-- Looking for sys/file.h - found
+-- Looking for sys/ioctl.h
+-- Looking for sys/ioctl.h - found
+-- Looking for sys/mman.h
+-- Looking for sys/mman.h - found
+-- Looking for sys/sendfile.h
+-- Looking for sys/sendfile.h - found
+-- Looking for sys/utime.h
+-- Looking for sys/utime.h - not found
+-- Looking for sys/wait.h
+-- Looking for sys/wait.h - found
+-- Looking for syslog.h
+-- Looking for syslog.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for utime.h
+-- Looking for utime.h - found
+-- Looking for copy_file_range
+-- Looking for copy_file_range - found
+-- Looking for getopt_long
+-- Looking for getopt_long - found
+-- Looking for getpwuid
+-- Looking for getpwuid - found
+-- Looking for gmtime_r
+-- Looking for gmtime_r - found
+-- Looking for localtime_r
+-- Looking for localtime_r - found
+-- Looking for posix_fallocate
+-- Looking for posix_fallocate - found
+-- Looking for setenv
+-- Looking for setenv - found
+-- Looking for syslog
+-- Looking for syslog - found
+-- Looking for unsetenv
+-- Looking for unsetenv - found
+-- Looking for utimensat
+-- Looking for utimensat - found
+-- Looking for utimes
+-- Looking for utimes - found
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIM
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIM - Success
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIMENSEC
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIMENSEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIMESPEC
+-- Performing Test HAVE_STRUCT_STAT_ST_ATIMESPEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIM
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIM - Success
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIMENSEC
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIMENSEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIMESPEC
+-- Performing Test HAVE_STRUCT_STAT_ST_CTIMESPEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIM
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIM - Success
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIMENSEC
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIMENSEC - Failed
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIMESPEC
+-- Performing Test HAVE_STRUCT_STAT_ST_MTIMESPEC - Failed
+-- Performing Test HAVE_STRUCT_STATFS_F_FSTYPENAME
+-- Performing Test HAVE_STRUCT_STATFS_F_FSTYPENAME - Failed
+-- Performing Test HAVE_AVX2
+-- Performing Test HAVE_AVX2 - Success
+-- Using bundled Blake3 since Blake3>=1.4.0 was not found locally
+-- Using bundled Fmt since Fmt>=8.0.0 was not found locally
+-- Using bundled TlExpected since TlExpected>=1.1.0 was not found locally
+-- Using system Xxhash (/usr/lib/x86_64-linux-gnu/libxxhash.so)
+-- Using system Zstd (/usr/lib/x86_64-linux-gnu/libzstd.so)
+-- Using system doctest (/usr/include/doctest/doctest.h)
+-- Performing Test HAVE_ASM_SSE2
+-- Performing Test HAVE_ASM_SSE2 - Success
+-- Performing Test HAVE_ASM_SSE41
+-- Performing Test HAVE_ASM_SSE41 - Success
+-- Performing Test HAVE_ASM_AVX2
+-- Performing Test HAVE_ASM_AVX2 - Success
+-- Performing Test HAVE_ASM_AVX512
+-- Performing Test HAVE_ASM_AVX512 - Success
+-- Performing Test HAVE_NEON
+-- Performing Test HAVE_NEON - Failed
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+CMake Warning at doc/CMakeLists.txt:8 (message):
+  Could not find asciidoctor; documentation will not be generated
+
+
+-- 
+-- Configuration summary:
+--   Dependencies:
+--     Blake3     1.8.7  BUNDLED
+--     Doctest    2.4.9  SYSTEM (/usr/include/doctest/doctest.h)
+--     Fmt        12.0.0 BUNDLED
+--     TlExpected 1.1.0  BUNDLED
+--     Xxhash     0.8.1  SYSTEM (/usr/lib/x86_64-linux-gnu/libxxhash.so)
+--     Zstd       1.5.4  SYSTEM (/usr/lib/x86_64-linux-gnu/libzstd.so)
+-- 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build
+[1/129] Building CXX object CMakeFiles/ccache.dir/src/ccache/main.cpp.o
+[2/129] Building C object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3.c.o
+[3/129] Building C object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_portable.c.o
+[4/129] Building ASM object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_sse2_x86-64_unix.S.o
+[5/129] Building ASM object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_sse41_x86-64_unix.S.o
+[6/129] Building ASM object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_avx2_x86-64_unix.S.o
+[7/129] Building ASM object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_avx512_x86-64_unix.S.o
+[8/129] Building C object src/third_party/blake3/CMakeFiles/dep_blake3.dir/blake3/blake3_dispatch.c.o
+[9/129] Building CXX object src/third_party/cxxurl/CMakeFiles/dep_cxxurl.dir/cxxurl/url.cpp.o
+[10/129] Linking C static library src/third_party/blake3/libdep_blake3.a
+[11/129] Linking CXX static library src/third_party/cxxurl/libdep_cxxurl.a
+[12/129] Building CXX object src/third_party/fmt/CMakeFiles/dep_fmt.dir/fmt/format.cc.o
+[13/129] Linking CXX static library src/third_party/fmt/libdep_fmt.a
+[14/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/compopt.cpp.o
+[15/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/argprocessing.cpp.o
+In file included from ../../src/src/ccache/argprocessing.hpp:24,
+                 from ../../src/src/ccache/argprocessing.cpp:19:
+In constructor 'constexpr tl::unexpected<E>::unexpected(E&&) [with E = core::Statistic]',
+    inlined from 'constexpr tl::detail::expected_storage_base<T, E, false, true>::expected_storage_base(tl::unexpect_t, Args&& ...) [with Args = {core::Statistic}; tl::detail::enable_if_t<std::is_constructible<E, Args&& ...>::value>* <anonymous> = 0; T = ProcessArgsResult; E = core::Statistic]' at /src/src/third_party/tl-expected/tl/expected.hpp:613:9,
+    inlined from 'constexpr tl::detail::expected_operations_base<ProcessArgsResult, core::Statistic>::expected_operations_base(tl::unexpect_t, Args&& ...) [with Args = {core::Statistic}; tl::detail::enable_if_t<std::is_constructible<core::Statistic, Args&& ...>::value, void>* <anonymous> = 0][inherited from tl::detail::expected_storage_base<ProcessArgsResult, core::Statistic, false, true>]' at /src/src/third_party/tl-expected/tl/expected.hpp:722:38,
+    inlined from 'constexpr tl::detail::expected_copy_base<ProcessArgsResult, core::Statistic, false, true>::expected_copy_base(tl::unexpect_t, Args&& ...) [with Args = {core::Statistic}; tl::detail::enable_if_t<std::is_constructible<core::Statistic, Args&& ...>::value, void>* <anonymous> = 0][inherited from tl::detail::expected_storage_base<ProcessArgsResult, core::Statistic, false, true>]' at /src/src/third_party/tl-expected/tl/expected.hpp:973:41,
+    inlined from 'constexpr tl::detail::expected_move_base<ProcessArgsResult, core::Statistic, false>::expected_move_base(tl::unexpect_t, Args&& ...) [with Args = {core::Statistic}; tl::detail::enable_if_t<std::is_constructible<core::Statistic, Args&& ...>::value, void>* <anonymous> = 0][inherited from tl::detail::expected_storage_base<ProcessArgsResult, core::Statistic, false, true>]' at /src/src/third_party/tl-expected/tl/expected.hpp:1007:35,
+    inlined from 'constexpr tl::detail::expected_copy_assign_base<ProcessArgsResult, core::Statistic, false, true>::expected_copy_assign_base(tl::unexpect_t, Args&& ...) [with Args = {core::Statistic}; tl::detail::enable_if_t<std::is_constructible<core::Statistic, Args&& ...>::value, void>* <anonymous> = 0][inherited from tl::detail::expected_storage_base<ProcessArgsResult, core::Statistic, false, true>]' at /src/src/third_party/tl-expected/tl/expected.hpp:1044:35,
+    inlined from 'constexpr tl::detail::expected_move_assign_base<ProcessArgsResult, core::Statistic, false>::expected_move_assign_base(tl::unexpect_t, Args&& ...) [with Args = {core::Statistic}; tl::detail::enable_if_t<std::is_constructible<core::Statistic, Args&& ...>::value, void>* <anonymous> = 0][inherited from tl::detail::expected_storage_base<ProcessArgsResult, core::Statistic, false, true>]' at /src/src/third_party/tl-expected/tl/expected.hpp:1082:42,
+    inlined from 'constexpr tl::expected<T, E>::expected(tl::unexpected<G>&&) [with G = core::Statistic; tl::detail::enable_if_t<std::is_constructible<E, G&&>::value>* <anonymous> = 0; tl::detail::enable_if_t<std::is_convertible<G&&, E>::value>* <anonymous> = 0; T = ProcessArgsResult; E = core::Statistic]' at /src/src/third_party/tl-expected/tl/expected.hpp:1612:52,
+    inlined from 'tl::expected<ProcessArgsResult, core::Statistic> process_args(Context&)' at ../../src/src/ccache/argprocessing.cpp:2152:42:
+/src/src/third_party/tl-expected/tl/expected.hpp:161:42: warning: '*(int*)((char*)&argument_error + offsetof(std::optional<core::Statistic>,std::optional<core::Statistic>::<unnamed>.std::_Optional_base<core::Statistic, true, true>::<unnamed>))' may be used uninitialized [-Wmaybe-uninitialized]
+  161 |   constexpr explicit unexpected(E &&e) : m_val(std::move(e)) {}
+      |                                          ^~~~~~~~~~~~~~~~~~~
+../../src/src/ccache/argprocessing.cpp: In function 'tl::expected<ProcessArgsResult, core::Statistic> process_args(Context&)':
+../../src/src/ccache/argprocessing.cpp:1952:28: note: '*(int*)((char*)&argument_error + offsetof(std::optional<core::Statistic>,std::optional<core::Statistic>::<unnamed>.std::_Optional_base<core::Statistic, true, true>::<unnamed>))' was declared here
+ 1952 |   std::optional<Statistic> argument_error;
+      |                            ^~~~~~~~~~~~~~
+[16/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/config.cpp.o
+[17/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/context.cpp.o
+[18/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/depfile.cpp.o
+[19/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/execute.cpp.o
+[20/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/hash.cpp.o
+[21/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/hashutil.cpp.o
+[22/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/language.cpp.o
+[23/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/version.cpp.o
+[24/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/progressbar.cpp.o
+[25/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/compiler/clang.cpp.o
+[26/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/signalhandler.cpp.o
+[27/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/inodecache.cpp.o
+[28/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/compiler/msvc.cpp.o
+[29/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/atomicfile.cpp.o
+[30/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/cacheentry.cpp.o
+[31/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/common.cpp.o
+[32/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/filerecompressor.cpp.o
+[33/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/mainoptions.cpp.o
+[34/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/manifest.cpp.o
+[35/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/result.cpp.o
+[36/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/resultextractor.cpp.o
+[37/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/resultinspector.cpp.o
+[38/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/resultretriever.cpp.o
+[39/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/statistics.cpp.o
+In file included from /usr/include/c++/12/ios:40,
+                 from /usr/include/c++/12/istream:38,
+                 from /usr/include/c++/12/sstream:38,
+                 from /usr/include/c++/12/chrono:41,
+                 from ../../src/src/ccache/util/time.hpp:21,
+                 from ../../src/src/ccache/core/statistics.hpp:23,
+                 from ../../src/src/ccache/core/statistics.cpp:19:
+In static member function 'static constexpr std::char_traits<char>::char_type* std::char_traits<char>::copy(char_type*, const char_type*, std::size_t)',
+    inlined from 'static constexpr void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy(_CharT*, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]' at /usr/include/c++/12/bits/basic_string.h:423:21,
+    inlined from 'constexpr std::__cxx11::basic_string<_CharT, _Traits, _Allocator>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_replace(size_type, size_type, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]' at /usr/include/c++/12/bits/basic_string.tcc:532:22,
+    inlined from 'constexpr std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::assign(const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]' at /usr/include/c++/12/bits/basic_string.h:1647:19,
+    inlined from 'constexpr std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]' at /usr/include/c++/12/bits/basic_string.h:815:28,
+    inlined from 'std::string core::Statistics::format_machine_readable(const Config&, const util::TimePoint&, core::StatisticsFormat) const' at ../../src/src/ccache/core/statistics.cpp:570:14:
+/usr/include/c++/12/bits/char_traits.h:431:56: warning: 'void* __builtin_memcpy(void*, const void*, long unsigned int)' accessing 9223372036854775810 or more bytes at offsets -4611686018427387902 and [-4611686018427387903, 4611686018427387904] may overlap up to 9223372036854775813 bytes at offset -3 [-Wrestrict]
+  431 |         return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+      |                                        ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[40/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/statisticscounters.cpp.o
+[41/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/statslog.cpp.o
+[42/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/core/types.cpp.o
+[43/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/storage/local/localstorage.cpp.o
+[44/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/storage/local/statsfile.cpp.o
+[45/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/storage/local/util.cpp.o
+[46/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/storage/remote/client.cpp.o
+[47/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/storage/remote/filestorage.cpp.o
+[48/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/storage/remote/helper.cpp.o
+[49/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/storage/remote/remotestorage.cpp.o
+[50/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/storage/storage.cpp.o
+[51/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/args.cpp.o
+[52/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/assertions.cpp.o
+[53/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/cpu.cpp.o
+[54/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/bytes.cpp.o
+[55/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/configreader.cpp.o
+[56/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/direntry.cpp.o
+[57/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/environment.cpp.o
+[58/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/error.cpp.o
+[59/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/filelock.cpp.o
+[60/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/exec.cpp.o
+[61/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/filesystem.cpp.o
+[62/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/file.cpp.o
+[63/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/lockfile.cpp.o
+[64/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/logging.cpp.o
+[65/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/longlivedlockfilemanager.cpp.o
+[66/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/memorymap.cpp.o
+[67/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/process.cpp.o
+[68/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/path.cpp.o
+[69/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/string.cpp.o
+[70/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/temporaryfile.cpp.o
+[71/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/texttable.cpp.o
+[72/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/time.cpp.o
+[73/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/tokenizer.cpp.o
+[74/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/threadpool.cpp.o
+[75/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/umaskscope.cpp.o
+[76/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/zstd.cpp.o
+[77/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/util/unixsocketclient.cpp.o
+[78/129] Building CXX object src/ccache/CMakeFiles/test-lockfile.dir/test_lockfile.cpp.o
+[79/129] Building CXX object unittest/CMakeFiles/unittest.dir/main.cpp.o
+[80/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_compiler_clang.cpp.o
+[81/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_argprocessing.cpp.o
+[82/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_ccache.cpp.o
+[83/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_compopt.cpp.o
+[84/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_compiler_msvc.cpp.o
+[85/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_compression_types.cpp.o
+[86/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_core_atomicfile.cpp.o
+[87/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_config.cpp.o
+[88/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_core_cacheentry.cpp.o
+[89/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_core_statistics.cpp.o
+[90/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_core_common.cpp.o
+[91/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_core_statisticscounters.cpp.o
+[92/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_core_statslog.cpp.o
+[93/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_hash.cpp.o
+[94/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_depfile.cpp.o
+[95/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_hashutil.cpp.o
+[96/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_storage_local_statsfile.cpp.o
+[97/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_storage_local_util.cpp.o
+[98/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_bitset.cpp.o
+[99/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_args.cpp.o
+In file included from /usr/include/c++/12/string:40,
+                 from /usr/include/c++/12/stdexcept:39,
+                 from /usr/include/c++/12/system_error:41,
+                 from /usr/include/c++/12/bits/fs_fwd.h:35,
+                 from /usr/include/c++/12/filesystem:44,
+                 from ../../src/unittest/testutil.hpp:22,
+                 from ../../src/unittest/test_util_args.cpp:19:
+In static member function 'static constexpr std::char_traits<char>::char_type* std::char_traits<char>::copy(char_type*, const char_type*, std::size_t)',
+    inlined from 'static constexpr void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy(_CharT*, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]' at /usr/include/c++/12/bits/basic_string.h:423:21,
+    inlined from 'constexpr std::__cxx11::basic_string<_CharT, _Traits, _Allocator>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_replace(size_type, size_type, const _CharT*, size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]' at /usr/include/c++/12/bits/basic_string.tcc:532:22,
+    inlined from 'constexpr std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::assign(const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]' at /usr/include/c++/12/bits/basic_string.h:1647:19,
+    inlined from 'constexpr std::__cxx11::basic_string<_CharT, _Traits, _Alloc>& std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::operator=(const _CharT*) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]' at /usr/include/c++/12/bits/basic_string.h:815:28,
+    inlined from 'void DOCTEST_ANON_FUNC_61()' at ../../src/unittest/test_util_args.cpp:494:13:
+/usr/include/c++/12/bits/char_traits.h:431:56: warning: 'void* __builtin_memcpy(void*, const void*, long unsigned int)' accessing 9223372036854775810 or more bytes at offsets -4611686018427387902 and [-4611686018427387903, 4611686018427387904] may overlap up to 9223372036854775813 bytes at offset -3 [-Wrestrict]
+  431 |         return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+      |                                        ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[100/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_bytes.cpp.o
+[101/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_configreader.cpp.o
+[102/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_conversion.cpp.o
+[103/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_environment.cpp.o
+[104/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_direntry.cpp.o
+[105/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_exec.cpp.o
+[106/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_expected.cpp.o
+[107/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_file.cpp.o
+[108/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_filesystem.cpp.o
+[109/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_lockfile.cpp.o
+[110/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_path.cpp.o
+[111/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_string.cpp.o
+[112/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_texttable.cpp.o
+[113/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_threadpool.cpp.o
+[114/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_tokenizer.cpp.o
+[115/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_xxh3_64.cpp.o
+[116/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_xxh3_128.cpp.o
+[117/129] Building CXX object unittest/CMakeFiles/unittest.dir/testutil.cpp.o
+[118/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_util_zstd.cpp.o
+[119/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_inodecache.cpp.o
+[120/129] Building CXX object unittest/CMakeFiles/unittest.dir/test_storage_remote_helper.cpp.o
+[121/129] Building CXX object test/storage/client/CMakeFiles/storage-test-client.dir/main.cpp.o
+[122/129] Building CXX object test/storage/helper/CMakeFiles/ccache-storage-test.dir/main.cpp.o
+[123/129] Building CXX object src/ccache/CMakeFiles/ccache_framework.dir/ccache.cpp.o
+[124/129] Linking CXX static library src/ccache/libccache_framework.a
+[125/129] Linking CXX executable test/storage/client/storage-test-client
+[126/129] Linking CXX executable src/ccache/test-lockfile
+[127/129] Linking CXX executable ccache
+[128/129] Linking CXX executable test/storage/helper/ccache-storage-test
+[129/129] Linking CXX executable unittest/unittest
