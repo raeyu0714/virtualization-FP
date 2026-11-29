@@ -1,0 +1,2 @@
+factor,level_1,level_2,estimand,estimate,n_independent_batches,interpretation
+all,N/A,N/A,factorial effects and interaction on successful independent batch outcomes,N/A,0,No valid factorial batch; pilot infra/workload failure stopped sequence. No effect or significance inference.
