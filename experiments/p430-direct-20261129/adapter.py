@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""P4.3.0 real C++ build adapter for docker_resource_policy.dispatch."""
+import json, os, pathlib, re, shutil, subprocess, sys, time, uuid
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+import docker_resource_policy as policy
+OUT=ROOT/'experiments/p430-admission-repair-20261129'
+RUN_ID=time.strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:8]
+BASE=ROOT/'tools/third_party/ccache'
+SEED=ROOT/'experiments/p4-shared-cache-minimal-20261129/attempt-20261129T022202/seed-cache'
+PATCHDIR=ROOT/'experiments/p4-partial-cache-pilots-20261129'
+IMAGE='sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff'
+REV='14cda36b68ca5df18f78837e2f0a771009bdbb53'
+FLAGS='-G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_TESTING=ON -DENABLE_BENCHMARKS=OFF -DDEPS=LOCAL -DCCACHE_DEV_MODE=OFF -DWARNINGS_AS_ERRORS=OFF -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache'
+PATCHES={'A':'A-localized-cpp.patch','B':'B-shared-header.patch'}
+def run(argv, timeout=15): return subprocess.run(argv,stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=timeout,check=False)
+def write(p,x): p.write_text(json.dumps(x,sort_keys=True,indent=2)+'\n')
+def tree_hash(root):
+ import hashlib
+ h=hashlib.sha256()
+ for p in sorted(root.rglob('*')):
+  h.update(p.relative_to(root).as_posix().encode()+b'\0')
+  if p.is_symlink(): h.update(b'L'+os.readlink(p).encode())
+  elif p.is_file():
+   h.update(b'F')
+   with p.open('rb') as f:
+    for block in iter(lambda:f.read(1024*1024),b''): h.update(block)
+  elif p.is_dir(): h.update(b'D')
+ return h.hexdigest()
+
+def admission_valid(rows,seed_before,seed_after,parent_removed):
+ if not seed_before or seed_before!=seed_after or parent_removed is not True or len(rows)!=2: return False
+ if not all(r.get('exit_code')==0 and r.get('ctest_passed') is True and r.get('container_absent') is True and r.get('workspace_removed') is True for r in rows): return False
+ try:
+  ordered=sorted(rows,key=lambda r:r['launch_started_unix'])
+  first,second=ordered
+  return (first['finished_unix'] <= second['launch_started_unix'] and
+          second['queued_at_unix'] < first['finished_unix'] and
+          second['queue_seconds'] >= first['finished_unix']-second['queued_at_unix'] and
+          first['launch_started_unix'] < first['finished_unix'] and second['launch_started_unix'] < second['finished_unix'])
+ except (KeyError,TypeError): return False
+
+def prelaunch(lim):
+ event=lim.get('runtime',{}).get('abort_event'); avail=policy._host_mem_available_bytes()
+ if (event is not None and event.is_set()) or time.monotonic()>=lim['deadline_monotonic'] or avail is None or avail<8*1024**3:
+  if event is not None: event.set()
+  raise RuntimeError('prelaunch cancellation, deadline or host reserve violation')
+
+def worker(rep,task,arm,lim):
+ role=task[3]; batch=lim['batch']; base=OUT/RUN_ID/batch/role
+ src=base/'src'; work=base/'work'; logs=base/'logs'
+ name=f'arsb-p43-{RUN_ID}-{batch}-{role}-{uuid.uuid4().hex[:8]}'
+ t0=time.monotonic(); q=lim.get('queued_at_unix',time.time()); started=time.time()
+ result={'batch':batch,'worker':role,'arm':arm,'container':name,'queued_at_unix':q,'launch_started_unix':started,'queue_seconds':max(0,started-q)}
+ try:
+  prelaunch(lim)
+  src.mkdir(parents=True); work.mkdir(); logs.mkdir(); work.chmod(0o777)
+  ar=subprocess.Popen(['git','-C',str(BASE),'archive',REV],stdout=subprocess.PIPE)
+  ex=subprocess.run(['tar','-x','-C',str(src)],stdin=ar.stdout,capture_output=True); ar.wait()
+  if ar.returncode or ex.returncode: raise RuntimeError('source extraction failed')
+  patch=PATCHDIR/PATCHES[role]
+  check=run(['git','-C',str(src),'apply','--reverse','--check',str(patch)])
+  if check.returncode: raise RuntimeError(f'{role} reverse patch preflight failed: {check.stderr}')
+  applied=run(['git','-C',str(src),'apply','--reverse',str(patch)])
+  if applied.returncode: raise RuntimeError(f'{role} reverse patch failed: {applied.stderr}')
+  cmd=['sudo','-n','docker','run','-d','--pull=never','--name',name,'--network=none','--cpus=4','--memory=4g','--memory-swap=4g','--pids-limit=512','--cgroup-parent',lim['parent_slice'],'--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--tmpfs','/tmp:rw,exec,nosuid,nodev,size=3g,mode=1777','--mount',f'type=bind,src={src},dst=/src,readonly','--mount',f'type=bind,src={work},dst=/work','--mount',f'type=bind,src={SEED},dst=/cache,readonly','--env','CCACHE_DIR=/cache','--env','CCACHE_BASEDIR=/src','--env','CCACHE_NODIRECT=1','--env','CCACHE_READONLY=true','--env','CCACHE_TEMPDIR=/tmp','--env','CCACHE_STATSLOG=/work/ccache-stats.log',IMAGE,'sh','-ceu','sleep 210']
+  prelaunch(lim)
+  cp=run(cmd,20)
+  if cp.returncode: raise RuntimeError(cp.stderr or f'docker launch rc={cp.returncode}')
+  result['container_started']=True
+  cg=policy._container_cgroup(name)
+  verify=policy._verify_container_limits(name,pathlib.Path(lim['parent_cgroup']),4096,cpus='400000 100000',pids='512')
+  if not verify.get('verified') or not cg or pathlib.Path(lim['parent_cgroup']) not in cg.parents: raise RuntimeError(f'cgroup isolation verification failed: {verify}')
+  result['limit_verification']=verify; result['cgroup']=str(cg)
+  deadline=lim['deadline_monotonic']; phases=[]
+  commands=[('build',['sh','-ceu',f'cmake -S /src -B /work/build {FLAGS} && cmake --build /work/build --parallel 4']),('stats',['sh','-ceu','mkdir -p /work/metrics; ccache --show-log-stats > /work/metrics/build-ccache-log-stats.txt; ccache --show-stats > /work/metrics/build-ccache-stats.txt; cp /work/ccache-stats.log /work/metrics/build-ccache-stats.raw']),('ctest',['ctest','--test-dir','/work/build','--output-on-failure'])]
+  metrics=base/'metrics'; metrics.mkdir()
+  for phase,argv in commands:
+   if phase=='ctest' and not (base/'metrics/build-ccache-stats.raw').is_file(): raise RuntimeError('build ccache stats not durably persisted before CTest')
+   if time.monotonic()>=deadline: raise TimeoutError('240-second group deadline reached')
+   before=policy._CGROUP.snapshot(cg); begin=time.monotonic(); log=logs/f'{phase}.log'
+   with log.open('wb') as outf:
+    proc=subprocess.Popen(['sudo','-n','docker','exec',name,*argv],stdout=outf,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL)
+    while proc.poll() is None:
+     runtime=lim.get('runtime',{}); cancelled=runtime.get('abort_event') is not None and runtime['abort_event'].is_set()
+     avail=policy._host_mem_available_bytes(); reserve=lim.get('host_reserve_bytes',8*1024**3)
+     breached=avail is None or avail<reserve; timed_out=time.monotonic()>=deadline
+     if cancelled or breached or timed_out:
+      subprocess.run(['sudo','-n','docker','kill',name],capture_output=True,text=True,timeout=10); proc.wait(timeout=10)
+      if cancelled: raise RuntimeError(f'{phase} cancelled')
+      if breached: raise RuntimeError(f'{phase} host reserve breach: {avail}')
+      raise TimeoutError('240-second group deadline reached')
+     time.sleep(.1)
+   if time.monotonic()>=deadline: subprocess.run(['sudo','-n','docker','kill',name],capture_output=True,text=True,timeout=10); proc.wait(timeout=10); raise TimeoutError('240-second group deadline reached')
+   after=policy._CGROUP.snapshot(cg); phases.append({'phase':phase,'rc':proc.returncode,'elapsed_seconds':time.monotonic()-begin,'cgroup_before':before,'cgroup_after':after,'cgroup_delta':policy._CGROUP.delta(before,after),'log':str(log)})
+   if phase=='build': write(metrics/'build-metrics.json',phases[-1])
+   if phase=='stats' and proc.returncode==0:
+    for fn in ('build-ccache-log-stats.txt','build-ccache-stats.txt','build-ccache-stats.raw'): shutil.copy2(work/'metrics'/fn,metrics/fn)
+   if phase=='build' and proc.returncode: raise RuntimeError(f'build failed rc={proc.returncode}')
+   if phase=='stats' and proc.returncode: raise RuntimeError(f'build stats persistence failed rc={proc.returncode}')
+   if phase=='ctest' and proc.returncode: raise RuntimeError(f'ctest failed rc={proc.returncode}')
+  result.update(phases=phases,build_cgroup_metrics=phases[0]['cgroup_delta'],build_ccache_hit_miss=(base/'metrics/build-ccache-log-stats.txt').read_text(errors='replace'),build_ccache_raw_stats=str(base/'metrics/build-ccache-stats.raw'),ctest_passed=True,exit_code=0)
+ except Exception as exc:
+  if isinstance(exc,TimeoutError) or 'host reserve breach' in str(exc) or 'cgroup isolation verification failed' in str(exc):
+   event=lim.get('runtime',{}).get('abort_event')
+   if event is not None: event.set()
+  result.update(exit_code=1,error=repr(exc))
+ finally:
+  result['finished_unix']=time.time(); result['elapsed_seconds']=time.monotonic()-t0
+  try:
+   inspect=run(['sudo','-n','docker','inspect',name])
+   if inspect.returncode==0:
+    removed=run(['sudo','-n','docker','rm','-f',name]); result['cleanup']=removed.returncode
+    inspect=run(['sudo','-n','docker','inspect',name])
+   else: result['cleanup']=0
+   result['container_absent']=inspect.returncode!=0 and 'No such' in inspect.stderr
+   if not result['container_absent']: result['cleanup_error']='container absence unverified: '+inspect.stderr
+  except Exception as exc: result['container_absent']=False;result['cleanup_error']=repr(exc)
+  try:
+   for directory in (src,work):
+    if directory.exists():
+     if directory.is_symlink() or directory.resolve().parent != base.resolve(): raise RuntimeError('unsafe workspace path')
+     result.setdefault('workspace_cleanup_rc',[]).append(run(['sudo','-n','rm','-rf','--one-file-system','--',str(directory)]).returncode)
+   result['workspace_removed']=not src.exists() and not work.exists()
+  except Exception as cleanup_error: result['workspace_removed']=False; result['workspace_cleanup_error']=repr(cleanup_error)
+  base.mkdir(parents=True,exist_ok=True); write(base/'result.json',result)
+ return result
+
+def main():
+ OUT.mkdir(parents=True,exist_ok=True,mode=0o700)
+ run_dir=OUT/RUN_ID
+ run_dir.mkdir(mode=0o700)
+ assert BASE.is_dir() and SEED.is_dir() and all((PATCHDIR/v).is_file() for v in PATCHES.values())
+ assert subprocess.check_output(['git','-C',str(BASE),'rev-parse','HEAD'],text=True).strip()==REV
+ assert run(['sudo','-n','docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip()==IMAGE
+ assert policy._host_mem_available_bytes()>=8*1024**3
+ seed_hash=tree_hash(SEED)
+ arm='memory_admission'; batch=arm; begin=time.monotonic(); deadline=begin+240; runid='p43'+uuid.uuid4().hex[:8]
+ parent=None
+ manifest={'run_id':RUN_ID,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'groups':[]}
+ pcg=None
+ try:
+  parent=policy.create_parent_envelope(runid,4096,2,512,cpu_quota_percent=400)
+  props=dict(x.split('=',1) for x in parent['properties'].splitlines() if '=' in x); pcg=(pathlib.Path('/sys/fs/cgroup')/props['ControlGroup'].lstrip('/')).resolve(strict=True)
+  snap=policy._CGROUP.snapshot(pcg); cpu_max=(pcg/'cpu.max').read_text().strip()
+  if snap.get('memory_swap_max_bytes')!=0 or snap.get('memory_max_bytes')!=4096*1024**2 or cpu_max!='400000 100000' or props.get('CPUQuotaPerSecUSec')!='4s': raise RuntimeError(f'parent isolation mismatch snapshot={snap} cpu.max={cpu_max} properties={props}')
+  limits={'run_id':runid,'memory':4096,'swap':4096,'cpus':4,'pids':512,'parent_slice':parent['unit'],'parent_cgroup':str(pcg),'batch':batch,'deadline_monotonic':deadline,'worker_runner':worker,'task_timeout':240}
+  rows=policy.dispatch([(0,1,4096,'A'),(1,1,4096,'B')],1,arm,2,4096,limits)
+  group={'arm':arm,'parent':parent,'parent_snapshot_before':snap,'parent_cpu_max':cpu_max,'deadline_seconds':240,'elapsed_seconds':time.monotonic()-begin,'dispatch_records':rows,'parent_snapshot_after':policy._CGROUP.snapshot(pcg)}
+  group['valid']=False
+  manifest['groups'].append(group)
+ except Exception as exc:
+  manifest['parent_or_batch_error']=repr(exc)
+ finally:
+  try:
+   if parent is None: raise RuntimeError('parent create failed; absence requires independent verification')
+   policy.remove_parent_envelope(parent)
+   manifest['parent_removed']=pcg is not None and not pcg.exists()
+  except Exception as exc: manifest['parent_removed']=False; manifest['parent_cleanup_error']=repr(exc)
+  manifest['seed_sha256_after']=tree_hash(SEED)
+  if manifest['groups']:
+   group=manifest['groups'][-1]
+   group['valid']=admission_valid(group['dispatch_records'],seed_hash,manifest['seed_sha256_after'],manifest['parent_removed'])
+  manifest['finished_unix']=time.time(); write(run_dir/'manifest.json',manifest)
+if __name__=='__main__': main()

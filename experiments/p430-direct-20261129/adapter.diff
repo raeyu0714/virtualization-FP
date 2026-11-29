@@ -1,0 +1,76 @@
+--- experiments/p430-targeted-fix-20261129/adapter.py	2026-11-29 13:24:27.925092729 +0100
++++ experiments/p430-direct-20261129/adapter.py	2026-11-29 13:38:56.509131929 +0100
+@@ -40,6 +40,12 @@
+           first['launch_started_unix'] < first['finished_unix'] and second['launch_started_unix'] < second['finished_unix'])
+  except (KeyError,TypeError): return False
+ 
++def prelaunch(lim):
++ event=lim.get('runtime',{}).get('abort_event'); avail=policy._host_mem_available_bytes()
++ if (event is not None and event.is_set()) or time.monotonic()>=lim['deadline_monotonic'] or avail is None or avail<8*1024**3:
++  if event is not None: event.set()
++  raise RuntimeError('prelaunch cancellation, deadline or host reserve violation')
++
+ def worker(rep,task,arm,lim):
+  role=task[3]; batch=lim['batch']; base=OUT/RUN_ID/batch/role
+  src=base/'src'; work=base/'work'; logs=base/'logs'
+@@ -47,6 +53,7 @@
+  t0=time.monotonic(); q=lim.get('queued_at_unix',time.time()); started=time.time()
+  result={'batch':batch,'worker':role,'arm':arm,'container':name,'queued_at_unix':q,'launch_started_unix':started,'queue_seconds':max(0,started-q)}
+  try:
++  prelaunch(lim)
+   src.mkdir(parents=True); work.mkdir(); logs.mkdir(); work.chmod(0o777)
+   ar=subprocess.Popen(['git','-C',str(BASE),'archive',REV],stdout=subprocess.PIPE)
+   ex=subprocess.run(['tar','-x','-C',str(src)],stdin=ar.stdout,capture_output=True); ar.wait()
+@@ -57,6 +64,7 @@
+   applied=run(['git','-C',str(src),'apply','--reverse',str(patch)])
+   if applied.returncode: raise RuntimeError(f'{role} reverse patch failed: {applied.stderr}')
+   cmd=['sudo','-n','docker','run','-d','--pull=never','--name',name,'--network=none','--cpus=4','--memory=4g','--memory-swap=4g','--pids-limit=512','--cgroup-parent',lim['parent_slice'],'--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--tmpfs','/tmp:rw,exec,nosuid,nodev,size=3g,mode=1777','--mount',f'type=bind,src={src},dst=/src,readonly','--mount',f'type=bind,src={work},dst=/work','--mount',f'type=bind,src={SEED},dst=/cache,readonly','--env','CCACHE_DIR=/cache','--env','CCACHE_BASEDIR=/src','--env','CCACHE_NODIRECT=1','--env','CCACHE_READONLY=true','--env','CCACHE_TEMPDIR=/tmp','--env','CCACHE_STATSLOG=/work/ccache-stats.log',IMAGE,'sh','-ceu','sleep 210']
++  prelaunch(lim)
+   cp=run(cmd,20)
+   if cp.returncode: raise RuntimeError(cp.stderr or f'docker launch rc={cp.returncode}')
+   result['container_started']=True
+@@ -99,10 +107,15 @@
+   result.update(exit_code=1,error=repr(exc))
+  finally:
+   result['finished_unix']=time.time(); result['elapsed_seconds']=time.monotonic()-t0
+-  if result.get('container_started'):
+-   result['cleanup']=run(['sudo','-n','docker','rm','-f',name]).returncode
+-   inspect=run(['sudo','-n','docker','inspect',name]); result['container_absent']=inspect.returncode!=0 and 'No such' in inspect.stderr
+-  else: result['cleanup']=0; result['container_absent']=True
++  try:
++   inspect=run(['sudo','-n','docker','inspect',name])
++   if inspect.returncode==0:
++    removed=run(['sudo','-n','docker','rm','-f',name]); result['cleanup']=removed.returncode
++    inspect=run(['sudo','-n','docker','inspect',name])
++   else: result['cleanup']=0
++   result['container_absent']=inspect.returncode!=0 and 'No such' in inspect.stderr
++   if not result['container_absent']: result['cleanup_error']='container absence unverified: '+inspect.stderr
++  except Exception as exc: result['container_absent']=False;result['cleanup_error']=repr(exc)
+   try:
+    for directory in (src,work):
+     if directory.exists():
+@@ -123,10 +136,11 @@
+  assert policy._host_mem_available_bytes()>=8*1024**3
+  seed_hash=tree_hash(SEED)
+  arm='memory_admission'; batch=arm; begin=time.monotonic(); deadline=begin+240; runid='p43'+uuid.uuid4().hex[:8]
+- parent=policy.create_parent_envelope(runid,4096,2,512,cpu_quota_percent=400)
++ parent=None
+  manifest={'run_id':RUN_ID,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'groups':[]}
+  pcg=None
+  try:
++  parent=policy.create_parent_envelope(runid,4096,2,512,cpu_quota_percent=400)
+   props=dict(x.split('=',1) for x in parent['properties'].splitlines() if '=' in x); pcg=(pathlib.Path('/sys/fs/cgroup')/props['ControlGroup'].lstrip('/')).resolve(strict=True)
+   snap=policy._CGROUP.snapshot(pcg); cpu_max=(pcg/'cpu.max').read_text().strip()
+   if snap.get('memory_swap_max_bytes')!=0 or snap.get('memory_max_bytes')!=4096*1024**2 or cpu_max!='400000 100000' or props.get('CPUQuotaPerSecUSec')!='4s': raise RuntimeError(f'parent isolation mismatch snapshot={snap} cpu.max={cpu_max} properties={props}')
+@@ -135,8 +149,11 @@
+   group={'arm':arm,'parent':parent,'parent_snapshot_before':snap,'parent_cpu_max':cpu_max,'deadline_seconds':240,'elapsed_seconds':time.monotonic()-begin,'dispatch_records':rows,'parent_snapshot_after':policy._CGROUP.snapshot(pcg)}
+   group['valid']=False
+   manifest['groups'].append(group)
++ except Exception as exc:
++  manifest['parent_or_batch_error']=repr(exc)
+  finally:
+   try:
++   if parent is None: raise RuntimeError('parent create failed; absence requires independent verification')
+    policy.remove_parent_envelope(parent)
+    manifest['parent_removed']=pcg is not None and not pcg.exists()
+   except Exception as exc: manifest['parent_removed']=False; manifest['parent_cleanup_error']=repr(exc)
