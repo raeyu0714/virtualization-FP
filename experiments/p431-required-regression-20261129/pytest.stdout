@@ -1,0 +1,14 @@
+...FF                                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_empty_parent_snapshots_fail_protocol ___________________
+scripts/tests/test_p431_final.py:17: in test_empty_parent_snapshots_fail_protocol
+    assert not a.four_worker_acceptance(r,'seed','seed',True,[{'snapshot':{}}])['protocol_valid']
+E   assert not True
+_____________ test_unknown_failure_without_evidence_not_valid_oom ______________
+scripts/tests/test_p431_final.py:21: in test_unknown_failure_without_evidence_not_valid_oom
+    assert not a.four_worker_acceptance(r,'seed','seed',True,[{'snapshot':{}}])['protocol_valid']
+E   assert not True
+=========================== short test summary info ============================
+FAILED scripts/tests/test_p431_final.py::test_empty_parent_snapshots_fail_protocol
+FAILED scripts/tests/test_p431_final.py::test_unknown_failure_without_evidence_not_valid_oom
+2 failed, 3 passed in 0.02s

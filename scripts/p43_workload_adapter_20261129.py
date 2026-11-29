@@ -45,8 +45,9 @@ def four_worker_acceptance(rows,seed_before,seed_after,parent_removed,samples):
  clean=all(r.get('container_absent') is True and r.get('workspace_removed') is True for r in rows)
  contained=all(r.get('limit_verification',{}).get('verified') is True for r in rows)
  intervals=all(isinstance(r.get('launch_started_unix'),(int,float)) and isinstance(r.get('finished_unix'),(int,float)) and r['finished_unix']>r['launch_started_unix'] and isinstance(r.get('queue_seconds'),(int,float)) and r['queue_seconds']>=0 for r in rows)
- telemetry=bool(samples) and all('snapshot' in s for s in samples)
- protocol=ids=={'A1','A2','B1','B2'} and len(rows)==4 and bool(seed_before) and seed_before==seed_after and parent_removed is True and clean and contained and intervals and telemetry
+ telemetry=bool(samples) and all(isinstance(s.get('snapshot'),dict) and s['snapshot'].get('memory_current_bytes') is not None and s['snapshot'].get('memory_peak_bytes') is not None and all(k in s['snapshot'].get('cpu_stat',{}) for k in ('usage_usec','nr_throttled','throttled_usec')) and 'oom' in s['snapshot'].get('memory_events',{}) and 'oom_kill' in s['snapshot'].get('memory_events',{}) and bool(s['snapshot'].get('memory_pressure',{}).get('some')) for s in samples)
+ failures_identified=all(r.get('exit_code')==0 or r.get('oom_verified') is True for r in rows)
+ protocol=ids=={'A1','A2','B1','B2'} and len(rows)==4 and bool(seed_before) and seed_before==seed_after and parent_removed is True and clean and contained and intervals and telemetry and failures_identified
  success=all(r.get('exit_code')==0 and r.get('ctest_passed') is True for r in rows) and len(rows)==4
  return {'protocol_valid':protocol,'workload_success':success}
 
