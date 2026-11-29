@@ -171,3 +171,9 @@ def test_real_dispatch_overlap_and_admission_serialization(monkeypatch):
         assert len(records)==2 and state["peak"]==expected
         overlap=min(x[1] for x in spans)-max(x[0] for x in spans)
         assert (overlap>0)==(arm=="fixed_concurrency")
+
+def test_external_abort_prevents_dispatch(monkeypatch):
+ policy=load('p43_external_abort',POLICY_PATH); event=threading.Event();event.set(); launched=[]
+ monkeypatch.setattr(policy,'_run_one',lambda *args: launched.append(args))
+ records=policy.dispatch([(0,1,1),(1,1,1)],1,'memory_admission',2,2,{'run_id':'mock','abort_event':event})
+ assert not launched and len(records)==2 and all('abort' in r.get('error','') for r in records)

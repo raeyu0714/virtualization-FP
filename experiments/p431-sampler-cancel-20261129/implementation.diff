@@ -1,0 +1,46 @@
+diff --git a/scripts/docker_resource_policy.py b/scripts/docker_resource_policy.py
+index c8a55d7..5e2dc0a 100644
+--- a/scripts/docker_resource_policy.py
++++ b/scripts/docker_resource_policy.py
+@@ -564,7 +564,7 @@ def dispatch(tasks, repeats, arm, concurrency, budget, limits):
+     runtime = {"lock": threading.Lock(), "active": 0, "reserved_mb": 0,
+                "peak_active": 0, "peak_reserved_mb": 0, "decisions": [],
+                "feedback_paused": False, "last_feedback_unix": 0.0,
+-               "parent_current_high_seen": False, "abort_event": threading.Event()}
++               "parent_current_high_seen": False, "abort_event": limits.get("abort_event") or threading.Event()}
+     limits = dict(limits, budget_mb=budget, runtime=runtime,
+                   live_feedback=(arm in {"feedback", "adaptive_feedback"}), sample_interval=0.25,
+                   host_reserve_bytes=limits.get("host_reserve_bytes", 8 * 1024**3))
+diff --git a/scripts/p43_workload_adapter_20261129.py b/scripts/p43_workload_adapter_20261129.py
+index f6a9add..00df8e4 100644
+--- a/scripts/p43_workload_adapter_20261129.py
++++ b/scripts/p43_workload_adapter_20261129.py
+@@ -183,12 +183,13 @@ def main():
+   snap=policy._CGROUP.snapshot(pcg); cpu_max=(pcg/'cpu.max').read_text().strip()
+   if snap.get('memory_swap_max_bytes')!=0 or snap.get('memory_max_bytes')!=args.parent_mb*1024**2 or cpu_max!=f'{args.parent_cpu*1000} 100000': raise RuntimeError(f'parent isolation mismatch snapshot={snap} cpu.max={cpu_max} properties={props}')
+   limits={'run_id':runid,'memory':args.child_mb,'swap':args.child_mb,'cpus':args.child_cpus,'pids':512,'parent_slice':parent['unit'],'parent_cgroup':str(pcg),'batch':batch,'deadline_monotonic':deadline,'worker_runner':worker,'task_timeout':args.deadline,'cache_mode':args.cache_mode,'child_mb':args.child_mb,'child_cpus':args.child_cpus,'seed_sha256':seed_hash,'verify_cache_mount':True}
++  abort=threading.Event(); limits['abort_event']=abort
+   stop=threading.Event(); samples=[]
+   def sample_parent():
+    while not stop.is_set():
+     try:
+      snap=policy._CGROUP.snapshot(pcg); samples.append({'unix':time.time(),'monotonic':time.monotonic(),'snapshot':snap}); write(run_dir/'parent-samples.json',samples)
+-    except Exception as exc: samples.append({'error':repr(exc),'unix':time.time()}); stop.set()
++    except Exception as exc: samples.append({'error':repr(exc),'unix':time.time()}); abort.set(); stop.set()
+     stop.wait(.25)
+   sampler=threading.Thread(target=sample_parent,daemon=True); sampler.start()
+   try: rows=policy.dispatch(tasks,1,arm,args.concurrency,args.parent_mb,limits)
+diff --git a/scripts/tests/test_p43_adapter_correctness.py b/scripts/tests/test_p43_adapter_correctness.py
+index 5a7c0ef..9538c31 100644
+--- a/scripts/tests/test_p43_adapter_correctness.py
++++ b/scripts/tests/test_p43_adapter_correctness.py
+@@ -171,3 +171,9 @@ def test_real_dispatch_overlap_and_admission_serialization(monkeypatch):
+         assert len(records)==2 and state["peak"]==expected
+         overlap=min(x[1] for x in spans)-max(x[0] for x in spans)
+         assert (overlap>0)==(arm=="fixed_concurrency")
++
++def test_external_abort_prevents_dispatch(monkeypatch):
++ policy=load('p43_external_abort',POLICY_PATH); event=threading.Event();event.set(); launched=[]
++ monkeypatch.setattr(policy,'_run_one',lambda *args: launched.append(args))
++ records=policy.dispatch([(0,1,1),(1,1,1)],1,'memory_admission',2,2,{'run_id':'mock','abort_event':event})
++ assert not launched and len(records)==2 and all('abort' in r.get('error','') for r in records)

@@ -564,7 +564,7 @@ def dispatch(tasks, repeats, arm, concurrency, budget, limits):
     runtime = {"lock": threading.Lock(), "active": 0, "reserved_mb": 0,
                "peak_active": 0, "peak_reserved_mb": 0, "decisions": [],
                "feedback_paused": False, "last_feedback_unix": 0.0,
-               "parent_current_high_seen": False, "abort_event": threading.Event()}
+               "parent_current_high_seen": False, "abort_event": limits.get("abort_event") or threading.Event()}
     limits = dict(limits, budget_mb=budget, runtime=runtime,
                   live_feedback=(arm in {"feedback", "adaptive_feedback"}), sample_interval=0.25,
                   host_reserve_bytes=limits.get("host_reserve_bytes", 8 * 1024**3))

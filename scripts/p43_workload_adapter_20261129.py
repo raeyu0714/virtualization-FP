@@ -183,12 +183,13 @@ def main():
   snap=policy._CGROUP.snapshot(pcg); cpu_max=(pcg/'cpu.max').read_text().strip()
   if snap.get('memory_swap_max_bytes')!=0 or snap.get('memory_max_bytes')!=args.parent_mb*1024**2 or cpu_max!=f'{args.parent_cpu*1000} 100000': raise RuntimeError(f'parent isolation mismatch snapshot={snap} cpu.max={cpu_max} properties={props}')
   limits={'run_id':runid,'memory':args.child_mb,'swap':args.child_mb,'cpus':args.child_cpus,'pids':512,'parent_slice':parent['unit'],'parent_cgroup':str(pcg),'batch':batch,'deadline_monotonic':deadline,'worker_runner':worker,'task_timeout':args.deadline,'cache_mode':args.cache_mode,'child_mb':args.child_mb,'child_cpus':args.child_cpus,'seed_sha256':seed_hash,'verify_cache_mount':True}
+  abort=threading.Event(); limits['abort_event']=abort
   stop=threading.Event(); samples=[]
   def sample_parent():
    while not stop.is_set():
     try:
      snap=policy._CGROUP.snapshot(pcg); samples.append({'unix':time.time(),'monotonic':time.monotonic(),'snapshot':snap}); write(run_dir/'parent-samples.json',samples)
-    except Exception as exc: samples.append({'error':repr(exc),'unix':time.time()}); stop.set()
+    except Exception as exc: samples.append({'error':repr(exc),'unix':time.time()}); abort.set(); stop.set()
     stop.wait(.25)
   sampler=threading.Thread(target=sample_parent,daemon=True); sampler.start()
   try: rows=policy.dispatch(tasks,1,arm,args.concurrency,args.parent_mb,limits)
