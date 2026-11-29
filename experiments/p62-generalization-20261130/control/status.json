@@ -1,0 +1,197 @@
+{
+  "state": "complete",
+  "batches": [
+    {
+      "strategy": "R1",
+      "workload": "W1",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R1",
+        "--workload",
+        "W1"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-live-20261130/20261130T040954-22ca1daa/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 97.71372766699642
+    },
+    {
+      "strategy": "R3",
+      "workload": "W1",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R3",
+        "--workload",
+        "W1"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-live-20261130/20261130T041132-295c07b5/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 174.05541533895303
+    },
+    {
+      "strategy": "R4",
+      "workload": "W1",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R4",
+        "--workload",
+        "W1"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-live-20261130/20261130T041427-10bea4a1/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 70.9422553840559
+    },
+    {
+      "strategy": "R1",
+      "workload": "W2",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R1",
+        "--workload",
+        "W2"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-live-20261130/20261130T041538-8d3e6392/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 141.97090550197754
+    },
+    {
+      "strategy": "R3",
+      "workload": "W2",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R3",
+        "--workload",
+        "W2"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-live-20261130/20261130T041801-55f6efa5/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 215.2850229140604
+    },
+    {
+      "strategy": "R4",
+      "workload": "W2",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R4",
+        "--workload",
+        "W2"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-live-20261130/20261130T042137-6bb19c02/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 215.18991044000722
+    },
+    {
+      "strategy": "R1",
+      "workload": "W3",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R1",
+        "--workload",
+        "W3"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-live-20261130/20261130T042512-7ea03381/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 122.0302630540682
+    },
+    {
+      "strategy": "R3",
+      "workload": "W3",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R3",
+        "--workload",
+        "W3"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-live-20261130/20261130T042715-fa4a849e/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 194.47297057299875
+    },
+    {
+      "strategy": "R4",
+      "workload": "W3",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R4",
+        "--workload",
+        "W3"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p62-generalization-live-20261130/20261130T043030-4168a59e/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 121.95261787599884
+    }
+  ],
+  "start_unix": 1795982994.769021,
+  "cutoff_unix": 1795984970,
+  "finished_unix": 1795984352.530827
+}

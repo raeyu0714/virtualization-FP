@@ -1,0 +1,19 @@
+--- experiments/p61-adaptive-20261130/scripts/p61_runner.py	2026-11-29 20:36:31.176904405 +0100
++++ experiments/p62-generalization-20261130/scripts/p61_runner.py	2026-11-29 21:08:36.626638818 +0100
+@@ -4,12 +4,12 @@
+ import adaptive_admission as adaptive
+ from types import SimpleNamespace
+ 
+-a.OUT=a.ROOT/'experiments/p61-adaptive-live-20261130'
++a.OUT=a.ROOT/'experiments/p62-generalization-live-20261130'
+ 
+ def main():
+- ap=argparse.ArgumentParser();ap.add_argument('--strategy',choices=['R0','R1','R2','R3','R4'],required=True);args=ap.parse_args(); strategy=args.strategy
+- cfg={'R0':('fixed_concurrency',1),'R1':('fixed_concurrency',2),'R2':('fixed_concurrency',4),'R3':('memory_admission',4),'R4':('adaptive_admission',4)};arm,concurrency=cfg[strategy];tasks=a.task_config('fixed_concurrency','shared_readonly',2048)
+- out=a.OUT/a.RUN_ID;out.mkdir(parents=True,exist_ok=False);start=time.monotonic();deadline=start+280;runid='p61'+uuid.uuid4().hex[:8];unit='arsb-'+runid+'.slice';parent={'unit':unit,'unit_path':'/run/systemd/system/'+unit};pcg=None;stop=threading.Event();abort=threading.Event();samples=[];decisions=[];seed=a.tree_hash(a.SEED);profile=json.loads((pathlib.Path(__file__).resolve().parent.parent/'reservation_profile.json').read_text());m={'strategy':strategy,'seed_before':seed,'run_id':a.RUN_ID,'resources':{'parent_mb':2432,'parent_cpu_percent':400,'child_mb':2048,'child_cpus':4,'swap_mb':0,'concurrency':concurrency},'source_revision':a.REV,'image':a.IMAGE,'profile':profile,'start_unix':time.time()}
++ ap=argparse.ArgumentParser();ap.add_argument('--strategy',choices=['R1','R3','R4'],required=True);ap.add_argument('--workload',choices=['W1','W2','W3'],required=True);args=ap.parse_args(); strategy=args.strategy
++ cfg={'R0':('fixed_concurrency',1),'R1':('fixed_concurrency',2),'R2':('fixed_concurrency',4),'R3':('memory_admission',4),'R4':('adaptive_admission',4)};arm,concurrency=cfg[strategy];sequence={'W1':'AAAA','W2':'BBBB','W3':'ABAB'}[args.workload];tasks=[(i,1,2048,kind,f'{kind}{i+1}') for i,kind in enumerate(sequence)]
++ out=a.OUT/a.RUN_ID;out.mkdir(parents=True,exist_ok=False);start=time.monotonic();deadline=start+280;runid='p62'+uuid.uuid4().hex[:8];unit='arsb-'+runid+'.slice';parent={'unit':unit,'unit_path':'/run/systemd/system/'+unit};pcg=None;stop=threading.Event();abort=threading.Event();samples=[];decisions=[];seed=a.tree_hash(a.SEED);profile=json.loads((pathlib.Path(__file__).resolve().parent.parent/'reservation_profile.json').read_text());m={'strategy':strategy,'workload':args.workload,'sequence':sequence,'seed_before':seed,'run_id':a.RUN_ID,'resources':{'parent_mb':2432,'parent_cpu_percent':400,'child_mb':2048,'child_cpus':4,'swap_mb':0,'concurrency':concurrency},'source_revision':a.REV,'image':a.IMAGE,'profile':profile,'start_unix':time.time()}
+  try:
+   parent=policy.create_parent_envelope(runid,2432,4,512,cpu_quota_percent=400);props=dict(x.split('=',1) for x in parent['properties'].splitlines() if '=' in x);pcg=(pathlib.Path('/sys/fs/cgroup')/props['ControlGroup'].lstrip('/')).resolve(strict=True);snap=policy._CGROUP.snapshot(pcg);cpumax=(pcg/'cpu.max').read_text().strip();assert snap['memory_max_bytes']==2432*1024**2 and snap['memory_swap_max_bytes']==0 and cpumax=='400000 100000';m['parent_before']=snap;m['parent_cpu_max']=cpumax;m['parent']=parent
+   def sample():
