@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/projects/agent-resource-sandbox/scripts/p4_patchb_final_20261129.py", line 120, in <module>
+    try:main()
+        ^^^^^^
+  File "/workspace/projects/agent-resource-sandbox/scripts/p4_patchb_final_20261129.py", line 114, in main
+    shutil.copy2(work/'ccache-stats.log',rd/'ccache-stats.log') if (work/'ccache-stats.log').exists() else None; shutil.copy2(work/'build/compile_commands.json',rd/'compile_commands.json') if (work/'build/compile_commands.json').exists() else None; shutil.rmtree(source); shutil.rmtree(work); shutil.rmtree(cache,ignore_errors=True)
+                                                                                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/shutil.py", line 785, in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+  File "/usr/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onexc)
+  File "/usr/lib/python3.12/shutil.py", line 717, in _rmtree_safe_fd
+    onexc(os.unlink, fullname, err)
+  File "/usr/lib/python3.12/shutil.py", line 715, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+PermissionError: [Errno 13] Permission denied: '.ninja_deps'

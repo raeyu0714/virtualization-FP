@@ -1,0 +1,5 @@
+patch,mode,hits,misses,cacheable,hit_pct,build_wall_s,build_cpu_s,sampled_peak_bytes,cgroup_peak_bytes,ctest_rc,ctest_skipped,mounted_cache_unchanged
+A-localized-cpp,warm,114,2,116,98.28,6.363127867982257,17.686278,408940544,438562816,0,21,False
+A-localized-cpp,shared-readonly,114,2,116,98.28,6.358886133006308,17.865232,396541952,434794496,0,21,True
+B-shared-header,warm,92,24,116,79.31,16.957051752950065,58.363703,1185513472,1234071552,0,21,False
+B-shared-header,shared-readonly,92,24,116,79.31,16.98077560798265,57.835448,1157918720,1222975488,0,21,True
