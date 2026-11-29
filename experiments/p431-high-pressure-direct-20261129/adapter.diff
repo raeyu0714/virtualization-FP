@@ -1,0 +1,28 @@
+--- experiments/p431-g2-pilot-20261129/scripts/p43_workload_adapter_20261129.py	2026-11-29 14:31:17.683498770 +0100
++++ experiments/p431-high-pressure-direct-20261129/p43_workload_adapter_20261129.py	2026-11-29 14:48:42.073482688 +0100
+@@ -100,6 +100,7 @@
+   verify=policy._verify_container_limits(name,pathlib.Path(lim['parent_cgroup']),lim.get('child_mb',4096),cpus=f"{int(lim.get('child_cpus',4)*100000)} 100000",pids='512')
+   if not verify.get('verified') or not cg or pathlib.Path(lim['parent_cgroup']) not in cg.parents: raise RuntimeError(f'cgroup isolation verification failed: {verify}')
+   result['limit_verification']=verify; result['cgroup']=str(cg)
++  result['cgroup_initial_snapshot']=policy._CGROUP.snapshot(cg)
+   if lim.get('verify_cache_mount',False):
+    probe=run(['sudo','-n','docker','exec',name,'sh','-ceu',"if touch /cache/.arsb-probe 2>/dev/null; then rm /cache/.arsb-probe; echo writable; else echo readonly; fi"])
+    result['cache_write_probe']=probe.stdout.strip()
+@@ -139,6 +140,17 @@
+   result.update(exit_code=1,error=repr(exc))
+  finally:
+   result['finished_unix']=time.time(); result['elapsed_seconds']=time.monotonic()-t0
++  if result.get('container_started'):
++   try:
++    evidence=run(['sudo','-n','docker','inspect','--format','{{json .State}}',name]); result['docker_state_evidence']={'rc':evidence.returncode,'stdout':evidence.stdout,'stderr':evidence.stderr}
++    if result.get('cgroup'):
++     try: result['cgroup_final_snapshot']=policy._CGROUP.snapshot(pathlib.Path(result['cgroup']))
++     except Exception as e: result['cgroup_final_error']=repr(e)
++    initial=result.get('cgroup_initial_snapshot',{}).get('memory_events',{}); final=result.get('cgroup_final_snapshot',{}).get('memory_events',{})
++    try: state=json.loads(evidence.stdout) if evidence.returncode==0 else {}
++    except (ValueError,TypeError): state={}
++    result['oom_verified']=state.get('OOMKilled') is True or (initial.get('oom_kill') is not None and final.get('oom_kill') is not None and final['oom_kill']>initial['oom_kill'])
++   except Exception as e: result['oom_evidence_error']=repr(e)
+   try:
+    inspect=run(['sudo','-n','docker','inspect',name])
+    if inspect.returncode==0:

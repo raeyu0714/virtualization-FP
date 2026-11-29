@@ -1,0 +1,1 @@
+runuser -u raeyu -- timeout --signal=TERM --kill-after=10s 240s python3 -I experiments/p431-pressure-stage/scripts/p43_workload_adapter_20261129.py --arm fixed_concurrency --cache-mode shared_readonly --parent-cpu 400 --parent-mb 2432 --child-mb 2048 --child-cpus 4 --concurrency 4 --deadline 230
