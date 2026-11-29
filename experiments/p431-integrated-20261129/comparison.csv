@@ -1,0 +1,5 @@
+group,admission,cache,status,makespan,throughput,queue,cpu,memory_peak,oom,psi,hit_rate,storage,ctest
+G0,fixed_concurrency,private_warm,not_run,,,,,,,,,
+G1,memory_admission,private_warm,not_run,,,,,,,,,
+G2,fixed_concurrency,shared_readonly,not_run,,,,,,,,,
+G3,memory_admission,shared_readonly,not_run,,,,,,,,,

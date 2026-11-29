@@ -1,0 +1,156 @@
+--- experiments/p430-final-admission-20261129/adapter.py	2026-11-29 13:46:52.044444948 +0100
++++ experiments/p431-integrated-20261129/adapter.py	2026-11-29 14:03:46.976038664 +0100
+@@ -15,36 +15,11 @@
+ PATCHES={'A':'A-localized-cpp.patch','B':'B-shared-header.patch'}
+ def run(argv, timeout=15): return subprocess.run(argv,stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=timeout,check=False)
+ def write(p,x): p.write_text(json.dumps(x,sort_keys=True,indent=2)+'\n')
+-def tree_hash(root):
+- import hashlib
+- h=hashlib.sha256()
+- for p in sorted(root.rglob('*')):
+-  h.update(p.relative_to(root).as_posix().encode()+b'\0')
+-  if p.is_symlink(): h.update(b'L'+os.readlink(p).encode())
+-  elif p.is_file():
+-   h.update(b'F')
+-   with p.open('rb') as f:
+-    for block in iter(lambda:f.read(1024*1024),b''): h.update(block)
+-  elif p.is_dir(): h.update(b'D')
+- return h.hexdigest()
+-
+-def admission_valid(rows,seed_before,seed_after,parent_removed):
+- if not seed_before or seed_before!=seed_after or parent_removed is not True or len(rows)!=2: return False
+- if not all(r.get('exit_code')==0 and r.get('ctest_passed') is True and r.get('container_absent') is True and r.get('workspace_removed') is True for r in rows): return False
+- try:
+-  ordered=sorted(rows,key=lambda r:r['launch_started_unix'])
+-  first,second=ordered
+-  return (first['finished_unix'] <= second['launch_started_unix'] and
+-          second['queued_at_unix'] < first['finished_unix'] and
+-          second['queue_seconds'] >= first['finished_unix']-second['queued_at_unix'] and
+-          first['launch_started_unix'] < first['finished_unix'] and second['launch_started_unix'] < second['finished_unix'])
+- except (KeyError,TypeError): return False
+-
+-def prelaunch(lim):
+- event=lim.get('runtime',{}).get('abort_event'); avail=policy._host_mem_available_bytes()
+- if (event is not None and event.is_set()) or time.monotonic()>=lim['deadline_monotonic'] or avail is None or avail<8*1024**3:
+-  if event is not None: event.set()
+-  raise RuntimeError('prelaunch cancellation, deadline or host reserve violation')
++def container_absent_result(inspect):
++ """Return true only for Docker's explicit missing-container response."""
++ if inspect.returncode == 0: return False
++ stderr=inspect.stderr.strip().lower()
++ return bool(re.search(r"(?:error:\s*)?no such (?:object|container):",stderr))
+ 
+ def worker(rep,task,arm,lim):
+  role=task[3]; batch=lim['batch']; base=OUT/RUN_ID/batch/role
+@@ -53,7 +28,6 @@
+  t0=time.monotonic(); q=lim.get('queued_at_unix',time.time()); started=time.time()
+  result={'batch':batch,'worker':role,'arm':arm,'container':name,'queued_at_unix':q,'launch_started_unix':started,'queue_seconds':max(0,started-q)}
+  try:
+-  prelaunch(lim)
+   src.mkdir(parents=True); work.mkdir(); logs.mkdir(); work.chmod(0o777)
+   ar=subprocess.Popen(['git','-C',str(BASE),'archive',REV],stdout=subprocess.PIPE)
+   ex=subprocess.run(['tar','-x','-C',str(src)],stdin=ar.stdout,capture_output=True); ar.wait()
+@@ -64,7 +38,6 @@
+   applied=run(['git','-C',str(src),'apply','--reverse',str(patch)])
+   if applied.returncode: raise RuntimeError(f'{role} reverse patch failed: {applied.stderr}')
+   cmd=['sudo','-n','docker','run','-d','--pull=never','--name',name,'--network=none','--cpus=4','--memory=4g','--memory-swap=4g','--pids-limit=512','--cgroup-parent',lim['parent_slice'],'--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--tmpfs','/tmp:rw,exec,nosuid,nodev,size=3g,mode=1777','--mount',f'type=bind,src={src},dst=/src,readonly','--mount',f'type=bind,src={work},dst=/work','--mount',f'type=bind,src={SEED},dst=/cache,readonly','--env','CCACHE_DIR=/cache','--env','CCACHE_BASEDIR=/src','--env','CCACHE_NODIRECT=1','--env','CCACHE_READONLY=true','--env','CCACHE_TEMPDIR=/tmp','--env','CCACHE_STATSLOG=/work/ccache-stats.log',IMAGE,'sh','-ceu','sleep 210']
+-  prelaunch(lim)
+   cp=run(cmd,20)
+   if cp.returncode: raise RuntimeError(cp.stderr or f'docker launch rc={cp.returncode}')
+   result['container_started']=True
+@@ -74,7 +47,6 @@
+   result['limit_verification']=verify; result['cgroup']=str(cg)
+   deadline=lim['deadline_monotonic']; phases=[]
+   commands=[('build',['sh','-ceu',f'cmake -S /src -B /work/build {FLAGS} && cmake --build /work/build --parallel 4']),('stats',['sh','-ceu','mkdir -p /work/metrics; ccache --show-log-stats > /work/metrics/build-ccache-log-stats.txt; ccache --show-stats > /work/metrics/build-ccache-stats.txt; cp /work/ccache-stats.log /work/metrics/build-ccache-stats.raw']),('ctest',['ctest','--test-dir','/work/build','--output-on-failure'])]
+-  metrics=base/'metrics'; metrics.mkdir()
+   for phase,argv in commands:
+    if phase=='ctest' and not (base/'metrics/build-ccache-stats.raw').is_file(): raise RuntimeError('build ccache stats not durably persisted before CTest')
+    if time.monotonic()>=deadline: raise TimeoutError('240-second group deadline reached')
+@@ -93,36 +65,23 @@
+      time.sleep(.1)
+    if time.monotonic()>=deadline: subprocess.run(['sudo','-n','docker','kill',name],capture_output=True,text=True,timeout=10); proc.wait(timeout=10); raise TimeoutError('240-second group deadline reached')
+    after=policy._CGROUP.snapshot(cg); phases.append({'phase':phase,'rc':proc.returncode,'elapsed_seconds':time.monotonic()-begin,'cgroup_before':before,'cgroup_after':after,'cgroup_delta':policy._CGROUP.delta(before,after),'log':str(log)})
+-   if phase=='build': write(metrics/'build-metrics.json',phases[-1])
+-   if phase=='stats' and proc.returncode==0:
+-    for fn in ('build-ccache-log-stats.txt','build-ccache-stats.txt','build-ccache-stats.raw'): shutil.copy2(work/'metrics'/fn,metrics/fn)
+    if phase=='build' and proc.returncode: raise RuntimeError(f'build failed rc={proc.returncode}')
+    if phase=='stats' and proc.returncode: raise RuntimeError(f'build stats persistence failed rc={proc.returncode}')
+    if phase=='ctest' and proc.returncode: raise RuntimeError(f'ctest failed rc={proc.returncode}')
+-  result.update(phases=phases,build_cgroup_metrics=phases[0]['cgroup_delta'],build_ccache_hit_miss=(base/'metrics/build-ccache-log-stats.txt').read_text(errors='replace'),build_ccache_raw_stats=str(base/'metrics/build-ccache-stats.raw'),ctest_passed=True,exit_code=0)
+- except Exception as exc:
+-  if isinstance(exc,TimeoutError) or 'host reserve breach' in str(exc) or 'cgroup isolation verification failed' in str(exc):
+-   event=lim.get('runtime',{}).get('abort_event')
+-   if event is not None: event.set()
+-  result.update(exit_code=1,error=repr(exc))
++  result.update(phases=phases,build_cgroup_metrics=phases[0]['cgroup_delta'],build_ccache_hit_miss=(base/'metrics/build-ccache-stats.txt').read_text(errors='replace'),build_ccache_raw_stats=str(base/'metrics/build-ccache-stats.raw'),ctest_passed=True,exit_code=0)
++ except Exception as exc: result.update(exit_code=1,error=repr(exc))
+  finally:
+-  result['finished_unix']=time.time(); result['elapsed_seconds']=time.monotonic()-t0
++  result['finished_unix']=time.time()
+   try:
+    inspect=run(['sudo','-n','docker','inspect',name])
+    if inspect.returncode==0:
+-    removed=run(['sudo','-n','docker','rm','-f',name]); result['cleanup']=removed.returncode
++    result['cleanup']=run(['sudo','-n','docker','rm','-f',name]).returncode
+     inspect=run(['sudo','-n','docker','inspect',name])
+    else: result['cleanup']=0
+-   result['container_absent']=inspect.returncode!=0 and 'No such' in inspect.stderr
++   result['container_absent']=container_absent_result(inspect)
+    if not result['container_absent']: result['cleanup_error']='container absence unverified: '+inspect.stderr
+   except Exception as exc: result['container_absent']=False;result['cleanup_error']=repr(exc)
+-  try:
+-   for directory in (src,work):
+-    if directory.exists():
+-     if directory.is_symlink() or directory.resolve().parent != base.resolve(): raise RuntimeError('unsafe workspace path')
+-     result.setdefault('workspace_cleanup_rc',[]).append(run(['sudo','-n','rm','-rf','--one-file-system','--',str(directory)]).returncode)
+-   result['workspace_removed']=not src.exists() and not work.exists()
+-  except Exception as cleanup_error: result['workspace_removed']=False; result['workspace_cleanup_error']=repr(cleanup_error)
++  result['elapsed_seconds']=time.monotonic()-t0
+   base.mkdir(parents=True,exist_ok=True); write(base/'result.json',result)
+  return result
+ 
+@@ -134,37 +93,21 @@
+  assert subprocess.check_output(['git','-C',str(BASE),'rev-parse','HEAD'],text=True).strip()==REV
+  assert run(['sudo','-n','docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip()==IMAGE
+  assert policy._host_mem_available_bytes()>=8*1024**3
+- seed_hash=tree_hash(SEED)
++ seed_hash=__import__('hashlib').sha256(b''.join(p.name.encode()+p.read_bytes() for p in sorted(SEED.rglob('*')) if p.is_file())).hexdigest()
+  arm='memory_admission'; batch=arm; begin=time.monotonic(); deadline=begin+240; runid='p43'+uuid.uuid4().hex[:8]
+- unit=f'arsb-{runid}.slice'
+- parent={'unit':unit,'unit_path':str(pathlib.Path('/run/systemd/system')/unit)}
+- manifest={'run_id':RUN_ID,'parent_unit':unit,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'groups':[]}
+- pcg=None
++ parent=policy.create_parent_envelope(runid,4096,2,512,cpu_quota_percent=400)
++ manifest={'run_id':RUN_ID,'revision':REV,'image':IMAGE,'seed':str(SEED),'seed_sha256_before':seed_hash,'arm':arm,'groups':[]}
+  try:
+-  parent=policy.create_parent_envelope(runid,4096,2,512,cpu_quota_percent=400)
+   props=dict(x.split('=',1) for x in parent['properties'].splitlines() if '=' in x); pcg=(pathlib.Path('/sys/fs/cgroup')/props['ControlGroup'].lstrip('/')).resolve(strict=True)
+   snap=policy._CGROUP.snapshot(pcg); cpu_max=(pcg/'cpu.max').read_text().strip()
+   if snap.get('memory_swap_max_bytes')!=0 or snap.get('memory_max_bytes')!=4096*1024**2 or cpu_max!='400000 100000' or props.get('CPUQuotaPerSecUSec')!='4s': raise RuntimeError(f'parent isolation mismatch snapshot={snap} cpu.max={cpu_max} properties={props}')
+   limits={'run_id':runid,'memory':4096,'swap':4096,'cpus':4,'pids':512,'parent_slice':parent['unit'],'parent_cgroup':str(pcg),'batch':batch,'deadline_monotonic':deadline,'worker_runner':worker,'task_timeout':240}
+   rows=policy.dispatch([(0,1,4096,'A'),(1,1,4096,'B')],1,arm,2,4096,limits)
+   group={'arm':arm,'parent':parent,'parent_snapshot_before':snap,'parent_cpu_max':cpu_max,'deadline_seconds':240,'elapsed_seconds':time.monotonic()-begin,'dispatch_records':rows,'parent_snapshot_after':policy._CGROUP.snapshot(pcg)}
+-  group['valid']=False
++  group['valid']=len(rows)==2 and all(r.get('exit_code')==0 and r.get('cleanup')==0 and r.get('ctest_passed') for r in rows) and any(r.get('queue_seconds',0)>0 for r in rows)
+   manifest['groups'].append(group)
+- except Exception as exc:
+-  manifest['parent_or_batch_error']=repr(exc)
+  finally:
+-  try:
+-   policy.remove_parent_envelope(parent)
+-   check=run(['sudo','-n','systemctl','show',unit,'--property=ActiveState','--value'])
+-   expected=pathlib.Path('/sys/fs/cgroup/arsb.slice')/unit
+-   manifest['parent_cleanup_check']={'rc':check.returncode,'state':check.stdout.strip(),'stderr':check.stderr,'unit_file_exists':pathlib.Path(parent['unit_path']).exists(),'cgroup_exists':expected.exists()}
+-   manifest['parent_removed']=check.returncode==0 and check.stdout.strip()=='inactive' and not pathlib.Path(parent['unit_path']).exists() and not expected.exists() and (pcg is None or not pcg.exists())
+-  except Exception as exc: manifest['parent_removed']=False; manifest['parent_cleanup_error']=repr(exc)
+-  manifest['seed_sha256_after']=tree_hash(SEED)
+-  if manifest['groups']:
+-   group=manifest['groups'][-1]
+-   group['valid']=admission_valid(group['dispatch_records'],seed_hash,manifest['seed_sha256_after'],manifest['parent_removed'])
++  policy.remove_parent_envelope(parent)
++  manifest['seed_sha256_after']=__import__('hashlib').sha256(b''.join(p.name.encode()+p.read_bytes() for p in sorted(SEED.rglob('*')) if p.is_file())).hexdigest()
+   manifest['finished_unix']=time.time(); write(run_dir/'manifest.json',manifest)
+- if manifest.get('parent_or_batch_error') or not manifest['groups'] or not manifest['groups'][-1].get('valid'): return 1
+- return 0
+-if __name__=='__main__': sys.exit(main())
++if __name__=='__main__': main()

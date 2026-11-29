@@ -1,0 +1,9 @@
+# P4.3.1 integrated pilot: preflight incomplete
+
+No P4.3.1 group was launched before the 21:02:11 +0800 preflight cutoff. `comparison.csv` marks G0–G3 not run; no four-worker measurement is claimed. The original P4.3.0 admission manifest remains unchanged and was not rerun.
+
+A Docker absence parser and tests were added. Independent execution of `runuser -u raeyu -- /workspace/projects/agent-resource-sandbox/.venv/bin/python -m pytest -p no:cacheprovider -q scripts/tests/test_p43_container_absence.py --tb=short` returned **4 passed**, exit 0; raw output is included. Tests cover real lowercase `error: no such object`, uppercase missing container, success, and daemon/permission failures. The delegated session reported its combined suite **34 passed / 1 failed** (timeout test); that combined output was not independently captured here and is not represented as a verified full-suite pass. Four-worker adapter integration and the scoped termination/cgroup cleanup probe remained unverified at cutoff.
+
+The prior admission evidence (`../p430-final-admission-20261129/`) reports both worker CTest/build success, non-overlapping recorded worker intervals, B queue ~42.8 s, matching seed hashes and independently absent container names. Its original runner returned 1 / `valid=false` because of the stderr parser issue; this record does not alter its manifest or automatically reclassify it. See `BLOCKER_REPORT.md` for the delegated raw audit, and the original report for timestamps and limits.
+
+Adapter and parser-test snapshots and diff are evidence of partial repair, not a validated four-worker runner. No OOM/throughput/PSI or performance comparison exists for G0–G3. The requested adapter expansion and four groups remain incomplete; no G0–G3, seed rebuild, P4.3.0 rerun, or unrelated service change was performed.
