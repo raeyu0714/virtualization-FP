@@ -1,0 +1,36 @@
+diff --git a/scripts/tests/test_p43_adapter_correctness.py b/scripts/tests/test_p43_adapter_correctness.py
+index 9538c31..7a67ab3 100644
+--- a/scripts/tests/test_p43_adapter_correctness.py
++++ b/scripts/tests/test_p43_adapter_correctness.py
+@@ -177,3 +177,31 @@ def test_external_abort_prevents_dispatch(monkeypatch):
+  monkeypatch.setattr(policy,'_run_one',lambda *args: launched.append(args))
+  records=policy.dispatch([(0,1,1),(1,1,1)],1,'memory_admission',2,2,{'run_id':'mock','abort_event':event})
+  assert not launched and len(records)==2 and all('abort' in r.get('error','') for r in records)
++
++@pytest.mark.parametrize('arm,mode',[(x,y) for x in ('fixed_concurrency','memory_admission') for y in ('private_warm','shared_readonly')])
++def test_four_mode_actual_worker_argv_and_cleanup(adapter,arm,mode):
++    a, _, m, t = adapter; worker_setup(a,m,t); (a.SEED/'entry').write_text('seed'); launch=[];paths=[]
++    def fake_run(argv,*args,**kwargs):
++        if 'docker' in argv and 'run' in argv:
++            launch.append(argv);return subprocess.CompletedProcess(argv,0,'container','')
++        if 'docker' in argv and 'inspect' in argv:return subprocess.CompletedProcess(argv,1,'','error: no such object: x')
++        if 'docker' in argv and 'exec' in argv:return subprocess.CompletedProcess(argv,0,'writable\n' if mode=='private_warm' else 'readonly\n','')
++        if 'rm' in argv and '--one-file-system' in argv:
++            import shutil;shutil.rmtree(argv[-1]);return subprocess.CompletedProcess(argv,0,'','')
++        return subprocess.CompletedProcess(argv,0,'','')
++    def fake_popen(argv,**kwargs):
++        if 'archive' in argv:return SimpleNamespace(stdout=None,returncode=0,wait=lambda **kw:0)
++        if 'ccache --show-log-stats' in argv[-1]:
++            wid=paths[-1]; d=t/'test-run'/('batch-'+mode)/wid/'work/metrics';d.mkdir(parents=True,exist_ok=True)
++            for name in ('build-ccache-stats.raw','build-ccache-stats.txt','build-ccache-log-stats.txt'):(d/name).write_text('Hits: 1 / 1')
++        return SimpleNamespace(stdout=None,returncode=0,poll=lambda:0,wait=lambda **kw:0)
++    m.setattr(a,'run',fake_run);m.setattr(a.subprocess,'Popen',fake_popen)
++    for i,role in enumerate(('A','A','B','B')):
++        wid=role+str(i%2+1);paths.append(wid)
++        result=a.worker(0,(i,1,4096,role,wid),arm,{'batch':'batch-'+mode,'parent_slice':'p','parent_cgroup':str(t),'deadline_monotonic':time.monotonic()+10,'cache_mode':mode,'child_mb':4096,'child_cpus':4,'verify_cache_mount':True,'seed_sha256':a.tree_hash(a.SEED)})
++        assert result['exit_code']==0 and result['workspace_removed'] and result['container_absent'],result
++    assert len({x[x.index('--name')+1] for x in launch})==4
++    for argv in launch:
++        assert '--cpus=4' in argv and '--memory=4096m' in argv and '--memory-swap=4096m' in argv
++        mount=next(v for v in argv if 'dst=/cache' in v)
++        assert mount.endswith(',readonly')==(mode=='shared_readonly')

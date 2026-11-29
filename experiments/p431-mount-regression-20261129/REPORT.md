@@ -1,0 +1,5 @@
+# Four-group worker mount regression
+
+Four parameterized mock tests now call the production `worker()` for both dispatcher arm names and both cache modes, using A1/A2/B1/B2. They inspect actual generated Docker argv, unique container names, 4-CPU/4-GiB memory and swap arguments, private versus readonly shared bind mount, write-probe outcome, and exact scoped workspace/container cleanup in mocked subprocesses. Real `dispatch()` is exercised separately by the existing mock scheduling tests. Full current suite: **25 passed in 0.56 s**, exit 0; raw output is retained. No Docker or real benchmark was run.
+
+This closes the previously missing argv/cache mock test, but is **not full goal acceptance**: no live OOM evidence attribution path exists, parent sampling failure is not exercised as an integrated mocked batch, and cache-copy storage and cleanup/error races need further verification. Mocking the helper cannot prove real kernel cgroup behavior. The runner remains unsuitable for pilot until those requirements are independently validated.
