@@ -1,0 +1,9 @@
+Looking in links: /wheelhouse
+Processing /wheelhouse/pytest-8.3.4-py3-none-any.whl
+Processing /wheelhouse/iniconfig-2.3.1-py3-none-any.whl (from pytest==8.3.4)
+Processing /wheelhouse/packaging-26.4-py3-none-any.whl (from pytest==8.3.4)
+Processing /wheelhouse/pluggy-1.7.0-py3-none-any.whl (from pytest==8.3.4)
+Installing collected packages: pluggy, packaging, iniconfig, pytest
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-8.3.4
+..............                                                           [100%]
+14 passed in 0.01s
