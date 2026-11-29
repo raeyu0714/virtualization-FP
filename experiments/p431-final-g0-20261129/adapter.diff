@@ -1,0 +1,121 @@
+--- experiments/p431-valid-g0-20261129/scripts/p43_workload_adapter_20261129.py	2026-11-29 15:46:16.652644506 +0100
++++ experiments/p431-final-g0-20261129/scripts/p43_workload_adapter_20261129.py	2026-11-29 15:54:37.629253792 +0100
+@@ -1,10 +1,10 @@
+ #!/usr/bin/env python3
+ """P4.3.0 real C++ build adapter for docker_resource_policy.dispatch."""
+-import argparse, json, os, pathlib, re, shutil, subprocess, sys, time, uuid, threading
++import argparse, json, os, pathlib, re, shutil, subprocess, sys, time, uuid, threading, traceback
+ ROOT=pathlib.Path('/workspace/projects/agent-resource-sandbox')
+ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+ import docker_resource_policy as policy
+-OUT=ROOT/'experiments/p431-valid-g0-live-20261129'
++OUT=ROOT/'experiments/p431-final-g0-live-20261129'
+ RUN_ID=time.strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:8]
+ BASE=ROOT/'tools/third_party/ccache'
+ SEED=ROOT/'experiments/p4-shared-cache-minimal-20261129/attempt-20261129T022202/seed-cache'
+@@ -40,7 +40,7 @@
+           first['launch_started_unix'] < first['finished_unix'] and second['launch_started_unix'] < second['finished_unix'])
+  except (KeyError,TypeError): return False
+ 
+-def four_worker_acceptance(rows,seed_before,seed_after,parent_removed,samples):
++def four_worker_acceptance(rows,seed_before,seed_after,parent_removed,samples,arm="fixed_concurrency",budget=2432,concurrency=4):
+  ids={r.get('worker') for r in rows}
+  clean=all(r.get('container_absent') is True and r.get('workspace_removed') is True for r in rows)
+  contained=all(r.get('limit_verification',{}).get('verified') is True for r in rows)
+@@ -49,9 +49,18 @@
+  events=sorted([(r['launch_started_unix'],1) for r in rows]+[(r['finished_unix'],-1) for r in rows],key=lambda x:(x[0],x[1])) if intervals else []
+  active=peak=0
+  for _,v in events: active+=v;peak=max(peak,active)
+- protocol=ids=={'A1','A2','B1','B2'} and len(rows)==4 and bool(seed_before) and seed_before==seed_after and parent_removed is True and clean and contained and intervals and telemetry and all(r.get('exit_code')==0 or r.get('oom_verified') is True for r in rows) and peak==4
++ reservations_ok=True; reserved=0; reservation_peak=0
++ try:
++  rev=sorted([(r['launch_started_unix'],1,r['reservation_mb']) for r in rows]+[(r['finished_unix'],-1,r['reservation_mb']) for r in rows],key=lambda x:(x[0],x[1]))
++  for _,sign,mb in rev:
++   if not isinstance(mb,(int,float)) or mb<=0: raise ValueError('invalid reservation')
++   reserved+=sign*mb; reservation_peak=max(reservation_peak,reserved)
++   if reserved<0: raise ValueError('negative reservations')
++ except (KeyError,TypeError,ValueError): reservations_ok=False
++ strategy_ok=peak<=concurrency and (arm=='fixed_concurrency' or (arm=='memory_admission' and reservations_ok and reservation_peak<=budget))
++ protocol=ids=={'A1','A2','B1','B2'} and len(rows)==4 and bool(seed_before) and seed_before==seed_after and parent_removed is True and clean and contained and intervals and telemetry and all(r.get('exit_code')==0 or (r.get('oom_verified') is True and str(r.get('error','')).startswith("RuntimeError('build failed rc=")) for r in rows) and strategy_ok
+  success=all(r.get('exit_code')==0 and r.get('ctest_passed') is True for r in rows) and len(rows)==4
+- return {'protocol_valid':protocol,'workload_success':success,'max_concurrency':peak}
++ return {'protocol_valid':protocol,'workload_success':success,'max_concurrency':peak,'max_reserved_mb':reservation_peak,'strategy_valid':strategy_ok}
+ 
+ def prelaunch(lim):
+  event=lim.get('runtime',{}).get('abort_event'); avail=policy._host_mem_available_bytes()
+@@ -106,11 +115,16 @@
+   if not verify.get('verified') or not cg or pathlib.Path(lim['parent_cgroup']) not in cg.parents: raise RuntimeError(f'cgroup isolation verification failed: {verify}')
+   result['limit_verification']=verify; result['cgroup']=str(cg); result['cgroup_initial_snapshot']=policy._CGROUP.snapshot(cg)
+   if lim.get('verify_cache_mount',False):
+-   script="id; find /cache -type d -exec sh -ceu 'for d do p=\"$d/.arsb-probe-$$\"; printf a > \"$p\"; printf b >> \"$p\"; test \"$(cat \"$p\")\" = ab; rm \"$p\"; done' sh {} +; echo all_dirs_create_update_delete_passed"
++   if cachemode=='private_warm':
++    script="id; find /cache -type d -exec sh -ceu 'for d do p=\"$d/.arsb-probe-$$\"; printf a > \"$p\"; printf b >> \"$p\"; test \"$(cat \"$p\")\" = ab; rm \"$p\"; done' sh {} +; echo all_dirs_create_update_delete_passed"
++    expected='all_dirs_create_update_delete_passed'
++   else:
++    script="id; test -r /cache; find /cache -type f -exec sh -ceu 'test -r \"$1\"; dd if=\"$1\" of=/dev/null bs=1 count=1 2>/dev/null; echo shared_read_pass' sh {} + | grep -q shared_read_pass; if ( : > /cache/.arsb-probe-$$ ) 2>/dev/null; then echo shared_write_unexpected; exit 1; else echo shared_read_and_write_rejected; fi"
++    expected='shared_read_and_write_rejected'
+    probe=run(['sudo','-n','docker','exec',name,'sh','-ceu',script],timeout=90)
+    result['cache_probe_stdout']=probe.stdout;result['cache_probe_stderr']=probe.stderr;result['cache_probe_rc']=probe.returncode
+-   if probe.returncode or 'all_dirs_create_update_delete_passed' not in probe.stdout: raise RuntimeError('cache directory write verification failed: '+probe.stderr)
+-   result['cache_write_probe']='writable'
++   if probe.returncode or expected not in probe.stdout: raise RuntimeError('cache mount verification failed: '+probe.stderr)
++   result['cache_write_probe']='writable' if cachemode=='private_warm' else 'readable_write_rejected'
+   deadline=lim['deadline_monotonic']; phases=[]
+   commands=[('build',['sh','-ceu',f'cmake -S /src -B /work/build {FLAGS} && cmake --build /work/build --parallel 4']),('stats',['sh','-ceu','mkdir -p /work/metrics; ccache --show-log-stats > /work/metrics/build-ccache-log-stats.txt; ccache --show-stats > /work/metrics/build-ccache-stats.txt; cp /work/ccache-stats.log /work/metrics/build-ccache-stats.raw']),('ctest',['ctest','--test-dir','/work/build','--output-on-failure'])]
+   metrics=base/'metrics'; metrics.mkdir()
+@@ -134,7 +148,10 @@
+    after=policy._CGROUP.snapshot(cg); phases.append({'phase':phase,'rc':proc.returncode,'elapsed_seconds':time.monotonic()-begin,'cgroup_before':before,'cgroup_after':after,'cgroup_delta':policy._CGROUP.delta(before,after),'log':str(log)})
+    if phase=='build': write(metrics/'build-metrics.json',phases[-1])
+    if phase=='stats' and proc.returncode==0:
+-    for fn in ('build-ccache-log-stats.txt','build-ccache-stats.txt','build-ccache-stats.raw'): shutil.copy2(work/'metrics'/fn,metrics/fn)
++    for fn in ('build-ccache-log-stats.txt','build-ccache-stats.txt','build-ccache-stats.raw'):
++     with (metrics/fn).open('wb') as dest:
++      cat=subprocess.run(['sudo','-n','docker','exec',name,'cat','/work/metrics/'+fn],stdin=subprocess.DEVNULL,stdout=dest,stderr=subprocess.PIPE,timeout=30)
++     if cat.returncode: raise RuntimeError('docker exec metric read failed '+fn+': '+cat.stderr.decode(errors='replace'))
+    if phase=='build' and proc.returncode: raise RuntimeError(f'build failed rc={proc.returncode}')
+    if phase=='stats' and proc.returncode: raise RuntimeError(f'build stats persistence failed rc={proc.returncode}')
+    if phase=='ctest' and proc.returncode: raise RuntimeError(f'ctest failed rc={proc.returncode}')
+@@ -154,7 +171,7 @@
+   if isinstance(exc,TimeoutError) or 'host reserve breach' in str(exc) or 'cgroup isolation verification failed' in str(exc):
+    event=lim.get('runtime',{}).get('abort_event')
+    if event is not None: event.set()
+-  result.update(exit_code=1,error=repr(exc))
++  result.update(exit_code=1,error=repr(exc),traceback=traceback.format_exc())
+  finally:
+   result['finished_unix']=time.time(); result['elapsed_seconds']=time.monotonic()-t0
+   try:
+@@ -181,8 +198,9 @@
+  return [(0,1,child_mb,'A','A1'),(1,1,child_mb,'A','A2'),(2,1,child_mb,'B','B1'),(3,1,child_mb,'B','B2')]
+ 
+ def main():
+- ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=['fixed_concurrency','memory_admission'],required=True); ap.add_argument('--cache-mode',choices=['private_warm','shared_readonly'],required=True); ap.add_argument('--parent-cpu',type=int,default=400);ap.add_argument('--parent-mb',type=int,default=8192);ap.add_argument('--child-mb',type=int,default=4096);ap.add_argument('--child-cpus',type=float,default=4);ap.add_argument('--concurrency',type=int,default=4);ap.add_argument('--deadline',type=int,default=240);args=ap.parse_args()
++ ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=['fixed_concurrency','memory_admission'],required=True); ap.add_argument('--cache-mode',choices=['private_warm','shared_readonly'],required=True); ap.add_argument('--parent-cpu',type=int,default=400);ap.add_argument('--parent-mb',type=int,default=8192);ap.add_argument('--child-mb',type=int,default=4096);ap.add_argument('--child-cpus',type=float,default=4);ap.add_argument('--concurrency',type=int,default=4);ap.add_argument('--deadline',type=int,default=240);ap.add_argument('--single-validation',action='store_true');args=ap.parse_args()
+  tasks=task_config(args.arm,args.cache_mode,args.child_mb)
++ if args.single_validation: tasks=tasks[:1]
+  if args.parent_cpu!=400: raise ValueError('parent CPU must be 400 percent')
+  if min(args.parent_cpu,args.parent_mb,args.child_cpus,args.concurrency,args.deadline)<=0 or args.child_mb>args.parent_mb: raise ValueError('invalid limits')
+  OUT.mkdir(parents=True,exist_ok=True,mode=0o700)
+@@ -219,7 +237,7 @@
+   group['valid']=False
+   manifest['groups'].append(group)
+  except Exception as exc:
+-  manifest['parent_or_batch_error']=repr(exc)
++  manifest['parent_or_batch_error']=repr(exc); manifest['parent_or_batch_traceback']=traceback.format_exc()
+  finally:
+   try:
+    policy.remove_parent_envelope(parent)
+@@ -231,9 +249,12 @@
+   manifest['seed_sha256_after']=tree_hash(SEED)
+   if manifest['groups']:
+    group=manifest['groups'][-1]
+-   group.update(four_worker_acceptance(group['dispatch_records'],seed_hash,manifest['seed_sha256_after'],manifest['parent_removed'],group['parent_samples']))
++   if args.single_validation:
++    r=group['dispatch_records']; ok=len(r)==1 and r[0].get('exit_code')==0 and r[0].get('ctest_passed') is True and r[0].get('container_absent') is True and r[0].get('workspace_removed') is True and r[0].get('limit_verification',{}).get('verified') is True and bool(seed_hash) and seed_hash==manifest['seed_sha256_after'] and manifest['parent_removed'] is True
++    group.update(protocol_valid=ok,workload_success=ok,validation_only=True)
++   else: group.update(four_worker_acceptance(group['dispatch_records'],seed_hash,manifest['seed_sha256_after'],manifest['parent_removed'],group['parent_samples'],args.arm,args.parent_mb,args.concurrency))
+    group['valid']=group['protocol_valid'] and group['workload_success']
+   manifest['finished_unix']=time.time(); write(run_dir/'manifest.json',manifest)
+- if manifest.get('parent_or_batch_error') or not manifest['groups'] or not manifest['groups'][-1].get('valid'): return 1
++ if manifest.get('parent_or_batch_error') or not manifest['groups'] or not manifest['groups'][-1].get('protocol_valid'): return 1
+  return 0
+ if __name__=='__main__': sys.exit(main())
