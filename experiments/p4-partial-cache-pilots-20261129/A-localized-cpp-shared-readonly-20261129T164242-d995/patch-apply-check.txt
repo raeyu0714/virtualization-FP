@@ -1,0 +1,23 @@
+{
+  "check_argv": [
+    "git",
+    "-C",
+    "/workspace/projects/agent-resource-sandbox/experiments/p4-partial-cache-pilots-20261129/A-localized-cpp-shared-readonly-20261129T164242-d995/src",
+    "apply",
+    "--reverse",
+    "--check",
+    "/workspace/projects/agent-resource-sandbox/experiments/p4-partial-cache-pilots-20261129/A-localized-cpp.patch"
+  ],
+  "check_rc": 0,
+  "check_stderr": "",
+  "apply_argv": [
+    "git",
+    "-C",
+    "/workspace/projects/agent-resource-sandbox/experiments/p4-partial-cache-pilots-20261129/A-localized-cpp-shared-readonly-20261129T164242-d995/src",
+    "apply",
+    "--reverse",
+    "/workspace/projects/agent-resource-sandbox/experiments/p4-partial-cache-pilots-20261129/A-localized-cpp.patch"
+  ],
+  "apply_rc": 0,
+  "apply_stderr": ""
+}\n

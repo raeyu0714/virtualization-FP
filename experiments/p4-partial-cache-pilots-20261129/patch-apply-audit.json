@@ -1,0 +1,19 @@
+{
+  "independent_copy": "/tmp/p4-patch-check-20261129",
+  "checks": [
+    {
+      "label": "A-localized-cpp",
+      "commit": "bf6117c973d0319c7b41b5a4d88ade215fa3a10f",
+      "direction": "reverse",
+      "check_rc": 0,
+      "patch_sha256": "fb91cac21e13108c5e11a51b4ad01ee2a175c8f179e1b7fca6e1159394e4ab18"
+    },
+    {
+      "label": "B-shared-header",
+      "commit": "13224f01c674c737a3e418cf8e1a2b194085dc7d",
+      "direction": "reverse",
+      "check_rc": 0,
+      "patch_sha256": "71e02a5608fa64d8d012234e18a273864b105f2d49a2cbfaa739ebda603eb1b0"
+    }
+  ]
+}

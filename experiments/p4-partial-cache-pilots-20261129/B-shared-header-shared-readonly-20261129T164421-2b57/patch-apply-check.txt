@@ -1,0 +1,23 @@
+{
+  "check_argv": [
+    "git",
+    "-C",
+    "/workspace/projects/agent-resource-sandbox/experiments/p4-partial-cache-pilots-20261129/B-shared-header-shared-readonly-20261129T164421-2b57/src",
+    "apply",
+    "--reverse",
+    "--check",
+    "/workspace/projects/agent-resource-sandbox/experiments/p4-partial-cache-pilots-20261129/B-shared-header.patch"
+  ],
+  "check_rc": 0,
+  "check_stderr": "",
+  "apply_argv": [
+    "git",
+    "-C",
+    "/workspace/projects/agent-resource-sandbox/experiments/p4-partial-cache-pilots-20261129/B-shared-header-shared-readonly-20261129T164421-2b57/src",
+    "apply",
+    "--reverse",
+    "/workspace/projects/agent-resource-sandbox/experiments/p4-partial-cache-pilots-20261129/B-shared-header.patch"
+  ],
+  "apply_rc": 0,
+  "apply_stderr": ""
+}\n

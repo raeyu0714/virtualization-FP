@@ -1,0 +1,858 @@
+{
+  "cgroup_after": {
+    "cpu_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 15318
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 15318
+      }
+    },
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nice_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 172,
+      "nr_throttled": 37,
+      "system_usec": 8642566,
+      "throttled_usec": 38108,
+      "usage_usec": 58457765,
+      "user_usec": 49815198
+    },
+    "io_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 115
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 115
+      }
+    },
+    "io_stat": {
+      "259:0": {
+        "dbytes": 0,
+        "dios": 0,
+        "rbytes": 0,
+        "rios": 0,
+        "wbytes": 9420800,
+        "wios": 126
+      }
+    },
+    "memory_current_bytes": 30564352,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory_max_bytes": 4294967296,
+    "memory_peak_bytes": 1216925696,
+    "memory_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "memory_stat": {
+      "active_anon": 204800,
+      "active_file": 73728,
+      "anon": 204800,
+      "anon_thp": 0,
+      "file": 25001984,
+      "file_dirty": 20463616,
+      "file_mapped": 0,
+      "file_thp": 0,
+      "file_writeback": 0,
+      "inactive_anon": 0,
+      "inactive_file": 24928256,
+      "kernel": 3035136,
+      "kernel_stack": 32768,
+      "numa_hint_faults": 0,
+      "numa_pages_migrated": 0,
+      "numa_pte_updates": 0,
+      "pagetables": 106496,
+      "percpu": 6696,
+      "pgactivate": 0,
+      "pgdeactivate": 0,
+      "pgdemote_direct": 0,
+      "pgdemote_khugepaged": 0,
+      "pgdemote_kswapd": 0,
+      "pgdemote_proactive": 0,
+      "pgfault": 2387693,
+      "pglazyfree": 0,
+      "pglazyfreed": 0,
+      "pgmajfault": 0,
+      "pgpromote_success": 0,
+      "pgrefill": 0,
+      "pgscan": 0,
+      "pgscan_direct": 0,
+      "pgscan_khugepaged": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_proactive": 0,
+      "pgsteal": 0,
+      "pgsteal_direct": 0,
+      "pgsteal_khugepaged": 0,
+      "pgsteal_kswapd": 0,
+      "pgsteal_proactive": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "sec_pagetables": 0,
+      "shmem": 0,
+      "shmem_thp": 0,
+      "slab": 2868800,
+      "slab_reclaimable": 2673568,
+      "slab_unreclaimable": 195232,
+      "sock": 0,
+      "swapcached": 0,
+      "swpin_zero": 0,
+      "swpout_zero": 0,
+      "thp_collapse_alloc": 0,
+      "thp_fault_alloc": 0,
+      "thp_swpout": 0,
+      "thp_swpout_fallback": 0,
+      "unevictable": 0,
+      "vmalloc": 12288,
+      "workingset_activate_anon": 0,
+      "workingset_activate_file": 0,
+      "workingset_nodereclaim": 0,
+      "workingset_refault_anon": 0,
+      "workingset_refault_file": 0,
+      "workingset_restore_anon": 0,
+      "workingset_restore_file": 0,
+      "zswap": 0,
+      "zswapped": 0,
+      "zswpin": 0,
+      "zswpout": 0,
+      "zswpwb": 0
+    },
+    "memory_swap_current_bytes": 0,
+    "memory_swap_max_bytes": 0,
+    "path": "/sys/fs/cgroup/arsb.slice/arsb-p4pilot.slice/arsb-p4pilot-f86ca0d2.slice/docker-68a287bd12399a864bed10c74cab470c1eb425009c04daaba10ddcc418c89fd7.scope",
+    "pids_current": 2,
+    "pids_events": {
+      "max": 0
+    },
+    "pids_max": 512,
+    "timestamp": 1795941878.8051863
+  },
+  "cgroup_before": {
+    "cpu_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 44
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 44
+      }
+    },
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nice_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 3,
+      "nr_throttled": 0,
+      "system_usec": 11923,
+      "throttled_usec": 0,
+      "usage_usec": 32790,
+      "user_usec": 20866
+    },
+    "io_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "io_stat": {},
+    "memory_current_bytes": 2691072,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory_max_bytes": 4294967296,
+    "memory_peak_bytes": 5394432,
+    "memory_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "memory_stat": {
+      "active_anon": 172032,
+      "active_file": 0,
+      "anon": 204800,
+      "anon_thp": 0,
+      "file": 0,
+      "file_dirty": 0,
+      "file_mapped": 0,
+      "file_thp": 0,
+      "file_writeback": 0,
+      "inactive_anon": 0,
+      "inactive_file": 0,
+      "kernel": 450560,
+      "kernel_stack": 32768,
+      "numa_hint_faults": 0,
+      "numa_pages_migrated": 0,
+      "numa_pte_updates": 0,
+      "pagetables": 106496,
+      "percpu": 6696,
+      "pgactivate": 0,
+      "pgdeactivate": 0,
+      "pgdemote_direct": 0,
+      "pgdemote_khugepaged": 0,
+      "pgdemote_kswapd": 0,
+      "pgdemote_proactive": 0,
+      "pgfault": 1898,
+      "pglazyfree": 0,
+      "pglazyfreed": 0,
+      "pgmajfault": 0,
+      "pgpromote_success": 0,
+      "pgrefill": 0,
+      "pgscan": 0,
+      "pgscan_direct": 0,
+      "pgscan_khugepaged": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_proactive": 0,
+      "pgsteal": 0,
+      "pgsteal_direct": 0,
+      "pgsteal_khugepaged": 0,
+      "pgsteal_kswapd": 0,
+      "pgsteal_proactive": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "sec_pagetables": 0,
+      "shmem": 0,
+      "shmem_thp": 0,
+      "slab": 290968,
+      "slab_reclaimable": 94216,
+      "slab_unreclaimable": 196752,
+      "sock": 0,
+      "swapcached": 0,
+      "swpin_zero": 0,
+      "swpout_zero": 0,
+      "thp_collapse_alloc": 0,
+      "thp_fault_alloc": 0,
+      "thp_swpout": 0,
+      "thp_swpout_fallback": 0,
+      "unevictable": 0,
+      "vmalloc": 12288,
+      "workingset_activate_anon": 0,
+      "workingset_activate_file": 0,
+      "workingset_nodereclaim": 0,
+      "workingset_refault_anon": 0,
+      "workingset_refault_file": 0,
+      "workingset_restore_anon": 0,
+      "workingset_restore_file": 0,
+      "zswap": 0,
+      "zswapped": 0,
+      "zswpin": 0,
+      "zswpout": 0,
+      "zswpwb": 0
+    },
+    "memory_swap_current_bytes": 0,
+    "memory_swap_max_bytes": 0,
+    "path": "/sys/fs/cgroup/arsb.slice/arsb-p4pilot.slice/arsb-p4pilot-f86ca0d2.slice/docker-68a287bd12399a864bed10c74cab470c1eb425009c04daaba10ddcc418c89fd7.scope",
+    "pids_current": 2,
+    "pids_events": {
+      "max": 0
+    },
+    "pids_max": 512,
+    "timestamp": 1795941861.8372586
+  },
+  "cgroup_delta": {
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nice_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 169,
+      "nr_throttled": 37,
+      "system_usec": 8630643,
+      "throttled_usec": 38108,
+      "usage_usec": 58424975,
+      "user_usec": 49794332
+    },
+    "io_stat": {
+      "259:0": {
+        "dbytes": 0,
+        "dios": 0,
+        "rbytes": 0,
+        "rios": 0,
+        "wbytes": 9420800,
+        "wios": 126
+      }
+    },
+    "memory_current_change_bytes": 27873280,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0,
+      "sock_throttled": 0
+    },
+    "pids_events": {
+      "max": 0
+    }
+  },
+  "elapsed_s": 16.96719643799588,
+  "memory_peak_kind": "sampled memory.current; not kernel peak",
+  "rc": 0,
+  "sample_count": 32,
+  "sampled_memory_current_peak_bytes": 1152643072,
+  "series": [
+    {
+      "cpu_usage_usec": 32790,
+      "io_stat": {},
+      "memavailable_bytes": 25666621440,
+      "memory_current_bytes": 2580480,
+      "t_seconds": 0.031291891005821526
+    },
+    {
+      "cpu_usage_usec": 562096,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 24576,
+          "wios": 6
+        }
+      },
+      "memavailable_bytes": 25646260224,
+      "memory_current_bytes": 10850304,
+      "t_seconds": 0.5604463620111346
+    },
+    {
+      "cpu_usage_usec": 1096770,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 98304,
+          "wios": 24
+        }
+      },
+      "memavailable_bytes": 25621274624,
+      "memory_current_bytes": 15241216,
+      "t_seconds": 1.0898560640052892
+    },
+    {
+      "cpu_usage_usec": 1631101,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 159744,
+          "wios": 39
+        }
+      },
+      "memavailable_bytes": 25624285184,
+      "memory_current_bytes": 72540160,
+      "t_seconds": 1.6193622529972345
+    },
+    {
+      "cpu_usage_usec": 2840493,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 25528958976,
+      "memory_current_bytes": 71626752,
+      "t_seconds": 2.1490552040049806
+    },
+    {
+      "cpu_usage_usec": 4967306,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 25059880960,
+      "memory_current_bytes": 624771072,
+      "t_seconds": 2.680557699990459
+    },
+    {
+      "cpu_usage_usec": 7098263,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24589090816,
+      "memory_current_bytes": 1063170048,
+      "t_seconds": 3.213567922008224
+    },
+    {
+      "cpu_usage_usec": 9217214,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24490704896,
+      "memory_current_bytes": 985198592,
+      "t_seconds": 3.744229404022917
+    },
+    {
+      "cpu_usage_usec": 11339469,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24317059072,
+      "memory_current_bytes": 1152643072,
+      "t_seconds": 4.274434550025035
+    },
+    {
+      "cpu_usage_usec": 13453421,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24549285888,
+      "memory_current_bytes": 931500032,
+      "t_seconds": 4.804084956005681
+    },
+    {
+      "cpu_usage_usec": 15576215,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24574726144,
+      "memory_current_bytes": 885473280,
+      "t_seconds": 5.335164115997031
+    },
+    {
+      "cpu_usage_usec": 17698116,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24659955712,
+      "memory_current_bytes": 794292224,
+      "t_seconds": 5.865599727025256
+    },
+    {
+      "cpu_usage_usec": 19818355,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24917798912,
+      "memory_current_bytes": 505593856,
+      "t_seconds": 6.396241747017484
+    },
+    {
+      "cpu_usage_usec": 21932288,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24700780544,
+      "memory_current_bytes": 507666432,
+      "t_seconds": 6.925927815027535
+    },
+    {
+      "cpu_usage_usec": 24058351,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24736661504,
+      "memory_current_bytes": 535670784,
+      "t_seconds": 7.4574825600138865
+    },
+    {
+      "cpu_usage_usec": 26179275,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24684384256,
+      "memory_current_bytes": 665161728,
+      "t_seconds": 7.988974182982929
+    },
+    {
+      "cpu_usage_usec": 28297978,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24690298880,
+      "memory_current_bytes": 446750720,
+      "t_seconds": 8.518480861035641
+    },
+    {
+      "cpu_usage_usec": 30411089,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24769396736,
+      "memory_current_bytes": 398909440,
+      "t_seconds": 9.048216809984297
+    },
+    {
+      "cpu_usage_usec": 32524273,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24731914240,
+      "memory_current_bytes": 432078848,
+      "t_seconds": 9.576277128013317
+    },
+    {
+      "cpu_usage_usec": 34632501,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24620314624,
+      "memory_current_bytes": 620146688,
+      "t_seconds": 10.105110853037331
+    },
+    {
+      "cpu_usage_usec": 36745811,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24562368512,
+      "memory_current_bytes": 663527424,
+      "t_seconds": 10.633662039996125
+    },
+    {
+      "cpu_usage_usec": 38859611,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24468779008,
+      "memory_current_bytes": 940892160,
+      "t_seconds": 11.162980555032846
+    },
+    {
+      "cpu_usage_usec": 40975777,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 1302528,
+          "wios": 64
+        }
+      },
+      "memavailable_bytes": 24455692288,
+      "memory_current_bytes": 911265792,
+      "t_seconds": 11.693045155028813
+    },
+    {
+      "cpu_usage_usec": 43091966,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 9420800,
+          "wios": 126
+        }
+      },
+      "memavailable_bytes": 24632373248,
+      "memory_current_bytes": 783388672,
+      "t_seconds": 12.223120142996777
+    },
+    {
+      "cpu_usage_usec": 45208123,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 9420800,
+          "wios": 126
+        }
+      },
+      "memavailable_bytes": 24860135424,
+      "memory_current_bytes": 403910656,
+      "t_seconds": 12.752447089995258
+    },
+    {
+      "cpu_usage_usec": 47323476,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 9420800,
+          "wios": 126
+        }
+      },
+      "memavailable_bytes": 24795287552,
+      "memory_current_bytes": 754462720,
+      "t_seconds": 13.282754236017354
+    },
+    {
+      "cpu_usage_usec": 49443628,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 9420800,
+          "wios": 126
+        }
+      },
+      "memavailable_bytes": 24636628992,
+      "memory_current_bytes": 819486720,
+      "t_seconds": 13.813363141031004
+    },
+    {
+      "cpu_usage_usec": 51561111,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 9420800,
+          "wios": 126
+        }
+      },
+      "memavailable_bytes": 24567791616,
+      "memory_current_bytes": 883130368,
+      "t_seconds": 14.344185648020357
+    },
+    {
+      "cpu_usage_usec": 53676732,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 9420800,
+          "wios": 126
+        }
+      },
+      "memavailable_bytes": 24611069952,
+      "memory_current_bytes": 686096384,
+      "t_seconds": 14.87417392298812
+    },
+    {
+      "cpu_usage_usec": 55791428,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 9420800,
+          "wios": 126
+        }
+      },
+      "memavailable_bytes": 24890249216,
+      "memory_current_bytes": 397377536,
+      "t_seconds": 15.40406226401683
+    },
+    {
+      "cpu_usage_usec": 57177033,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 9420800,
+          "wios": 126
+        }
+      },
+      "memavailable_bytes": 24835710976,
+      "memory_current_bytes": 552710144,
+      "t_seconds": 15.935315298032947
+    },
+    {
+      "cpu_usage_usec": 58233211,
+      "io_stat": {
+        "259:0": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 9420800,
+          "wios": 126
+        }
+      },
+      "memavailable_bytes": 25141755904,
+      "memory_current_bytes": 255762432,
+      "t_seconds": 16.466811522026546
+    }
+  ]
+}

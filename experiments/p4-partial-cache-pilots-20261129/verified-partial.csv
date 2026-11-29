@@ -1,0 +1,5 @@
+patch,commit,direction,mode,valid,hits,calls,misses,build_seconds,build_cpu_usec,sampled_peak_bytes,test_rc,copy_seconds,cache_unchanged
+A-localized-cpp,bf6117c973d0319c7b41b5a4d88ade215fa3a10f,reverse,warm,True,114,116,2,6.363127867982257,17686278,408940544,0,0.05268531996989623,False
+A-localized-cpp,bf6117c973d0319c7b41b5a4d88ade215fa3a10f,reverse,shared-readonly,True,114,116,2,6.358886133006308,17865232,396541952,0,7.299822755157948e-07,True
+B-shared-header,13224f01c674c737a3e418cf8e1a2b194085dc7d,reverse,warm,True,92,116,24,16.957051752950065,58363703,1185513472,0,0.053031245013698936,False
+B-shared-header,13224f01c674c737a3e418cf8e1a2b194085dc7d,reverse,shared-readonly,False,,,,16.96719643799588,58424975,1152643072,,1.1100200936198235e-06,
