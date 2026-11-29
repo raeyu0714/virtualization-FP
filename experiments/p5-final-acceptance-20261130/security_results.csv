@@ -1,0 +1,8 @@
+check_id,status,evidence,result
+source_version,PASS,source-sha256.txt,"Original sandbox/broker hashes match prior P5 observed script hashes; modified demo hash recorded; secret pattern scan clean, not proof."
+test_writer_broker_handoff,FAIL,run/demo/summary.json,Broker attempted to copy all source files into UID-owned target; host PermissionError before handoff event.
+actual_demo_workspace_isolation,NOT TESTED,run/demo/events.jsonl,No authorized positive/negative workspace probe in this run.
+parent_child_cgroup_boundary,NOT TESTED,../p5-security-acceptance-20261130/INDEPENDENT-AUDIT.md,Separate parent and child cgroup limits not verified.
+normal_oom_timeout_automatic_cleanup,NOT TESTED,../p5-security-acceptance-20261130/INDEPENDENT-AUDIT.md,Formal runner lifecycle on all three conditions not verified.
+complete_four_role_demo,FAIL,run/demo/summary.json,"Planner and parallel roles completed, but handoff failed before test-writer validation and integrator."
+credential_exclusion,PASS,source-sha256.txt,Heuristic token/private-key scan found no matches; not proof no secrets.

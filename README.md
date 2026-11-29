@@ -16,6 +16,8 @@
 
 > **目前狀態（2026-11-30）**：P4.3 四組各五輪結果已保存：[最終報告](experiments/p431-factorial-final-20261129/REPORT.md)。固定並行組發生真實 OOM；Admission 組在本工作負載完成所有任務但等待更久。P5 已進行實際四角色與安全抽測，**未通過完整驗收**：test-writer 的角色內測試失敗，實際 workspace 邊界、獨立 parent/child cgroup 與 OOM/timeout 自動清理仍有未測項；所執行 demo 腳本與基準 commit 的等價性無法確認。[P5 報告](experiments/p5-security-acceptance-20261130/P5_REPORT.md)與[獨立稽核](experiments/p5-security-acceptance-20261130/INDEPENDENT-AUDIT.md)列出證據與限制。這些測試不證明可完全防止 sandbox escape。
 
+> **P5 後續（2026-11-30）**：Sandbox、Broker 與 Demo 原始碼已保存；test-writer 的 Broker 交接修正試跑仍因目標私有 workspace 權限失敗，完整四角色流程未通過。其餘安全邊界未測項及證據見 [後續驗收報告](experiments/p5-final-acceptance-20261130/P5_REPORT.md)。
+
 ## 1. 研究背景與目標
 
 ### 1.1 為什麼需要 Multi-Agent Sandbox？

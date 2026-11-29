@@ -1,0 +1,8 @@
+capability,status,evidence
+source_version,PASS,source-sha256.txt
+test_writer_broker_handoff,FAIL,run/demo/summary.json
+actual_demo_workspace_isolation,NOT TESTED,run/demo/events.jsonl
+parent_child_cgroup_boundary,NOT TESTED,../p5-security-acceptance-20261130/INDEPENDENT-AUDIT.md
+normal_oom_timeout_automatic_cleanup,NOT TESTED,../p5-security-acceptance-20261130/INDEPENDENT-AUDIT.md
+complete_four_role_demo,FAIL,run/demo/summary.json
+credential_exclusion,PASS,source-sha256.txt
