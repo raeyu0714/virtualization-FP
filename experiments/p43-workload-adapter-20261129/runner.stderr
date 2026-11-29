@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/projects/agent-resource-sandbox/scripts/p43_workload_adapter_20261129.py", line 86, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/workspace/projects/agent-resource-sandbox/scripts/p43_workload_adapter_20261129.py", line 62, in main
+    OUT.mkdir(exist_ok=False,mode=0o700)
+  File "/usr/lib/python3.12/pathlib.py", line 1313, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/workspace/projects/agent-resource-sandbox/experiments/p43-workload-adapter-20261129'

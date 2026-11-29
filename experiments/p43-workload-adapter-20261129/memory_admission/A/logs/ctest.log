@@ -1,0 +1,5 @@
+Internal ctest changing into directory: /work/build
+Test project /work/build
+      Start  1: unittest
+ 1/53 Test  #1: unittest ..........................   Passed    0.12 sec
+      Start  2: test.base
