@@ -1,0 +1,50 @@
+{
+  "evidence_revision": "c62f9f0d07f6f9e2f33fbeee324a27f13b21d57a",
+  "source_copies": [
+    {
+      "path": "fixtures/patches/A-localized-cpp.patch",
+      "source": "experiments/p4-partial-cache-pilots-20261129/A-localized-cpp.patch",
+      "git_blob": "c565a1a3cc5a465cc83228a5802f40ef7ca575fe"
+    },
+    {
+      "path": "fixtures/patches/B-shared-header.patch",
+      "source": "experiments/p4-partial-cache-pilots-20261129/B-shared-header.patch",
+      "git_blob": "6d4a8641f92507a2578d6fcd2032930d8ca4c744"
+    },
+    {
+      "path": "fixtures/patches/real-c-ff29a9.patch",
+      "source": "experiments/p63-feedback-20261130/patches/real-c-ff29a9.patch",
+      "git_blob": "f7b61953a98f2b718a5feced416b8c27ad76ae76"
+    },
+    {
+      "path": "results/p4-factorial.csv",
+      "source": "experiments/p431-factorial-final-20261129/summary.csv",
+      "git_blob": "46b99d0cff97a41a4f8db84ea6578bb42039f7bc"
+    },
+    {
+      "path": "results/p5-security.csv",
+      "source": "experiments/p5-e2e-acceptance-20261130/security_results.csv",
+      "git_blob": "4bc734854375b7c7dba4485daf5d9ab5ce202a8d"
+    },
+    {
+      "path": "results/p61-pilots.csv",
+      "source": "experiments/p61-adaptive-20261130/comparison.csv",
+      "git_blob": "afc304bda61bc9caa6b30946ac4c12e4e964707c"
+    },
+    {
+      "path": "results/p62-workload-mix.csv",
+      "source": "experiments/p62-generalization-20261130/comparison.csv",
+      "git_blob": "5b4349a27a2e4af0ea847da1ac9f4d7bbc9826e3"
+    },
+    {
+      "path": "results/p63-unknown-feedback.csv",
+      "source": "experiments/p63-feedback-20261130/comparison.csv",
+      "git_blob": "577cde5f1b0bf71d9aa1461ac2531a384aedd431"
+    },
+    {
+      "path": "results/p631-cold-cache.csv",
+      "source": "experiments/p631-recovery-20261130/comparison.csv",
+      "git_blob": "ea71074a74b7f35117cb625d99c46bc66147b358"
+    }
+  ]
+}

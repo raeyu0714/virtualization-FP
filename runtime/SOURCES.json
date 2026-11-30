@@ -1,0 +1,70 @@
+{
+  "evidence_revision": "c62f9f0d07f6f9e2f33fbeee324a27f13b21d57a",
+  "source_copies": [
+    {
+      "path": "runtime/scripts/adaptive_admission.py",
+      "source": "experiments/p62-generalization-20261130/scripts/adaptive_admission.py",
+      "git_blob": "a6c5b95ce802a4176594b677f419d625f3a33724"
+    },
+    {
+      "path": "runtime/scripts/cgroup_metrics.py",
+      "source": "experiments/p62-generalization-20261130/scripts/cgroup_metrics.py",
+      "git_blob": "a57bb174fb659d327ddfd738064d522dc95da4d3"
+    },
+    {
+      "path": "runtime/scripts/docker_resource_policy.py",
+      "source": "experiments/p62-generalization-20261130/scripts/docker_resource_policy.py",
+      "git_blob": "5e2dc0a83088024b4e8db52c3284288e768233d4"
+    },
+    {
+      "path": "runtime/scripts/p43_workload_adapter_20261129.py",
+      "source": "experiments/p62-generalization-20261130/scripts/p43_workload_adapter_20261129.py",
+      "git_blob": "60abb75167ed8855c68b6cd5e06f9a526c7e0004"
+    },
+    {
+      "path": "runtime/scripts/p61_runner.py",
+      "source": "experiments/p62-generalization-20261130/scripts/p61_runner.py",
+      "git_blob": "ee63731a4bf224dd0f4b0c8a2bd220e528855562"
+    },
+    {
+      "path": "runtime/scripts/adaptive_reservation_only.py",
+      "source": "experiments/p631-recovery-20261130/scripts/adaptive_reservation_only.py",
+      "git_blob": "c898571dfc8d478e1916cde1a44ace090fe94e6d"
+    },
+    {
+      "path": "runtime/scripts/staged_arrivals.py",
+      "source": "experiments/p631-recovery-20261130/scripts/staged_arrivals.py",
+      "git_blob": "71f56c027aabd4264ea3516601b09c23f7a1d77f"
+    },
+    {
+      "path": "runtime/reservation_profile.json",
+      "source": "experiments/p62-generalization-20261130/reservation_profile.json",
+      "git_blob": "7c5700f990b9c9b6fa39fea727d67fc420dda3b1"
+    },
+    {
+      "path": "runtime/sandbox/source/e6_broker_run.py",
+      "source": "experiments/p5-authorized-handoff-20261130/source/e6_broker_run.py",
+      "git_blob": "cddd748c754e13afcc092bb16afdebb06115e13f"
+    },
+    {
+      "path": "runtime/sandbox/source/e6_parallel_demo.py",
+      "source": "experiments/p5-authorized-handoff-20261130/source/e6_parallel_demo.py",
+      "git_blob": "6330d432ea0e69628c97020d7e10046d2e85e377"
+    },
+    {
+      "path": "runtime/sandbox/source/scoped_handoff.py",
+      "source": "experiments/p5-authorized-handoff-20261130/source/scoped_handoff.py",
+      "git_blob": "2f16138d5cf9a34551ad79d802f0401c30d7bc6b"
+    },
+    {
+      "path": "runtime/tests/test_adaptive.py",
+      "source": "experiments/p631-recovery-20261130/scripts/test_adaptive.py",
+      "git_blob": "6291f374a0cbb6f4ca6b2a8f809dcbf87e10919f"
+    },
+    {
+      "path": "runtime/tests/test_staged_arrivals.py",
+      "source": "experiments/p631-recovery-20261130/scripts/test_staged_arrivals.py",
+      "git_blob": "e11a428f10ddd0018caeddad4c1177971c7569d0"
+    }
+  ]
+}

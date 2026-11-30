@@ -1,0 +1,234 @@
+diff --git a/doc/manual.adoc b/doc/manual.adoc
+index a08c59e..931ba3e 100644
+--- a/doc/manual.adoc
++++ b/doc/manual.adoc
+@@ -234,6 +234,13 @@ directory to a certain size, use `CCACHE_MAXSIZE=_SIZE_ ccache -c`.
+     LRU (least recently used) using the file modification timestamp.
+ --
+ 
++*--trim-log* _PATH_::
++
++    Append a JSON object for each file removed by `--trim-dir` to _PATH_, one
++    object per line. Each object contains `removed_at`, `atime` and `mtime` as
++    UTC timestamps, `size` in bytes and `path`. No log is written with
++    `--dry-run`.
++
+ *--trim-marker* _PATH_::
+ 
+     Speed up repeated `--trim-recompress` runs by skipping files whose
+diff --git a/src/ccache/core/mainoptions.cpp b/src/ccache/core/mainoptions.cpp
+index 056858a..45b83c7 100644
+--- a/src/ccache/core/mainoptions.cpp
++++ b/src/ccache/core/mainoptions.cpp
+@@ -49,6 +49,7 @@
+ #include <ccache/util/temporaryfile.hpp>
+ #include <ccache/util/texttable.hpp>
+ #include <ccache/util/threadpool.hpp>
++#include <ccache/util/time.hpp>
+ #include <ccache/util/umaskscope.hpp>
+ #include <ccache/util/xxh3_128.hpp>
+ 
+@@ -150,6 +151,7 @@ Options for remote file-based storage:
+                                PATH until it is at most the size specified by
+                                --trim-max-size (note: don't use this option to
+                                trim the local cache)
++        --trim-log PATH        write log of removed files to PATH
+         --trim-marker PATH     skip --trim-recompress for files older than PATH
+         --trim-max-size SIZE   specify the maximum size for --trim-dir (use 0 for
+                                no limit); available suffixes: kB, MB, GB, TB
+@@ -321,6 +323,7 @@ struct TrimDirOptions
+   core::DryRun dry_run;
+   std::string dir;
+   std::optional<fs::path> marker_path;
++  std::optional<fs::path> trim_log_path;
+   uint64_t max_size;
+   util::SizeUnitPrefixType suffix_type;
+   bool lru_mtime;
+@@ -334,6 +337,7 @@ trim_dir(const TrimDirOptions& options)
+   const auto dry_run = options.dry_run;
+   const auto& dir = options.dir;
+   const auto& trim_marker_path = options.marker_path;
++  const auto& trim_log_path = options.trim_log_path;
+   const auto trim_max_size = options.max_size;
+   const auto suffix_type = options.suffix_type;
+   const auto trim_lru_mtime = options.lru_mtime;
+@@ -450,6 +454,16 @@ trim_dir(const TrimDirOptions& options)
+   uint64_t size_after_recompression = initial_size + recompression_diff;
+   uint64_t final_size = size_after_recompression;
+ 
++  util::FileStream trim_log;
++  if (trim_log_path && dry_run == DryRun::no) {
++    trim_log.open(*trim_log_path, "a");
++    if (!trim_log) {
++      throw Fatal(FMT("failed to open {} for appending: {}",
++                      *trim_log_path,
++                      strerror(errno)));
++    }
++  }
++
+   size_t removed_files = 0;
+   if (trim_max_size > 0) {
+     for (const auto& file : files) {
+@@ -459,6 +473,17 @@ trim_dir(const TrimDirOptions& options)
+       if (dry_run == DryRun::yes || util::remove(file.path())) {
+         ++removed_files;
+         final_size -= file.size_on_disk();
++        if (trim_log) {
++          PRINT(
++            *trim_log,
++            "{{\"removed_at\":\"{}Z\",\"atime\":\"{}Z\",\"mtime\":\"{}Z\","
++            "\"size\":{},\"path\":{}}}\n",
++            util::format_iso8601_timestamp(util::now(), util::TimeZone::utc),
++            util::format_iso8601_timestamp(file.atime(), util::TimeZone::utc),
++            util::format_iso8601_timestamp(file.mtime(), util::TimeZone::utc),
++            file.size(),
++            util::format_json_string(util::pstr(file.path()).str()));
++        }
+       }
+     }
+   }
+@@ -520,6 +545,7 @@ enum : uint8_t {
+   STOP_STORAGE_HELPERS,
+   THREADS,
+   TRIM_DIR,
++  TRIM_LOG,
+   TRIM_MARKER,
+   TRIM_MAX_SIZE,
+   TRIM_METHOD,
+@@ -563,6 +589,7 @@ const option long_options[] = {
+   {"stop-storage-helpers",    NO_ARGUMENT, nullptr, STOP_STORAGE_HELPERS},
+   {"threads",                 REQUIRED,    nullptr, THREADS             },
+   {"trim-dir",                REQUIRED,    nullptr, TRIM_DIR            },
++  {"trim-log",                REQUIRED,    nullptr, TRIM_LOG            },
+   {"trim-marker",             REQUIRED,    nullptr, TRIM_MARKER         },
+   {"trim-max-size",           REQUIRED,    nullptr, TRIM_MAX_SIZE       },
+   {"trim-method",             REQUIRED,    nullptr, TRIM_METHOD         },
+@@ -588,6 +615,7 @@ process_main_options(int argc, const char* const* argv)
+   bool trim_lru_mtime = false;
+   std::optional<std::optional<int8_t>> trim_recompress;
+   core::DryRun dry_run = DryRun::no;
++  std::optional<fs::path> trim_log;
+   std::optional<fs::path> trim_marker;
+ 
+   std::optional<std::string> evict_namespace;
+@@ -630,6 +658,10 @@ process_main_options(int argc, const char* const* argv)
+           arg, 1, std::numeric_limits<uint32_t>::max(), "threads")));
+       break;
+ 
++    case TRIM_LOG:
++      trim_log = arg;
++      break;
++
+     case TRIM_MARKER:
+       trim_marker = arg;
+       break;
+@@ -681,6 +713,7 @@ process_main_options(int argc, const char* const* argv)
+     case DRY_RUN:
+     case FORMAT:
+     case THREADS:
++    case TRIM_LOG:
+     case TRIM_MARKER:
+     case TRIM_MAX_SIZE:
+     case TRIM_METHOD:
+@@ -923,6 +956,7 @@ process_main_options(int argc, const char* const* argv)
+       trim_dir({.dry_run = dry_run,
+                 .dir = arg,
+                 .marker_path = trim_marker,
++                .trim_log_path = trim_log,
+                 .max_size = *trim_max_size,
+                 .suffix_type = *trim_suffix_type,
+                 .lru_mtime = trim_lru_mtime,
+diff --git a/src/ccache/util/string.cpp b/src/ccache/util/string.cpp
+index fffc168..f6864a6 100644
+--- a/src/ccache/util/string.cpp
++++ b/src/ccache/util/string.cpp
+@@ -212,6 +212,24 @@ format_iso8601_timestamp(const TimePoint& time, TimeZone time_zone)
+   }
+ }
+ 
++std::string
++format_json_string(std::string_view value)
++{
++  std::string result = "\"";
++  for (unsigned char ch : value) {
++    if (ch == '"' || ch == '\\') {
++      result += '\\';
++      result += ch;
++    } else if (ch < 0x20) {
++      result += FMT("\\u{:04x}", ch);
++    } else {
++      result += ch;
++    }
++  }
++  result += '"';
++  return result;
++}
++
+ std::string
+ join_path_list(const std::vector<std::filesystem::path>& path_list)
+ {
+diff --git a/src/ccache/util/string.hpp b/src/ccache/util/string.hpp
+index 89ad825..40250da 100644
+--- a/src/ccache/util/string.hpp
++++ b/src/ccache/util/string.hpp
+@@ -78,6 +78,9 @@ std::string format_human_readable_size(uint64_t size,
+ std::string format_iso8601_timestamp(const TimePoint& time,
+                                      TimeZone time_zone = TimeZone::local);
+ 
++// Format `value` as a quoted JSON string, escaping special characters.
++std::string format_json_string(std::string_view value);
++
+ // Check if `ch` is alphanumeric.
+ bool is_alnum(char ch);
+ 
+diff --git a/test/suites/trim_dir.bash b/test/suites/trim_dir.bash
+index c797c62..632221e 100644
+--- a/test/suites/trim_dir.bash
++++ b/test/suites/trim_dir.bash
+@@ -24,6 +24,25 @@ SUITE_trim_dir() {
+     expect_missing remote/cc/1
+     expect_exists remote/cc/2
+ 
++    # -------------------------------------------------------------------------
++    TEST "Trim log"
++
++    mkdir -p remote
++    filename="entry with spaces"
++    dd if=/dev/zero of="remote/$filename" count=1 bs=8192 2>/dev/null
++    expect_exists "remote/$filename"
++    TZ=UTC0 touch -t 202001020304.05 "remote/$filename"
++
++    TZ=EST5 $CCACHE --trim-dir remote --trim-max-size 1KiB --trim-log trim.log >/dev/null
++    expect_missing "remote/$filename"
++    sed -e 's/"removed_at":"[^" ]*Z"/"removed_at":"UTC"/' \
++        -e 's/\r$//' -e 's,\\\\,/,g' trim.log >normalized.log
++    expect_content normalized.log \
++        '{"removed_at":"UTC","atime":"2020-01-02T03:04:05Z","mtime":"2020-01-02T03:04:05Z","size":8192,"path":"remote/entry with spaces"}'
++    if [ "$(wc -l <trim.log)" -ne 1 ]; then
++        test_failed "Expected one JSONL record"
++    fi
++
+     # -------------------------------------------------------------------------
+     TEST "Trim local cache directory"
+ 
+diff --git a/unittest/test_util_string.cpp b/unittest/test_util_string.cpp
+index 5f70d02..55ca170 100644
+--- a/unittest/test_util_string.cpp
++++ b/unittest/test_util_string.cpp
+@@ -381,6 +381,16 @@ TEST_CASE("util::format_iso8601_timestamp")
+         == "2009-02-13T23:31:30");
+ }
+ 
++TEST_CASE("util::format_json_string")
++{
++  CHECK(util::format_json_string("") == R"("")");
++  CHECK(util::format_json_string("a b") == R"("a b")");
++  CHECK(util::format_json_string("\"\\\t\n\r")
++        == R"("\"\\\u0009\u000a\u000d")");
++  CHECK(util::format_json_string(std::string_view("\0\x1f", 2))
++        == R"("\u0000\u001f")");
++}
++
+ TEST_CASE("util::join")
+ {
+   {

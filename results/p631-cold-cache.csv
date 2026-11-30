@@ -1,0 +1,4 @@
+batch,success,oom_workers,parent_oom_kill,makespan_s,max_worker_interval_concurrency,parent_peak_bytes,sampled_parent_current_peak_bytes,pressure_waits,budget_waits,seed_unchanged,manifest
+R4a,1/4,3,4,105.00291602301877,4,2550136832,2509324288,0,0,True,live/20261130T131043-ea61a7b4/manifest.json
+R4b,1/4,3,3,105.99870970495977,4,2550136832,2545922048,0,0,True,live/20261130T131255-61c7fcc7/manifest.json
+calibration,1/1,0,0,76.37884513207246,1,1240399872,1225986048,0,0,True,live/20261130T130859-ebcdaee1/manifest.json
