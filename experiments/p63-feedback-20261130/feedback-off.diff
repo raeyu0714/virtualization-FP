@@ -1,0 +1,11 @@
+--- experiments/p62-generalization-20261130/scripts/adaptive_admission.py	2026-11-29 21:08:07.538998753 +0100
++++ experiments/p63-feedback-20261130/scripts/adaptive_reservation_only.py	2026-11-30 03:01:52.380043449 +0100
+@@ -20,7 +20,7 @@
+         while pending or active:
+             if abort.is_set() or time.monotonic()>=limits['deadline_monotonic']:
+                 abort.set();log('reject',pending[0] if pending else None,'abort_or_deadline',sum(x[1] for x in active.values()));break
+-            snapshot=limits['snapshot']();paused,psi,oom,why=decide_pressure(snapshot,paused,psi,oom,budget_mb);reserved=sum(x[1] for x in active.values())
++            snapshot=limits['snapshot'](); paused=False; why='feedback_disabled'; reserved=sum(x[1] for x in active.values())
+             if pending:
+                 t=pending[0];need=profile.get(t[3],2048)
+                 if need<=0 or need>budget_mb: raise ValueError('invalid reservation')

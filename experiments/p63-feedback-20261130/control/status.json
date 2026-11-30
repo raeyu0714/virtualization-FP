@@ -1,0 +1,134 @@
+{
+  "state": "complete",
+  "batches": [
+    {
+      "workload": "W1",
+      "strategy": "R1",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R1",
+        "--workload",
+        "W1"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-live-20261130/20261130T100339-2c92707d/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 97.69998199609108
+    },
+    {
+      "workload": "W1",
+      "strategy": "R4a",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R4a",
+        "--workload",
+        "W1"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-live-20261130/20261130T100517-b316ac12/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 70.63899947504979
+    },
+    {
+      "workload": "W1",
+      "strategy": "R4b",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R4b",
+        "--workload",
+        "W1"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-live-20261130/20261130T100628-05dd1fb4/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 70.81924301001709
+    },
+    {
+      "workload": "W2",
+      "strategy": "R1",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R1",
+        "--workload",
+        "W2"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-live-20261130/20261130T100739-5e1f6ac0/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 185.2797016770346
+    },
+    {
+      "workload": "W2",
+      "strategy": "R4a",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R4a",
+        "--workload",
+        "W2"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-live-20261130/20261130T101045-722c99b7/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 254.78912949096411
+    },
+    {
+      "workload": "W2",
+      "strategy": "R4b",
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "295s",
+        "/opt/cv-shared/bin/python3",
+        "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-stage-20261130/scripts/p61_runner.py",
+        "--strategy",
+        "R4b",
+        "--workload",
+        "W2"
+      ],
+      "rc": 0,
+      "manifest": "/workspace/projects/agent-resource-sandbox/experiments/p63-feedback-live-20261130/20261130T101500-f728f0be/manifest.json",
+      "valid": true,
+      "oom": 0,
+      "duration": 255.19842846901156
+    }
+  ],
+  "start_unix": 1796004219.5368037,
+  "cutoff_unix": 1796005852,
+  "finished_unix": 1796005156.6674993
+}

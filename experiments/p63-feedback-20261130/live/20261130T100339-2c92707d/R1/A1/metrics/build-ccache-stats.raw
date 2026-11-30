@@ -1,0 +1,466 @@
+# ../../src/src/ccache/main.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/third_party/blake3/blake3/blake3.c
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/third_party/blake3/blake3/blake3_portable.c
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/third_party/blake3/blake3/blake3_dispatch.c
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/third_party/cxxurl/cxxurl/url.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/third_party/fmt/fmt/format.cc
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/compopt.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/argprocessing.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/ccache.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/config.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/depfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/context.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/execute.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/hash.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/hashutil.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# /work/build/src/ccache/version.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/language.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/progressbar.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/compiler/clang.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/signalhandler.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/inodecache.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/compiler/msvc.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/atomicfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/cacheentry.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/common.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/filerecompressor.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/mainoptions.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/manifest.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/result.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/resultextractor.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/resultinspector.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/resultretriever.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/statistics.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/statisticscounters.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/statslog.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/core/types.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/storage/local/localstorage.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/storage/local/statsfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/storage/local/util.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/storage/remote/client.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/storage/remote/filestorage.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/storage/remote/helper.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/storage/remote/remotestorage.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/storage/storage.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/args.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/assertions.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/cpu.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/bytes.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/configreader.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/direntry.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/environment.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/error.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/filelock.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/exec.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/file.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/filesystem.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/lockfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/logging.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/longlivedlockfilemanager.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/memorymap.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/path.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/process.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/string.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/texttable.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/temporaryfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/time.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/tokenizer.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/threadpool.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/umaskscope.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/zstd.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/util/unixsocketclient.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/src/ccache/test_lockfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/main.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_compiler_clang.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_argprocessing.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_ccache.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_compopt.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_compiler_msvc.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_compression_types.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_core_atomicfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_config.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_core_cacheentry.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_core_statistics.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_core_common.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_core_statisticscounters.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_core_statslog.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_hash.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_depfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_hashutil.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_storage_local_statsfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_storage_local_util.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_bitset.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_args.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_bytes.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_configreader.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_conversion.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_direntry.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_environment.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_exec.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_expected.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_file.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_filesystem.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_lockfile.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_path.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_string.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_texttable.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_threadpool.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_xxh3_64.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_xxh3_128.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_tokenizer.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_util_zstd.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/testutil.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_inodecache.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/test/storage/helper/main.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/unittest/test_storage_remote_helper.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
+# ../../src/test/storage/client/main.cpp
+local_storage_hit
+local_storage_read_hit
+preprocessed_cache_hit
