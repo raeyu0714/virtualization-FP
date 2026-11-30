@@ -1,0 +1,1188 @@
+{
+  "decisions": [
+    {
+      "action": "admit",
+      "active_reserved_mb": 0,
+      "budget_mb": 2432,
+      "headroom_mb": 128,
+      "reason": "fifo_budget_and_pressure_ok",
+      "reservation_mb": 576,
+      "telemetry": {
+        "cpu_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "cpu_stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nice_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "system_usec": 0,
+          "throttled_usec": 0,
+          "usage_usec": 0,
+          "user_usec": 0
+        },
+        "io_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "io_stat": {},
+        "memory_current_bytes": 0,
+        "memory_events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_max_bytes": 2550136832,
+        "memory_peak_bytes": 0,
+        "memory_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "memory_stat": {
+          "active_anon": 0,
+          "active_file": 0,
+          "anon": 0,
+          "anon_thp": 0,
+          "file": 0,
+          "file_dirty": 0,
+          "file_mapped": 0,
+          "file_thp": 0,
+          "file_writeback": 0,
+          "inactive_anon": 0,
+          "inactive_file": 0,
+          "kernel": 0,
+          "kernel_stack": 0,
+          "numa_hint_faults": 0,
+          "numa_pages_migrated": 0,
+          "numa_pte_updates": 0,
+          "pagetables": 0,
+          "percpu": 0,
+          "pgactivate": 0,
+          "pgdeactivate": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_proactive": 0,
+          "pgfault": 0,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "pgmajfault": 0,
+          "pgpromote_success": 0,
+          "pgrefill": 0,
+          "pgscan": 0,
+          "pgscan_direct": 0,
+          "pgscan_khugepaged": 0,
+          "pgscan_kswapd": 0,
+          "pgscan_proactive": 0,
+          "pgsteal": 0,
+          "pgsteal_direct": 0,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_kswapd": 0,
+          "pgsteal_proactive": 0,
+          "pswpin": 0,
+          "pswpout": 0,
+          "sec_pagetables": 0,
+          "shmem": 0,
+          "shmem_thp": 0,
+          "slab": 0,
+          "slab_reclaimable": 0,
+          "slab_unreclaimable": 0,
+          "sock": 0,
+          "swapcached": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0,
+          "unevictable": 0,
+          "vmalloc": 0,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_nodereclaim": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "zswap": 0,
+          "zswapped": 0,
+          "zswpin": 0,
+          "zswpout": 0,
+          "zswpwb": 0
+        },
+        "memory_swap_current_bytes": 0,
+        "memory_swap_max_bytes": 0,
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-p628c26f87b.slice",
+        "pids_current": 0,
+        "pids_events": {
+          "max": 0
+        },
+        "pids_max": 2064,
+        "timestamp": 1796011604.0491679
+      },
+      "unix": 1796011604.049965,
+      "worker": "A1"
+    },
+    {
+      "action": "release",
+      "active_reserved_mb": 0,
+      "budget_mb": 2432,
+      "headroom_mb": 128,
+      "reason": "worker_finished",
+      "reservation_mb": 576,
+      "unix": 1796011604.4322038,
+      "worker": "A1"
+    }
+  ],
+  "elapsed_seconds": 0.6826021340675652,
+  "finished_unix": 1796011604.7287393,
+  "image": "sha256:28c37cb05fcdcde295188ac7ac674bb98ee7c8048b4e9fd0e28045b8edd224ff",
+  "parent": {
+    "properties": "ControlGroup=/arsb.slice/arsb-p628c26f87b.slice\nCPUQuotaPerSecUSec=4s\nMemoryMax=2550136832\nMemorySwapMax=0\nTasksMax=2064\n",
+    "unit": "arsb-p628c26f87b.slice",
+    "unit_path": "/run/systemd/system/arsb-p628c26f87b.slice"
+  },
+  "parent_after": {
+    "cpu_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 33
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 33
+      }
+    },
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nice_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 4,
+      "nr_throttled": 0,
+      "system_usec": 10338,
+      "throttled_usec": 0,
+      "usage_usec": 36760,
+      "user_usec": 26421
+    },
+    "io_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "io_stat": {},
+    "memory_current_bytes": 573440,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory_max_bytes": 2550136832,
+    "memory_peak_bytes": 6176768,
+    "memory_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "memory_stat": {
+      "active_anon": 204800,
+      "active_file": 0,
+      "anon": 204800,
+      "anon_thp": 0,
+      "file": 0,
+      "file_dirty": 0,
+      "file_mapped": 0,
+      "file_thp": 0,
+      "file_writeback": 0,
+      "inactive_anon": 0,
+      "inactive_file": 0,
+      "kernel": 520192,
+      "kernel_stack": 32768,
+      "numa_hint_faults": 0,
+      "numa_pages_migrated": 0,
+      "numa_pte_updates": 0,
+      "pagetables": 98304,
+      "percpu": 38520,
+      "pgactivate": 0,
+      "pgdeactivate": 0,
+      "pgdemote_direct": 0,
+      "pgdemote_khugepaged": 0,
+      "pgdemote_kswapd": 0,
+      "pgdemote_proactive": 0,
+      "pgfault": 2164,
+      "pglazyfree": 0,
+      "pglazyfreed": 0,
+      "pgmajfault": 0,
+      "pgpromote_success": 0,
+      "pgrefill": 0,
+      "pgscan": 0,
+      "pgscan_direct": 0,
+      "pgscan_khugepaged": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_proactive": 0,
+      "pgsteal": 0,
+      "pgsteal_direct": 0,
+      "pgsteal_khugepaged": 0,
+      "pgsteal_kswapd": 0,
+      "pgsteal_proactive": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "sec_pagetables": 0,
+      "shmem": 0,
+      "shmem_thp": 0,
+      "slab": 334392,
+      "slab_reclaimable": 108256,
+      "slab_unreclaimable": 226136,
+      "sock": 0,
+      "swapcached": 0,
+      "swpin_zero": 0,
+      "swpout_zero": 0,
+      "thp_collapse_alloc": 0,
+      "thp_fault_alloc": 0,
+      "thp_swpout": 0,
+      "thp_swpout_fallback": 0,
+      "unevictable": 0,
+      "vmalloc": 12288,
+      "workingset_activate_anon": 0,
+      "workingset_activate_file": 0,
+      "workingset_nodereclaim": 0,
+      "workingset_refault_anon": 0,
+      "workingset_refault_file": 0,
+      "workingset_restore_anon": 0,
+      "workingset_restore_file": 0,
+      "zswap": 0,
+      "zswapped": 0,
+      "zswpin": 0,
+      "zswpout": 0,
+      "zswpwb": 0
+    },
+    "memory_swap_current_bytes": 0,
+    "memory_swap_max_bytes": 0,
+    "path": "/sys/fs/cgroup/arsb.slice/arsb-p628c26f87b.slice",
+    "pids_current": 0,
+    "pids_events": {
+      "max": 0
+    },
+    "pids_max": 2064,
+    "timestamp": 1796011604.4323516
+  },
+  "parent_before": {
+    "cpu_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nice_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 0,
+      "nr_throttled": 0,
+      "system_usec": 0,
+      "throttled_usec": 0,
+      "usage_usec": 0,
+      "user_usec": 0
+    },
+    "io_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "io_stat": {},
+    "memory_current_bytes": 0,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory_max_bytes": 2550136832,
+    "memory_peak_bytes": 0,
+    "memory_pressure": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 0
+      }
+    },
+    "memory_stat": {
+      "active_anon": 0,
+      "active_file": 0,
+      "anon": 0,
+      "anon_thp": 0,
+      "file": 0,
+      "file_dirty": 0,
+      "file_mapped": 0,
+      "file_thp": 0,
+      "file_writeback": 0,
+      "inactive_anon": 0,
+      "inactive_file": 0,
+      "kernel": 0,
+      "kernel_stack": 0,
+      "numa_hint_faults": 0,
+      "numa_pages_migrated": 0,
+      "numa_pte_updates": 0,
+      "pagetables": 0,
+      "percpu": 0,
+      "pgactivate": 0,
+      "pgdeactivate": 0,
+      "pgdemote_direct": 0,
+      "pgdemote_khugepaged": 0,
+      "pgdemote_kswapd": 0,
+      "pgdemote_proactive": 0,
+      "pgfault": 0,
+      "pglazyfree": 0,
+      "pglazyfreed": 0,
+      "pgmajfault": 0,
+      "pgpromote_success": 0,
+      "pgrefill": 0,
+      "pgscan": 0,
+      "pgscan_direct": 0,
+      "pgscan_khugepaged": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_proactive": 0,
+      "pgsteal": 0,
+      "pgsteal_direct": 0,
+      "pgsteal_khugepaged": 0,
+      "pgsteal_kswapd": 0,
+      "pgsteal_proactive": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "sec_pagetables": 0,
+      "shmem": 0,
+      "shmem_thp": 0,
+      "slab": 0,
+      "slab_reclaimable": 0,
+      "slab_unreclaimable": 0,
+      "sock": 0,
+      "swapcached": 0,
+      "swpin_zero": 0,
+      "swpout_zero": 0,
+      "thp_collapse_alloc": 0,
+      "thp_fault_alloc": 0,
+      "thp_swpout": 0,
+      "thp_swpout_fallback": 0,
+      "unevictable": 0,
+      "vmalloc": 0,
+      "workingset_activate_anon": 0,
+      "workingset_activate_file": 0,
+      "workingset_nodereclaim": 0,
+      "workingset_refault_anon": 0,
+      "workingset_refault_file": 0,
+      "workingset_restore_anon": 0,
+      "workingset_restore_file": 0,
+      "zswap": 0,
+      "zswapped": 0,
+      "zswpin": 0,
+      "zswpout": 0,
+      "zswpwb": 0
+    },
+    "memory_swap_current_bytes": 0,
+    "memory_swap_max_bytes": 0,
+    "path": "/sys/fs/cgroup/arsb.slice/arsb-p628c26f87b.slice",
+    "pids_current": 0,
+    "pids_events": {
+      "max": 0
+    },
+    "pids_max": 2064,
+    "timestamp": 1796011604.0476503
+  },
+  "parent_cpu_max": "400000 100000",
+  "parent_removed": true,
+  "profile": {
+    "parent_headroom_mb": 128,
+    "roles": {
+      "A": {
+        "observed_build_peak_bytes": [
+          443654144,
+          443039744
+        ],
+        "reservation_mb": 576
+      },
+      "B": {
+        "observed_build_peak_bytes": [
+          1235050496,
+          1232470016
+        ],
+        "reservation_mb": 1536
+      }
+    },
+    "rounding_mib": 64,
+    "safety_factor": 1.3,
+    "scope": "historical independent serial private warm build, cumulative cgroup peak at build end",
+    "source": "experiments/p431-g123-pilots-20261129/live/20261129T231158-747cc5be/manifest.json",
+    "source_sha256": "9a20e11bf979855315a1dd3b94598087c744a1873ad877d36e1a12df42b645bf",
+    "unknown_mb": 2048
+  },
+  "resources": {
+    "child_cpus": 4,
+    "child_mb": 2048,
+    "concurrency": 4,
+    "parent_cpu_percent": 400,
+    "parent_mb": 2432,
+    "swap_mb": 0
+  },
+  "rows": [
+    {
+      "arm": "adaptive_admission",
+      "batch": "R4b",
+      "cache_initial_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache_mode": "shared_readonly",
+      "cache_prep_seconds": 2.4994369596242905e-07,
+      "cache_probe_rc": 1,
+      "cache_probe_stderr": "",
+      "cache_probe_stdout": "uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)\n",
+      "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p628c26f87b.slice/docker-06d25f387b0499a771ba3bb9c2c815908d371f8ee014b0ad94dda5c3437b3fd8.scope",
+      "cgroup_final_snapshot": {
+        "cpu_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 64
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 64
+          }
+        },
+        "cpu_stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nice_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 1,
+          "nr_throttled": 0,
+          "system_usec": 10216,
+          "throttled_usec": 0,
+          "usage_usec": 36326,
+          "user_usec": 26109
+        },
+        "io_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "io_stat": {},
+        "memory_current_bytes": 1847296,
+        "memory_events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_max_bytes": 2147483648,
+        "memory_peak_bytes": 5918720,
+        "memory_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "memory_stat": {
+          "active_anon": 204800,
+          "active_file": 0,
+          "anon": 204800,
+          "anon_thp": 0,
+          "file": 0,
+          "file_dirty": 0,
+          "file_mapped": 0,
+          "file_thp": 0,
+          "file_writeback": 0,
+          "inactive_anon": 0,
+          "inactive_file": 0,
+          "kernel": 499712,
+          "kernel_stack": 32768,
+          "numa_hint_faults": 0,
+          "numa_pages_migrated": 0,
+          "numa_pte_updates": 0,
+          "pagetables": 102400,
+          "percpu": 6696,
+          "pgactivate": 0,
+          "pgdeactivate": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_proactive": 0,
+          "pgfault": 2164,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "pgmajfault": 0,
+          "pgpromote_success": 0,
+          "pgrefill": 0,
+          "pgscan": 0,
+          "pgscan_direct": 0,
+          "pgscan_khugepaged": 0,
+          "pgscan_kswapd": 0,
+          "pgscan_proactive": 0,
+          "pgsteal": 0,
+          "pgsteal_direct": 0,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_kswapd": 0,
+          "pgsteal_proactive": 0,
+          "pswpin": 0,
+          "pswpout": 0,
+          "sec_pagetables": 0,
+          "shmem": 0,
+          "shmem_thp": 0,
+          "slab": 345016,
+          "slab_reclaimable": 108256,
+          "slab_unreclaimable": 236760,
+          "sock": 0,
+          "swapcached": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0,
+          "unevictable": 0,
+          "vmalloc": 12288,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_nodereclaim": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "zswap": 0,
+          "zswapped": 0,
+          "zswpin": 0,
+          "zswpout": 0,
+          "zswpwb": 0
+        },
+        "memory_swap_current_bytes": 0,
+        "memory_swap_max_bytes": 0,
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-p628c26f87b.slice/docker-06d25f387b0499a771ba3bb9c2c815908d371f8ee014b0ad94dda5c3437b3fd8.scope",
+        "pids_current": 2,
+        "pids_events": {
+          "max": 0
+        },
+        "pids_max": 512,
+        "timestamp": 1796011604.284411
+      },
+      "cgroup_initial_snapshot": {
+        "cpu_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 25
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 25
+          }
+        },
+        "cpu_stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nice_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "system_usec": 7596,
+          "throttled_usec": 0,
+          "usage_usec": 20620,
+          "user_usec": 13023
+        },
+        "io_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "io_stat": {},
+        "memory_current_bytes": 1282048,
+        "memory_events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_max_bytes": 2147483648,
+        "memory_peak_bytes": 5918720,
+        "memory_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "memory_stat": {
+          "active_anon": 155648,
+          "active_file": 0,
+          "anon": 204800,
+          "anon_thp": 0,
+          "file": 0,
+          "file_dirty": 0,
+          "file_mapped": 0,
+          "file_thp": 0,
+          "file_writeback": 0,
+          "inactive_anon": 0,
+          "inactive_file": 0,
+          "kernel": 450560,
+          "kernel_stack": 32768,
+          "numa_hint_faults": 0,
+          "numa_pages_migrated": 0,
+          "numa_pte_updates": 0,
+          "pagetables": 98304,
+          "percpu": 6696,
+          "pgactivate": 0,
+          "pgdeactivate": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_proactive": 0,
+          "pgfault": 1332,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "pgmajfault": 0,
+          "pgpromote_success": 0,
+          "pgrefill": 0,
+          "pgscan": 0,
+          "pgscan_direct": 0,
+          "pgscan_khugepaged": 0,
+          "pgscan_kswapd": 0,
+          "pgscan_proactive": 0,
+          "pgsteal": 0,
+          "pgsteal_direct": 0,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_kswapd": 0,
+          "pgsteal_proactive": 0,
+          "pswpin": 0,
+          "pswpout": 0,
+          "sec_pagetables": 0,
+          "shmem": 0,
+          "shmem_thp": 0,
+          "slab": 323304,
+          "slab_reclaimable": 91416,
+          "slab_unreclaimable": 231888,
+          "sock": 0,
+          "swapcached": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0,
+          "unevictable": 0,
+          "vmalloc": 12288,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_nodereclaim": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "zswap": 0,
+          "zswapped": 0,
+          "zswpin": 0,
+          "zswpout": 0,
+          "zswpwb": 0
+        },
+        "memory_swap_current_bytes": 0,
+        "memory_swap_max_bytes": 0,
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-p628c26f87b.slice/docker-06d25f387b0499a771ba3bb9c2c815908d371f8ee014b0ad94dda5c3437b3fd8.scope",
+        "pids_current": 2,
+        "pids_events": {
+          "max": 0
+        },
+        "pids_max": 512,
+        "timestamp": 1796011604.217882
+      },
+      "cleanup": 0,
+      "container": "arsb-p43-20261130T120643-b01be656-R4b-A1-e3d0ed40",
+      "container_absent": true,
+      "container_started": true,
+      "docker_state_evidence": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "{\"Status\":\"running\",\"Running\":true,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":3918376,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-11-30T04:06:44.124739678Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\"}\n"
+      },
+      "elapsed_seconds": 0.2362720740493387,
+      "error": "RuntimeError('cache mount verification failed: ')",
+      "exit_code": 1,
+      "finished_unix": 1796011604.2863555,
+      "launch_started_unix": 1796011604.0500844,
+      "limit_verification": {
+        "actual": {
+          "cpu_max": "400000 100000",
+          "memory_max_bytes": 2147483648,
+          "memory_swap_max_bytes": 0,
+          "pids_max": 512
+        },
+        "cgroup": "/sys/fs/cgroup/arsb.slice/arsb-p628c26f87b.slice/docker-06d25f387b0499a771ba3bb9c2c815908d371f8ee014b0ad94dda5c3437b3fd8.scope",
+        "expected": {
+          "cpu_max": "400000 100000",
+          "memory_max_bytes": 2147483648,
+          "memory_swap_max_bytes": 0,
+          "pids_max": 512
+        },
+        "verified": true
+      },
+      "oom_verified": false,
+      "patch": "A",
+      "queue_seconds": 0.0018661022186279297,
+      "queued_at_unix": 1796011604.0482183,
+      "reservation_mb": 576,
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/projects/agent-resource-sandbox/experiments/p631-cache-miss-stage-20261130/scripts/p43_workload_adapter_20261129.py\", line 126, in worker\n    if probe.returncode or expected not in probe.stdout: raise RuntimeError('cache mount verification failed: '+probe.stderr)\n                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cache mount verification failed: \n",
+      "worker": "A1",
+      "workspace_cleanup_rc": [
+        0,
+        0
+      ],
+      "workspace_removed": true
+    }
+  ],
+  "run_id": "20261130T120643-b01be656",
+  "samples": [
+    {
+      "snapshot": {
+        "cpu_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "cpu_stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nice_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "system_usec": 0,
+          "throttled_usec": 0,
+          "usage_usec": 0,
+          "user_usec": 0
+        },
+        "io_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "io_stat": {},
+        "memory_current_bytes": 0,
+        "memory_events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_max_bytes": 2550136832,
+        "memory_peak_bytes": 0,
+        "memory_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "memory_stat": {
+          "active_anon": 0,
+          "active_file": 0,
+          "anon": 0,
+          "anon_thp": 0,
+          "file": 0,
+          "file_dirty": 0,
+          "file_mapped": 0,
+          "file_thp": 0,
+          "file_writeback": 0,
+          "inactive_anon": 0,
+          "inactive_file": 0,
+          "kernel": 0,
+          "kernel_stack": 0,
+          "numa_hint_faults": 0,
+          "numa_pages_migrated": 0,
+          "numa_pte_updates": 0,
+          "pagetables": 0,
+          "percpu": 0,
+          "pgactivate": 0,
+          "pgdeactivate": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_proactive": 0,
+          "pgfault": 0,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "pgmajfault": 0,
+          "pgpromote_success": 0,
+          "pgrefill": 0,
+          "pgscan": 0,
+          "pgscan_direct": 0,
+          "pgscan_khugepaged": 0,
+          "pgscan_kswapd": 0,
+          "pgscan_proactive": 0,
+          "pgsteal": 0,
+          "pgsteal_direct": 0,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_kswapd": 0,
+          "pgsteal_proactive": 0,
+          "pswpin": 0,
+          "pswpout": 0,
+          "sec_pagetables": 0,
+          "shmem": 0,
+          "shmem_thp": 0,
+          "slab": 0,
+          "slab_reclaimable": 0,
+          "slab_unreclaimable": 0,
+          "sock": 0,
+          "swapcached": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0,
+          "unevictable": 0,
+          "vmalloc": 0,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_nodereclaim": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "zswap": 0,
+          "zswapped": 0,
+          "zswpin": 0,
+          "zswpout": 0,
+          "zswpwb": 0
+        },
+        "memory_swap_current_bytes": 0,
+        "memory_swap_max_bytes": 0,
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-p628c26f87b.slice",
+        "pids_current": 0,
+        "pids_events": {
+          "max": 0
+        },
+        "pids_max": 2064,
+        "timestamp": 1796011604.0483427
+      },
+      "unix": 1796011604.0498388
+    },
+    {
+      "snapshot": {
+        "cpu_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 33
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 33
+          }
+        },
+        "cpu_stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nice_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 3,
+          "nr_throttled": 0,
+          "system_usec": 10216,
+          "throttled_usec": 0,
+          "usage_usec": 36326,
+          "user_usec": 26109
+        },
+        "io_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "io_stat": {},
+        "memory_current_bytes": 2105344,
+        "memory_events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "memory_max_bytes": 2550136832,
+        "memory_peak_bytes": 6176768,
+        "memory_pressure": {
+          "full": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          },
+          "some": {
+            "avg10": 0.0,
+            "avg300": 0.0,
+            "avg60": 0.0,
+            "total": 0
+          }
+        },
+        "memory_stat": {
+          "active_anon": 204800,
+          "active_file": 0,
+          "anon": 204800,
+          "anon_thp": 0,
+          "file": 0,
+          "file_dirty": 0,
+          "file_mapped": 0,
+          "file_thp": 0,
+          "file_writeback": 0,
+          "inactive_anon": 0,
+          "inactive_file": 0,
+          "kernel": 520192,
+          "kernel_stack": 32768,
+          "numa_hint_faults": 0,
+          "numa_pages_migrated": 0,
+          "numa_pte_updates": 0,
+          "pagetables": 98304,
+          "percpu": 38520,
+          "pgactivate": 0,
+          "pgdeactivate": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_proactive": 0,
+          "pgfault": 2164,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "pgmajfault": 0,
+          "pgpromote_success": 0,
+          "pgrefill": 0,
+          "pgscan": 0,
+          "pgscan_direct": 0,
+          "pgscan_khugepaged": 0,
+          "pgscan_kswapd": 0,
+          "pgscan_proactive": 0,
+          "pgsteal": 0,
+          "pgsteal_direct": 0,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_kswapd": 0,
+          "pgsteal_proactive": 0,
+          "pswpin": 0,
+          "pswpout": 0,
+          "sec_pagetables": 0,
+          "shmem": 0,
+          "shmem_thp": 0,
+          "slab": 334392,
+          "slab_reclaimable": 108256,
+          "slab_unreclaimable": 226136,
+          "sock": 0,
+          "swapcached": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0,
+          "unevictable": 0,
+          "vmalloc": 12288,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_nodereclaim": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "zswap": 0,
+          "zswapped": 0,
+          "zswpin": 0,
+          "zswpout": 0,
+          "zswpwb": 0
+        },
+        "memory_swap_current_bytes": 0,
+        "memory_swap_max_bytes": 0,
+        "path": "/sys/fs/cgroup/arsb.slice/arsb-p628c26f87b.slice",
+        "pids_current": 2,
+        "pids_events": {
+          "max": 0
+        },
+        "pids_max": 2064,
+        "timestamp": 1796011604.2999752
+      },
+      "unix": 1796011604.3007066
+    }
+  ],
+  "seed_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "seed_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sequence": "AAAA",
+  "source_revision": "14cda36b68ca5df18f78837e2f0a771009bdbb53",
+  "start_unix": 1796011603.7516627,
+  "strategy": "R4b",
+  "workload": "W1"
+}

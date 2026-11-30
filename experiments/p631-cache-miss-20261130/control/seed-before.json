@@ -1,0 +1,7 @@
+{
+  "trusted_path": "/workspace/projects/agent-resource-sandbox/experiments/p4-shared-cache-minimal-20261129/attempt-20261129T022202/seed-cache",
+  "trusted_hash": "897680c502c11384b295ac9d7e721ceeb11c6ad7a15bae0191722231275d351e",
+  "cold_path": "/workspace/projects/agent-resource-sandbox/experiments/p631-cache-miss-stage-20261130/cold-seed",
+  "cold_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cold_entries": 0
+}

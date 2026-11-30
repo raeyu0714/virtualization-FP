@@ -1,0 +1,4 @@
+batch,status,cache_misses,workload_peak_bytes,feedback_transition,reason
+calibration,INVALID_INFRA,N/A,N/A,NOT OBSERVED,empty readonly seed fails read-positive-control before build
+R4a,NOT RUN,N/A,N/A,N/A,one permitted calibration consumed by infra failure
+R4b,NOT RUN,N/A,N/A,N/A,one permitted calibration consumed by infra failure

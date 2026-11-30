@@ -1,0 +1,25 @@
+{
+  "source": "experiments/p431-g123-pilots-20261129/live/20261129T231158-747cc5be/manifest.json",
+  "source_sha256": "9a20e11bf979855315a1dd3b94598087c744a1873ad877d36e1a12df42b645bf",
+  "scope": "historical independent serial private warm build, cumulative cgroup peak at build end",
+  "safety_factor": 1.3,
+  "rounding_mib": 64,
+  "unknown_mb": 2048,
+  "parent_headroom_mb": 128,
+  "roles": {
+    "A": {
+      "observed_build_peak_bytes": [
+        443654144,
+        443039744
+      ],
+      "reservation_mb": 576
+    },
+    "B": {
+      "observed_build_peak_bytes": [
+        1235050496,
+        1232470016
+      ],
+      "reservation_mb": 1536
+    }
+  }
+}
