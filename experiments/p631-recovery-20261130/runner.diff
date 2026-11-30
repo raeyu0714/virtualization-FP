@@ -1,0 +1,13 @@
+--- experiments/p631-cache-miss-20261130/scripts/p61_runner.py	2026-11-30 05:05:33.605182795 +0100
++++ experiments/p631-recovery-20261130/scripts/p61_runner.py	2026-11-30 06:07:24.339237874 +0100
+@@ -5,8 +5,8 @@
+ import adaptive_reservation_only as reservation_only
+ from types import SimpleNamespace
+ 
+-a.OUT=a.ROOT/'experiments/p631-cache-miss-live-20261130'
+-a.SEED=a.ROOT/'experiments/p631-cache-miss-stage-20261130/cold-seed'
++a.OUT=a.ROOT/'experiments/p631-recovery-live-20261130'
++a.SEED=a.ROOT/'experiments/p631-recovery-stage-20261130/cold-seed'
+ a.PATCHES["C"]="real-c-ff29a9.patch"
+ a.PATCHDIR=pathlib.Path(__file__).resolve().parent.parent / "patches"
+ 

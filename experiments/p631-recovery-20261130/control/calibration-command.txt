@@ -1,0 +1,1 @@
+runuser -u raeyu -- timeout --signal=TERM --kill-after=5s 295s python3 experiments/p631-recovery-stage-20261130/scripts/p61_runner.py --strategy R4b --workload W1 --calibration

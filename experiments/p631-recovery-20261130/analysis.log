@@ -1,0 +1,145 @@
+[
+  {
+    "batch": "R4a",
+    "success": "1/4",
+    "oom_workers": 3,
+    "parent_oom_kill": 4,
+    "makespan_s": 105.00291602301877,
+    "max_worker_interval_concurrency": 4,
+    "parent_peak_bytes": 2550136832,
+    "sampled_parent_current_peak_bytes": 2509324288,
+    "pressure_waits": 0,
+    "budget_waits": 0,
+    "seed_unchanged": true,
+    "manifest": "live/20261130T131043-ea61a7b4/manifest.json"
+  },
+  {
+    "batch": "R4b",
+    "success": "1/4",
+    "oom_workers": 3,
+    "parent_oom_kill": 3,
+    "makespan_s": 105.99870970495977,
+    "max_worker_interval_concurrency": 4,
+    "parent_peak_bytes": 2550136832,
+    "sampled_parent_current_peak_bytes": 2545922048,
+    "pressure_waits": 0,
+    "budget_waits": 0,
+    "seed_unchanged": true,
+    "manifest": "live/20261130T131255-61c7fcc7/manifest.json"
+  },
+  {
+    "batch": "calibration",
+    "success": "1/1",
+    "oom_workers": 0,
+    "parent_oom_kill": 0,
+    "makespan_s": 76.37884513207246,
+    "max_worker_interval_concurrency": 1,
+    "parent_peak_bytes": 1240399872,
+    "sampled_parent_current_peak_bytes": 1225986048,
+    "pressure_waits": 0,
+    "budget_waits": 0,
+    "seed_unchanged": true,
+    "manifest": "live/20261130T130859-ebcdaee1/manifest.json"
+  }
+]
+worker results [
+  {
+    "batch": "R4a",
+    "worker": "A1",
+    "status": "oom",
+    "reservation_mib": 576,
+    "actual_cumulative_peak_bytes": 1236140032,
+    "prediction_error_mib": -602.875,
+    "queue_s": 0.0017685890197753906,
+    "hits": "N/A",
+    "misses": "N/A"
+  },
+  {
+    "batch": "R4a",
+    "worker": "A2",
+    "status": "oom",
+    "reservation_mib": 576,
+    "actual_cumulative_peak_bytes": 1236463616,
+    "prediction_error_mib": -603.18359375,
+    "queue_s": 0.0025985240936279297,
+    "hits": "N/A",
+    "misses": "N/A"
+  },
+  {
+    "batch": "R4a",
+    "worker": "A3",
+    "status": "oom",
+    "reservation_mib": 576,
+    "actual_cumulative_peak_bytes": 792322048,
+    "prediction_error_mib": -179.6171875,
+    "queue_s": 0.06859779357910156,
+    "hits": "N/A",
+    "misses": "N/A"
+  },
+  {
+    "batch": "R4a",
+    "worker": "A4",
+    "status": "success",
+    "reservation_mib": 576,
+    "actual_cumulative_peak_bytes": 1228746752,
+    "prediction_error_mib": -595.82421875,
+    "queue_s": 0.06978106498718262,
+    "hits": 0,
+    "misses": 116
+  },
+  {
+    "batch": "R4b",
+    "worker": "A1",
+    "status": "oom",
+    "reservation_mib": 576,
+    "actual_cumulative_peak_bytes": 1236918272,
+    "prediction_error_mib": -603.6171875,
+    "queue_s": 0.0018095970153808594,
+    "hits": "N/A",
+    "misses": "N/A"
+  },
+  {
+    "batch": "R4b",
+    "worker": "A2",
+    "status": "oom",
+    "reservation_mib": 576,
+    "actual_cumulative_peak_bytes": 1233432576,
+    "prediction_error_mib": -600.29296875,
+    "queue_s": 0.0026607513427734375,
+    "hits": "N/A",
+    "misses": "N/A"
+  },
+  {
+    "batch": "R4b",
+    "worker": "A3",
+    "status": "oom",
+    "reservation_mib": 576,
+    "actual_cumulative_peak_bytes": 700223488,
+    "prediction_error_mib": -91.78515625,
+    "queue_s": 0.06563282012939453,
+    "hits": "N/A",
+    "misses": "N/A"
+  },
+  {
+    "batch": "R4b",
+    "worker": "A4",
+    "status": "success",
+    "reservation_mib": 576,
+    "actual_cumulative_peak_bytes": 1230790656,
+    "prediction_error_mib": -597.7734375,
+    "queue_s": 0.0668330192565918,
+    "hits": 0,
+    "misses": 116
+  },
+  {
+    "batch": "calibration",
+    "worker": "A1",
+    "status": "success",
+    "reservation_mib": 576,
+    "actual_cumulative_peak_bytes": 1240363008,
+    "prediction_error_mib": -606.90234375,
+    "queue_s": 0.0019948482513427734,
+    "hits": 0,
+    "misses": 116
+  }
+]

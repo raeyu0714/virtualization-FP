@@ -1,0 +1,580 @@
+# ../../src/src/ccache/main.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/third_party/blake3/blake3/blake3.c
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/third_party/blake3/blake3/blake3_portable.c
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/third_party/blake3/blake3/blake3_dispatch.c
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/third_party/cxxurl/cxxurl/url.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/third_party/fmt/fmt/format.cc
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/argprocessing.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/ccache.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/compopt.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/config.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/context.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/depfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/execute.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/hash.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/hashutil.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/language.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# /work/build/src/ccache/version.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/progressbar.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/inodecache.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/compiler/clang.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/signalhandler.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/compiler/msvc.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/atomicfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/cacheentry.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/common.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/filerecompressor.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/mainoptions.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/manifest.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/result.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/resultextractor.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/resultinspector.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/resultretriever.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/statistics.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/statisticscounters.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/statslog.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/core/types.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/storage/local/localstorage.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/storage/local/statsfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/storage/local/util.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/storage/remote/client.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/storage/remote/filestorage.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/storage/remote/helper.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/storage/remote/remotestorage.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/storage/storage.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/args.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/assertions.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/bytes.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/configreader.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/cpu.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/direntry.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/environment.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/error.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/exec.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/filelock.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/file.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/filesystem.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/lockfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/logging.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/longlivedlockfilemanager.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/memorymap.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/process.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/path.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/string.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/texttable.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/temporaryfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/threadpool.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/time.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/tokenizer.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/umaskscope.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/zstd.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/util/unixsocketclient.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/src/ccache/test_lockfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/main.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_argprocessing.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_ccache.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_compiler_clang.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_compiler_msvc.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_compopt.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_compression_types.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_config.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_core_atomicfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_core_cacheentry.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_core_common.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_core_statistics.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_core_statisticscounters.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_core_statslog.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_depfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_hash.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_hashutil.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_storage_local_statsfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_storage_local_util.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_args.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_bitset.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_bytes.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_configreader.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_conversion.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_direntry.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_environment.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_exec.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_expected.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_file.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_filesystem.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_lockfile.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_path.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_string.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_texttable.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_threadpool.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_tokenizer.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_xxh3_128.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_xxh3_64.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_util_zstd.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/testutil.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_inodecache.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/unittest/test_storage_remote_helper.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/test/storage/client/main.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss
+# ../../src/test/storage/helper/main.cpp
+cache_miss
+local_storage_miss
+local_storage_read_miss
+preprocessed_cache_miss

@@ -1,0 +1,12 @@
+test_fifo_and_budget (test_adaptive.TestAdaptive.test_fifo_and_budget) ... ok
+test_hysteresis (test_adaptive.TestAdaptive.test_hysteresis) ... ok
+test_missing_fails_closed (test_adaptive.TestAdaptive.test_missing_fails_closed) ... ok
+test_unknown_default (test_adaptive.TestAdaptive.test_unknown_default) ... ok
+test_arrivals_and_fifo_and_budget_both_modes (test_staged_arrivals.Staged.test_arrivals_and_fifo_and_budget_both_modes) ... ok
+test_feedback_blocks_then_resumes (test_staged_arrivals.Staged.test_feedback_blocks_then_resumes) ... ok
+test_feedback_off_does_not_block (test_staged_arrivals.Staged.test_feedback_off_does_not_block) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.809s
+
+OK
