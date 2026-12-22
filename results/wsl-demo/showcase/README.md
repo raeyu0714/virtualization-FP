@@ -2,20 +2,25 @@
 
 下載 [demo.html](demo.html) 的原始檔即可離線觀看。HTML 內含無聲短片和量測紀錄，供真人解說。T 開始定時播放，M 切換手動，方向鍵換頁，R 重播本頁，E 跳到片段最後。
 
-## 第 3 頁的畫面為什麼和 Windows Terminal 不同？
+## 第 3 頁 · Windows Terminal 原生視窗錄影
 
-1. [terminal.py](terminal.py) 在 WSL2 使用 Python 的 `pty.fork()` 產生虛擬終端。腳本印出提示符號與指令，接著以 Bash 執行，依序列出專案檔案、檢查環境、讀取 Docker 參數、執行四角色交接，再啟動 ABAB 編譯。為了節省畫面空間，環境檢查只顯示前兩行。
-2. [capture.cjs](capture.cjs) 將即時標準輸出送到 Edge 的自訂網頁。標題列與字體來自網頁，遇到清屏控制碼會切換到新內容。可見區過長會裁去上方舊行。這是腳本執行與輸出擷取，沒有錄製 Windows 桌面或真人鍵盤操作。
-3. Playwright 每秒擷取 5 張，錄製 36 秒，FFmpeg 將前 27 秒編成無聲 H.264 短片，內嵌於 HTML。兩個腳本保留錄製當時的工作目錄與本機 Playwright 依賴假設，僅供查閱。重跑實驗請使用[公開操作指南](../../../docs/WSL_DEMO.md)。
+2026 年 12 月 22 日，在獨立的 Windows Terminal 視窗啟動 WSL2。保留原生分頁列、視窗按鈕、Bash 提示符號與程式輸出。影片由腳本自動輸入指令，沒有錄下真人打字或其他桌面內容。
 
-| 短片時段 | 執行項目 | 可交叉核對的內容 |
+| 影片時間 | 實際執行的指令 | 可核對的結果 |
 |---|---|---|
-| 約 0–5 秒 | 專案目錄和 `python3 demo.py doctor` | WSL 核心版本與父層 cgroup |
-| 約 5–9 秒 | `sed -n '98,104p' demo.py` | [Docker 參數](../../../demo.py#L98-L104) |
-| 約 9–18 秒 | `python3 demo.py handoff` | [本次整合者輸出](integrator.log)，19 項測試通過 |
-| 約 18–27 秒 | `python3 demo.py run --policy cache-aware --workload ABAB --cache warm` | [本次執行摘要及事件](abab.json)，A1 和 B2 先執行，A3 等候 |
+| 0–5 秒 | `ls -d demo.py runtime/ tests/ results/`、`python3 demo.py doctor \| head -n 2` | WSL 核心、systemd 驅動和父層資源限制 |
+| 5–10 秒 | `sed -n '98,104p' demo.py` | [Docker 參數](../../../demo.py#L98-L104)，包括網路、唯讀根目錄與共同父層 |
+| 10–19 秒 | `python3 demo.py handoff` | 四個隔離容器依序重播既有 AI 產物。[整合者輸出](integrator.log)顯示 19 項測試通過 |
+| 19–27 秒 | `python3 demo.py run --policy cache-aware --workload ABAB --cache warm` | A1 和 B2 先執行，A3 和 B4 等待。[完整執行紀錄](abab.json)保留後續決策 |
 
-影片只涵蓋 ABAB 啟動階段。完整工作另跑到 172.352 秒，4/4 完成，峰值 1681 MiB，無 OOM 終止。這是為錄影進行的額外執行，未計入 E1–E8 的 24 批正式實驗。
+短片節錄 ABAB 啟動階段。完整工作耗時 174.906 秒，4/4 完成，父層峰值 1672.4 MiB，沒有 OOM 終止或逾時。這是錄影當天的額外執行，未納入正式 24 批。
+
+### 錄製方式
+
+- [drive.py](recording/drive.py) 透過 PTY 將指令送入互動式 Bash，原生終端顯示 Bash 與工作程式的輸出。
+- [grab.py](recording/grab.py) 以 Win32 視窗類別和標題鎖定專案視窗，透過 PrintWindow 取得影像，依視窗邊界裁切。
+- [record.py](recording/record.py) 每秒擷取 10 幀，共 270 幀。FFmpeg 將影像直接編為無聲 H.264 影片，然後嵌入離線 HTML。
+- 這三份檔案是本次錄製的腳本快照，依賴本機錄製工作目錄、Windows、Pillow 和 FFmpeg。重跑專案實驗只需參考[環境指南](../../../docs/WSL_DEMO.md)，不用執行錄影腳本。
 
 ## 第 6、7、9 頁的動態曲線
 
@@ -31,7 +36,7 @@ root = Path("results/wsl-demo")
 page = (root / "showcase/demo.html").read_bytes()
 video = re.search(rb'src="data:video/mp4;base64,([^"]+)"', page)[1]
 assert hashlib.sha256(base64.b64decode(video)).hexdigest() == (
-    "7cd44184d71801b009ebc733cd947ab9c7503e1718be7e4fc04df1cdeef3b883"
+    "51e47c9d93c1181ef4cf01373c91a35db510f5a80c646434db27fb3a1bdeeb0f"
 )
 with zipfile.ZipFile(root / "evidence.zip") as archive:
     for i in (3, 5, 6):

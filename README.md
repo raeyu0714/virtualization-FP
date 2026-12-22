@@ -12,7 +12,7 @@
 
 1. 從上方「離線展示」下載原始 HTML（GitHub 的 Download raw file），以 Edge 或 Chrome 開啟。影片和量測資料已內嵌，觀看不需要 Docker。
 2. 按 **F** 全螢幕，按 **T** 依 4 分 25 秒的講解節奏播放，或用方向鍵換頁。第 11 頁停留供講者收尾。展示頁無旁白。
-3. 第 3 頁是 WSL2 實際執行的輸出。腳本在虛擬終端執行指令，自製網頁即時顯示文字，再擷取成 27 秒影片。第 6、7、9 頁則重播第一輪量測曲線。詳細來源見[錄製與驗證紀錄](results/wsl-demo/showcase/README.md)。
+3. 第 3 頁內嵌 27 秒的 **Windows Terminal 原生視窗錄影**。腳本在互動式 Bash 輸入指令，WSL2 實際啟動 Docker 容器與編譯工作。第 6、7、9 頁則重播第一輪實測曲線。詳細來源見[錄製與驗證紀錄](results/wsl-demo/showcase/README.md)。
 
 ## 系統如何運作
 

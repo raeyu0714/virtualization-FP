@@ -3,8 +3,8 @@
     "policy": "cache-aware",
     "workload": "ABAB",
     "cache": "warm",
-    "seconds": 172.352,
-    "peak": 1681.0,
+    "seconds": 174.906,
+    "peak": 1672.4,
     "kills": 0,
     "concurrency": 2,
     "passed": 4,
@@ -17,9 +17,9 @@
       "rc": 0,
       "hits": 115,
       "misses": 1,
-      "peak": 466.83203125,
+      "peak": 460.828125,
       "kills": 0,
-      "seconds": 72.794
+      "seconds": 73.594
     },
     {
       "task": "B2",
@@ -27,9 +27,9 @@
       "rc": 0,
       "hits": 93,
       "misses": 23,
-      "peak": 1350.86328125,
+      "peak": 1362.47265625,
       "kills": 0,
-      "seconds": 85.68
+      "seconds": 86.179
     },
     {
       "task": "A3",
@@ -37,9 +37,9 @@
       "rc": 0,
       "hits": 115,
       "misses": 1,
-      "peak": 399.4765625,
+      "peak": 399.17578125,
       "kills": 0,
-      "seconds": 72.281
+      "seconds": 73.438
     },
     {
       "task": "B4",
@@ -47,22 +47,22 @@
       "rc": 0,
       "hits": 93,
       "misses": 23,
-      "peak": 1298.44921875,
+      "peak": 1295.76953125,
       "kills": 0,
-      "seconds": 85.438
+      "seconds": 87.49
     }
   ],
   "events": [
     "  0.00  admit A1 576/2304 MiB",
     "  0.00  admit B2 2304/2304 MiB",
-    "  0.01  wait A3 budget",
-    " 73.37  release A1 ok peak 467 MiB",
-    " 73.37  admit A3 2304/2304 MiB",
-    " 73.37  wait B4 budget",
-    " 86.27  release B2 ok peak 1351 MiB",
-    " 86.27  admit B4 2304/2304 MiB",
-    "146.26  release A3 ok peak 399 MiB",
-    "172.35  release B4 ok peak 1298 MiB"
+    "  0.00  wait A3 budget",
+    " 74.26  release A1 ok peak 461 MiB",
+    " 74.26  admit A3 2304/2304 MiB",
+    " 74.26  wait B4 budget",
+    " 86.77  release B2 ok peak 1362 MiB",
+    " 86.78  admit B4 2304/2304 MiB",
+    "148.35  release A3 ok peak 399 MiB",
+    "174.91  release B4 ok peak 1296 MiB"
   ],
   "identity": {
     "image": "sha256:b09126c241ae5724e897d7ac34bcbdf6f4a832285a72be2878163677152dd0fd",
