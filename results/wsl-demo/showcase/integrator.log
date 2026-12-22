@@ -1,0 +1,7 @@
+Read-only probe passed
+PLAN.md: OK
+src/addpkg/core.py: OK
+src/addpkg/__init__.py: OK
+tests/test_add.py: OK
+...................                                                      [100%]
+19 passed in 0.01s

@@ -1,0 +1,17 @@
+{
+  "protocol": 2,
+  "identity": {
+    "image": "sha256:b09126c241ae5724e897d7ac34bcbdf6f4a832285a72be2878163677152dd0fd",
+    "build": "e939d2ae22c09a7f8c0fbd3357f558388967dc2c3737189abeddf1b82e10e298",
+    "A": "7db950bdde8c1439fb4feab1191fe575ba76250b76f9020d38dd5790688221a1",
+    "B": "0c8058203a22d9c874ea5acbacc60d22eac1036cd043a3c561ffc5ed7d8c4852",
+    "seed": "2185d5d44268845c161e31583863bd4a7ac71120ded04c9b55d94eb36a1c6f64"
+  },
+  "profile": {
+    "Awarm": 576,
+    "Bwarm": 1728,
+    "Acold": 1664
+  },
+  "deadline": 670,
+  "calibration": "calibrate-20261221-194544-9c934"
+}
