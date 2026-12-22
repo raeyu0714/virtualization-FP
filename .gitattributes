@@ -1,0 +1,5 @@
+runtime/*.sh text eol=lf
+runtime/Dockerfile.demo text eol=lf
+fixtures/patches/*.patch text eol=lf
+demo.py text eol=lf
+results/wsl-demo/showcase/demo.html -diff text eol=lf

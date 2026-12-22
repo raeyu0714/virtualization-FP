@@ -1,0 +1,4 @@
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake ninja-build ccache git python3-pytest libxxhash-dev libzstd-dev doctest-dev elfutils && rm -rf /var/lib/apt/lists/*
+ENV HOME=/tmp CCACHE_DIR=/seed CCACHE_TEMPDIR=/tmp CCACHE_STATSLOG=/tmp/cache.log
+WORKDIR /tmp

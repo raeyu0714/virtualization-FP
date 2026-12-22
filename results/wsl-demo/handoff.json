@@ -1,0 +1,203 @@
+{
+  "replay": true,
+  "image": "sha256:b09126c241ae5724e897d7ac34bcbdf6f4a832285a72be2878163677152dd0fd",
+  "roles": [
+    {
+      "task": "planner",
+      "status": "ok",
+      "rc": 0,
+      "hits": 0,
+      "misses": 0,
+      "peak": 6.72265625,
+      "kills": 0,
+      "seconds": 0.224,
+      "hashes": {
+        "PLAN.md": "b471acb21ca585e374b8d2a0bf3dbedf3264f1e4e0d0c60ee644e29298673b61"
+      }
+    },
+    {
+      "task": "core_implementer",
+      "status": "ok",
+      "rc": 0,
+      "hits": 0,
+      "misses": 0,
+      "peak": 9.5546875,
+      "kills": 0,
+      "seconds": 0.221,
+      "hashes": {
+        "PLAN.md": "b471acb21ca585e374b8d2a0bf3dbedf3264f1e4e0d0c60ee644e29298673b61",
+        "src/addpkg/core.py": "b2d4f00600345d76341f01c43cbd617736c007bfb945e1895b2104e8103e8f57",
+        "src/addpkg/__init__.py": "ca61c508ddbcbcf25d5cc599fc74520294f36c5eb042561d85509c52bcc95baa"
+      }
+    },
+    {
+      "task": "test_writer",
+      "status": "ok",
+      "rc": 0,
+      "hits": 0,
+      "misses": 0,
+      "peak": 11.0,
+      "kills": 0,
+      "seconds": 0.271,
+      "hashes": {
+        "PLAN.md": "b471acb21ca585e374b8d2a0bf3dbedf3264f1e4e0d0c60ee644e29298673b61",
+        "tests/test_add.py": "a1cc2b74c0653ead79b8c72df33e2b6bfcd1539442c3581bb4d613df464cc1ef"
+      }
+    },
+    {
+      "task": "integrator",
+      "status": "ok",
+      "rc": 0,
+      "hits": 0,
+      "misses": 0,
+      "peak": 18.8046875,
+      "kills": 0,
+      "seconds": 0.422,
+      "hashes": {
+        "PLAN.md": "b471acb21ca585e374b8d2a0bf3dbedf3264f1e4e0d0c60ee644e29298673b61",
+        "src/addpkg/core.py": "b2d4f00600345d76341f01c43cbd617736c007bfb945e1895b2104e8103e8f57",
+        "src/addpkg/__init__.py": "ca61c508ddbcbcf25d5cc599fc74520294f36c5eb042561d85509c52bcc95baa",
+        "tests/test_add.py": "a1cc2b74c0653ead79b8c72df33e2b6bfcd1539442c3581bb4d613df464cc1ef"
+      }
+    }
+  ],
+  "parent": {
+    "timestamp": 1797858937.7212684,
+    "path": "/sys/fs/cgroup/vfpce9ed069ff8d.slice",
+    "memory_current_bytes": 1036288,
+    "memory_peak_bytes": 20492288,
+    "memory_max_bytes": 2550136832,
+    "memory_swap_current_bytes": 0,
+    "memory_swap_max_bytes": 0,
+    "pids_current": 0,
+    "pids_max": null,
+    "cpu_stat": {
+      "usage_usec": 414104,
+      "user_usec": 240856,
+      "system_usec": 173247,
+      "nice_usec": 0,
+      "nr_periods": 28,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "memory_stat": {
+      "anon": 102400,
+      "file": 0,
+      "kernel": 970752,
+      "kernel_stack": 16384,
+      "pagetables": 53248,
+      "sec_pagetables": 0,
+      "percpu": 34056,
+      "sock": 0,
+      "vmalloc": 16384,
+      "shmem": 0,
+      "file_mapped": 0,
+      "file_dirty": 0,
+      "file_writeback": 0,
+      "swapcached": 0,
+      "anon_thp": 0,
+      "file_thp": 0,
+      "shmem_thp": 0,
+      "inactive_anon": 98304,
+      "active_anon": 4096,
+      "inactive_file": 0,
+      "active_file": 0,
+      "unevictable": 0,
+      "slab_reclaimable": 562744,
+      "slab_unreclaimable": 271312,
+      "slab": 834056,
+      "workingset_refault_anon": 0,
+      "workingset_refault_file": 0,
+      "workingset_activate_anon": 0,
+      "workingset_activate_file": 0,
+      "workingset_restore_anon": 0,
+      "workingset_restore_file": 0,
+      "workingset_nodereclaim": 0,
+      "pgdemote_kswapd": 0,
+      "pgdemote_direct": 0,
+      "pgdemote_khugepaged": 0,
+      "pgdemote_proactive": 0,
+      "pgscan": 0,
+      "pgsteal": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_direct": 0,
+      "pgscan_khugepaged": 0,
+      "pgscan_proactive": 0,
+      "pgsteal_kswapd": 0,
+      "pgsteal_direct": 0,
+      "pgsteal_khugepaged": 0,
+      "pgsteal_proactive": 0,
+      "pgfault": 18061,
+      "pgmajfault": 0,
+      "pgrefill": 0,
+      "pgactivate": 0,
+      "pgdeactivate": 0,
+      "pglazyfree": 0,
+      "pglazyfreed": 0,
+      "swpin_zero": 0,
+      "swpout_zero": 0,
+      "thp_fault_alloc": 0,
+      "thp_collapse_alloc": 0,
+      "thp_swpout": 0,
+      "thp_swpout_fallback": 0
+    },
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "pids_events": {
+      "max": 0
+    },
+    "io_stat": {},
+    "cpu_pressure": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 829
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 829
+      }
+    },
+    "memory_pressure": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 0
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 0
+      }
+    },
+    "io_pressure": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 0
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 0
+      }
+    }
+  }
+}
